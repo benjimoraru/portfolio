@@ -497,6 +497,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var links = document.querySelectorAll('#work a.card, #earlier a.card, .games a.more');
   if (!links.length) return;
   var wrap = null;
+  var SMALL = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
   var ORDER = ['eshop.html', 'sastrify-spend.html', 'foodcircle.html', 'design-review.html', 'my-memorial.html', 'min-gava.html'];
   function open(href, push) {
     if (wrap) return;
@@ -566,11 +567,13 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      if (SMALL) return;
       e.preventDefault(); open(a.getAttribute('href'), true);
     });
   });
   document.addEventListener('keydown', function (e) { if (wrap && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('input,textarea')) { wrap.querySelector(e.key === 'ArrowLeft' ? '.cm-prev' : '.cm-next').click(); } if (e.key === 'Escape' && wrap) { history.state && history.state.cm ? history.back() : close(); } });
   window.addEventListener('popstate', function (e) { if (wrap && !(e.state && e.state.cm)) close(); else if (!wrap && e.state && e.state.cm) open(e.state.cm, false); });
   var m = location.hash.match(/^#case-([\w-]+)$/);
+  if (m && SMALL) { location.replace(m[1] + '.html'); return; }
   if (m) { history.replaceState({ cm: m[1] + '.html' }, '', location.hash); open(m[1] + '.html', false); }
 })();
