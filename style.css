@@ -920,4 +920,11 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 .shot.mbp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .shot.mbp.play img { object-position: bottom; }
 .cmodal:focus { outline: none; }
+/* Mobile checkout flow inside a phone */
+.shot.phone.flow { aspect-ratio: 9 / 19.5; }
+.shot.phone.flow img { object-fit: cover; object-position: top; }
+/* Checkout step pills: warm borders, active pill gets the site gradient */
+.flow-steps button { border-color: #e3dbe6; }
+.flow-steps button.on { border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; color: var(--ink); }
+@media (max-width: 460px) { .flow-steps { gap: 5px; } .flow-steps button { font-size: 11.5px; padding: 5px 9px; } }
 html { visibility: visible !important; }
