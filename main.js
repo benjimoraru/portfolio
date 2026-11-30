@@ -508,7 +508,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     requestAnimationFrame(function () { wrap.classList.add('open'); });
     wrap.querySelector('.cm-close').addEventListener('click', function () { history.state && history.state.cm ? history.back() : close(); });
     wrap.addEventListener('click', function (e) { if (e.target === wrap) { history.state && history.state.cm ? history.back() : close(); } });
-    wrap.querySelector('.cm-close').focus();
+    wrap.tabIndex = -1; wrap.focus({ preventScroll: true });
     var frame = wrap.querySelector('iframe');
     function go(step) {
       var cur = (frame.contentWindow && frame.contentWindow.location.pathname.split('/').pop()) || href;

@@ -919,4 +919,5 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 .shot.mbp { height: auto !important; aspect-ratio: 1512 / 982; }
 .shot.mbp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .shot.mbp.play img { object-position: bottom; }
+.cmodal:focus { outline: none; }
 html { visibility: visible !important; }
