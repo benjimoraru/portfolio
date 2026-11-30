@@ -583,8 +583,15 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   document.querySelectorAll('.shot.scroll').forEach(function (f) {
     var img = f.querySelector('img:not(.sticky-bar)'); if (!img) return;
     var t = null;
-    function start() { if (f.classList.contains('play')) return; clearTimeout(t); f.classList.add('play'); }
-    function stop() { clearTimeout(t); f.classList.remove('play'); }
+    var SPEED = 220; /* px per second, the same for every screenshot */
+    function start() {
+      if (f.classList.contains('play')) return; clearTimeout(t);
+      var fw = f.clientWidth, fh = f.clientHeight, nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+      var dist = Math.max(0, nh * Math.max(fw / nw, fh / nh) - fh);
+      img.style.transition = 'object-position ' + Math.max(0.6, dist / SPEED).toFixed(2) + 's ease-in-out';
+      f.classList.add('play');
+    }
+    function stop() { clearTimeout(t); img.style.transition = 'object-position .6s cubic-bezier(.2,.8,.2,1)'; f.classList.remove('play'); }
     if (window.matchMedia('(hover: hover)').matches) { f.addEventListener('mouseenter', start); f.addEventListener('mouseleave', stop); }
     else f.addEventListener('click', start);
     img.addEventListener('transitionend', function (e) {
