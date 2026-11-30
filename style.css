@@ -926,5 +926,5 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 /* Checkout step pills: warm borders, active pill gets the site gradient */
 .flow-steps button { border-color: #e3dbe6; }
 .flow-steps button.on { border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; color: var(--ink); }
-@media (max-width: 460px) { .flow-steps { gap: 5px; } .flow-steps button { font-size: 11.5px; padding: 5px 9px; } }
+@media (max-width: 460px) { .flow-steps { gap: 4px; } .flow-steps button { font-size: 11px; padding: 5px 8px; } }
 html { visibility: visible !important; }
