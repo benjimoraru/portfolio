@@ -578,7 +578,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   if (m) { history.replaceState({ cm: m[1] + '.html' }, '', location.hash); open(m[1] + '.html', false); }
 })();
 
-/* Long screenshots: scroll down on hover or tap, wait 3s at the bottom, then roll back up */
+/* Long screenshots: scroll down on hover or tap, wait 2s at the bottom, then roll back up */
 (function () {
   document.querySelectorAll('.shot.scroll').forEach(function (f) {
     var img = f.querySelector('img:not(.sticky-bar)'); if (!img) return;
@@ -595,7 +595,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     if (window.matchMedia('(hover: hover)').matches) { f.addEventListener('mouseenter', start); f.addEventListener('mouseleave', stop); }
     else f.addEventListener('click', start);
     img.addEventListener('transitionend', function (e) {
-      if (e.propertyName === 'object-position' && f.classList.contains('play')) t = setTimeout(stop, 3000);
+      if (e.propertyName === 'object-position' && f.classList.contains('play')) t = setTimeout(stop, 2000);
     });
   });
 })();
