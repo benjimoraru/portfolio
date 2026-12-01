@@ -734,10 +734,21 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   });
 })();
 
+/* Quotes: a 3D meeple made of stacked layers */
+(function () {
+  document.querySelectorAll('.quote').forEach(function (q) {
+    if (q.querySelector('.q-meeple')) return;
+    var s = '<span class="q-meeple" aria-hidden="true"><span class="m3">';
+    for (var i = 9; i >= 1; i--) s += '<i style="transform:translateZ(-' + (i * 1.3).toFixed(1) + 'px)"></i>';
+    q.insertAdjacentHTML('afterbegin', s + '<i class="f"></i></span></span>');
+    if (q.parentElement) q.parentElement.classList.add('q-wrap');
+  });
+})();
+
 /* Stat cards: tilt toward the pointer, light follows it */
 (function () {
   if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.stat').forEach(function (c) {
+  document.querySelectorAll('.stat, .quote').forEach(function (c) {
     c.addEventListener('mousemove', function (e) {
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
