@@ -941,11 +941,13 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 .vtabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .vswitch.eq .vpane[data-v="m"] .shot.phone { height: var(--vh) !important; width: calc(var(--vh) * 9 / 19.5); max-width: none !important; margin: 0 auto; }
 @media (max-width: 760px) { .vswitch .vpane[data-v="m"] .shot.phone { margin: 0 auto; } .vtabs button { font-size: 13px; padding: 6px 22px; } }
-/* Hero: while scrolling, the pieces fall with the page, each with its own spin and sway, and grow toward the viewer */
+/* Hero: table flip. The mat flips away, the seats fade, the pieces fly (positions are set in main.js) */
 .hero { overflow-x: clip; overflow-y: visible; }
-.hero-table.flying { z-index: 40; }
-.hero-table.flying .ht-piece { pointer-events: none; }
-.ht-board, .ht-seat { filter: opacity(calc(1 - var(--fp, 0) * 3)); }
+.hero-table.flipped { z-index: 40; }
+.hero-table.flipped .ht-piece { pointer-events: none; }
+.ht-board { transition: opacity .6s ease .4s, transform .7s cubic-bezier(.3,1.3,.5,1); transform-origin: 50% 100%; }
+.hero-table.flipped .ht-board { transform: perspective(700px) rotateX(-75deg) translateY(-30px); opacity: 0; transition: opacity .5s ease .15s, transform .6s cubic-bezier(.2,.9,.3,1); }
+.hero-table.flipped .ht-seat { opacity: 0; transition: opacity .3s ease; }
 
 /* Case study cards: a stronger hover */
 .card { position: relative; isolation: isolate; }

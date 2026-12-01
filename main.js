@@ -280,30 +280,49 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   go('m');
   if (reduce) return;
-  /* Scrolling down: every piece falls with the page at its own pace, spins and sways on its own, and grows toward the viewer */
-  items.forEach(function (it) {
-    it.f = { v: 0.72 + Math.random() * 0.4, rs: (Math.random() < .5 ? -1 : 1) * (120 + Math.random() * 420), sw: 18 + Math.random() * 46, sf: 1 + Math.random() * 2.2, ph: Math.random() * 6.28, z: 0.6 + Math.random() * 1.1, sv: it.el.firstElementChild };
-  });
-  var flyRaf = 0, wasOn = false;
+  /* Table flip, like Tabletop Simulator: when you start scrolling down, the table flips and every piece is thrown
+     into the air, tumbles on its own and falls toward the viewer. Back at the top, the pieces return to the table. */
+  var flipped = false, simRaf = 0, t0 = 0, armed = true;
+  function scaleNow() { return host.clientWidth ? Math.min(1.1, host.clientWidth / CW) : 1; }
+  function launch() {
+    flipped = true; host.classList.add('flipped');
+    items.forEach(function (it) {
+      var e = it.el, ex = parseFloat(e.style.getPropertyValue('--ex')) || (Math.random() - .5), ey = parseFloat(e.style.getPropertyValue('--ey')) || 0;
+      it.ph = { vx: ex * 380 + (Math.random() - .5) * 520, vy: -(760 + Math.random() * 820) + ey * 160, ax: Math.random() - .5, ay: Math.random() - .5, az: Math.random() - .5,
+        vr: (Math.random() < .5 ? -1 : 1) * (380 + Math.random() * 900), g: 1 + Math.random() * 1.8, dl: Math.random() * 0.12 };
+      e.style.transition = 'transform 1.1s cubic-bezier(.3,1.2,.4,1)'; it.el.firstElementChild.style.transition = 'none';
+    });
+    t0 = performance.now(); if (!simRaf) simRaf = requestAnimationFrame(step);
+  }
+  function step(now) {
+    simRaf = 0; if (!flipped) return;
+    var t = (now - t0) / 1000, s = scaleNow(), G = 2300, alive = false;
+    items.forEach(function (it) {
+      var q = it.ph, tt = Math.max(0, t - q.dl), e = it.el, sv = e.firstElementChild;
+      var x = q.vx * tt, y = q.vy * tt + 0.5 * G * tt * tt;
+      e.style.translate = (x / s).toFixed(1) + 'px ' + (y / s).toFixed(1) + 'px';
+      sv.style.rotate = q.ax.toFixed(2) + ' ' + q.ay.toFixed(2) + ' ' + q.az.toFixed(2) + ' ' + (q.vr * tt).toFixed(1) + 'deg';
+      sv.style.scale = (1 + tt * q.g * 1.6).toFixed(3);
+      var o = tt < 1.1 ? 1 : Math.max(0, 1 - (tt - 1.1) / 0.7); e.style.opacity = o.toFixed(3);
+      if (o > 0) alive = true;
+    });
+    if (alive) simRaf = requestAnimationFrame(step);
+  }
+  function settle() {
+    flipped = false; host.classList.remove('flipped'); cancelAnimationFrame(simRaf); simRaf = 0;
+    items.forEach(function (it) {
+      var e = it.el, sv = e.firstElementChild;
+      e.style.transition = 'transform 1.1s cubic-bezier(.3,1.2,.4,1), translate .9s cubic-bezier(.3,1.1,.4,1), opacity .4s ease';
+      sv.style.transition = 'transform .3s ease-out, rotate .9s ease, scale .9s ease';
+      e.style.translate = ''; e.style.opacity = ''; sv.style.rotate = ''; sv.style.scale = '';
+    });
+  }
+  var flyRaf = 0;
   function fly() {
     flyRaf = 0;
-    var r = host.getBoundingClientRect(), top = r.top + window.scrollY, vh = window.innerHeight;
-    var start = Math.max(0, top - vh * 0.35), len = vh * 1.1, d = Math.max(0, window.scrollY - start), p = Math.min(1, d / len);
-    var s = host.clientWidth ? Math.min(1.1, host.clientWidth / CW) : 1;
-    host.style.setProperty('--fp', p.toFixed(3));
-    var on = p > 0; host.classList.toggle('flying', on);
-    if (!on && !wasOn) return; wasOn = on;
-    items.forEach(function (it) {
-      var f = it.f, e = it.el;
-      if (!on) { e.style.translate = ''; e.style.opacity = ''; f.sv.style.rotate = ''; f.sv.style.scale = ''; return; }
-      var ex = parseFloat(e.style.getPropertyValue('--ex')) || 0, ey = parseFloat(e.style.getPropertyValue('--ey')) || 0;
-      var tx = ex * f.z * p * 260 + Math.sin(p * 6.28 * f.sf + f.ph) * f.sw * Math.min(1, p * 4);
-      var ty = (d * f.v) / s + ey * f.z * p * 140;
-      e.style.translate = tx.toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
-      e.style.opacity = p < .55 ? 1 : Math.max(0, 1 - (p - .55) / .45).toFixed(3);
-      f.sv.style.rotate = (p * f.rs).toFixed(1) + 'deg';
-      f.sv.style.scale = (1 + p * p * f.z * 5).toFixed(3);
-    });
+    var top = host.getBoundingClientRect().top + window.scrollY, vh = window.innerHeight, start = Math.max(0, top - vh * 0.4);
+    if (!flipped && window.scrollY > start + 30) launch();
+    else if (flipped && window.scrollY <= start + 4) settle();
   }
   window.addEventListener('scroll', function () { if (!flyRaf) flyRaf = requestAnimationFrame(fly); }, { passive: true });
   window.addEventListener('resize', fly); fly();
