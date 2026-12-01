@@ -47,7 +47,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   }
 
   // Reveal on scroll, with a small stagger for siblings
-  document.querySelectorAll('section .eyebrow, section h2, section .lead, .card, .stat, .insight, .quote, .skills li, .two-col p, .case-hero > .wrap > *, section .narrow > p, .placeholder, .contact .links, .next-case, .tldr > div, .timeline li, .job, .flow li, .persona div, .pains li, .journey li, .game, .ai-item, .tl2 li, .mchart li, .funnel li, .hypos li, .todos li, .duo-item, .findings li, .decision, .frame, .design-block h3, .design-block p, .checklist li, .shot')
+  document.querySelectorAll('section .eyebrow, section h2, section .lead, .card, .stat, .insight, .quote, .skills li, .two-col p, .case-hero > .wrap > *, section .narrow > p, .placeholder, .contact .links, .next-case, .tldr > div, .hmw div, .timeline li, .job, .flow li, .persona div, .pains li, .journey li, .game, .ai-item, .tl2 li, .mchart li, .funnel li, .hypos li, .todos li, .duo-item, .findings li, .decision, .frame, .design-block h3, .design-block p, .checklist li, .shot')
     .forEach(function (el) { if (!el.closest('.hero')) el.classList.add('reveal'); });
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window) || reduce) {
@@ -756,7 +756,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Stat cards: tilt toward the pointer, light follows it */
 (function () {
   if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn').forEach(function (c) {
+  document.querySelectorAll('.stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li').forEach(function (c) {
     c.addEventListener('mousemove', function (e) {
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
@@ -764,4 +764,12 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     });
     c.addEventListener('mouseleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
+})();
+
+/* Foodcircle money flow: the steps light up one after another while in view */
+(function () {
+  var j = document.querySelector('.journey'); if (!j || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var li = j.querySelectorAll('li'), i = -1, t = null;
+  function tick() { li.forEach(function (x) { x.classList.remove('lit'); }); i = (i + 1) % (li.length + 2); if (i < li.length) li[i].classList.add('lit'); }
+  new IntersectionObserver(function (e) { clearInterval(t); if (e[0].isIntersecting) { tick(); t = setInterval(tick, 1300); } else { li.forEach(function (x) { x.classList.remove('lit'); }); i = -1; } }, { threshold: .35 }).observe(j);
 })();

@@ -1127,4 +1127,47 @@ nav { z-index: 11; }
   .next-turn:hover::before, .next-turn:hover::after { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .next-turn { transform: none !important; } }
+/* ===== Foodcircle: livelier blocks ===== */
+/* Who we talked to: profile cards with the card hover */
+.persona { perspective: 900px; }
+.persona div { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease, opacity .7s ease; }
+.persona span { color: #6a42d0; }
+.persona div::before, .hmw div::before, .pains li::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 212, 102, .26), transparent 65%); }
+.persona div::after, .hmw div::after { content: ''; position: absolute; inset: 0; border-radius: 17px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+/* Pain points: the three that mattered get a yellow game disc, the rest stay quiet */
+.pains li { overflow: hidden; isolation: isolate; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease, background .3s ease, opacity .7s ease; }
+.pains li::before { content: ''; top: 50%; left: 16px; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 1.5px solid var(--line); background: none; transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+.pains li.on { border-color: rgba(201, 154, 26, .45); }
+.pains li.on::before { content: ''; width: 14px; height: 14px; margin-top: -8px; border: 0; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), #ffd466; box-shadow: 0 2.5px 0 #c99a1a, 0 4px 6px rgba(0,0,0,.16); }
+/* How might we: two cards with the violet hover */
+.hmw { perspective: 900px; }
+.hmw div { position: relative; isolation: isolate; overflow: hidden; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, opacity .7s ease; }
+.hmw span { color: #6a42d0; }
+.hmw div::before { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(169, 139, 255, .3), transparent 65%); }
+.hmw div::after { background: linear-gradient(135deg, #a98bff, #7a52e0); }
+/* The five parties: player tokens, not buttons */
+.parties { gap: 6px 22px; }
+.parties span { display: inline-flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; border-radius: 0; font-weight: 600; cursor: default; }
+.parties span::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), var(--tc, #ffd466); box-shadow: 0 2.5px 0 var(--te, #c99a1a), 0 4px 6px rgba(0,0,0,.14); }
+.parties span:nth-child(1) { --tc: #ffd466; --te: #c99a1a; } .parties span:nth-child(2) { --tc: #ff9f8a; --te: #d0644d; }
+.parties span:nth-child(4) { --tc: #5fd3c0; --te: #2a9d8a; } .parties span:nth-child(5) { --tc: #cfd3da; --te: #8c929c; }
+.parties .fc { background: none; color: #6a42d0; }
+.parties .fc::before { --tc: #a98bff; --te: #7a52e0; width: 20px; height: 20px; }
+/* The new money flow: steps on a dashed track, lit one after another */
+.journey { position: relative; gap: 4px; }
+.journey::before { content: ''; position: absolute; left: 27px; top: 22px; bottom: 22px; border-left: 2px dashed rgba(122, 82, 224, .3); }
+.journey li { position: relative; z-index: 1; border: 1px solid transparent; transition: background .4s ease, border-color .4s ease, box-shadow .4s ease, transform .4s cubic-bezier(.2,.8,.2,1), opacity .7s ease; }
+.journey b { position: relative; background: var(--surface); border: 1.5px solid var(--line); color: var(--muted); transition: transform .6s cubic-bezier(.3,1.5,.5,1), background .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease; }
+.journey li.hl { border-color: rgba(122, 82, 224, .35); }
+.journey li.hl b { border: 0; color: #fff; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), transparent 45%), #a98bff; box-shadow: 0 2.5px 0 #7a52e0, 0 4px 6px rgba(0,0,0,.16); }
+.journey li.lit { background: var(--surface); border-color: rgba(201, 154, 26, .45); box-shadow: 0 10px 24px rgba(0,0,0,.06); transform: translateX(6px); }
+.journey li.lit b { border: 0; color: #2a2235; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), #ffd466; box-shadow: 0 2.5px 0 #c99a1a, 0 4px 6px rgba(0,0,0,.16); transform: translateY(-3px) rotateX(360deg); }
+@media (hover: hover) {
+  .persona div:hover, .hmw div:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 20px 40px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; }
+  .persona div:hover::before, .persona div:hover::after, .hmw div:hover::before, .hmw div:hover::after { opacity: 1; }
+  .pains li:hover { transform: translateX(6px); box-shadow: 0 10px 24px rgba(0,0,0,.06); background: var(--surface); }
+  .pains li:hover::after { opacity: 1; }
+  .pains li:hover::before { transform: translateY(-3px) rotateX(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .persona div, .hmw div, .pains li, .journey li, .journey b { transform: none !important; } }
 html { visibility: visible !important; }
