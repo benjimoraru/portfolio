@@ -578,7 +578,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   if (m) { history.replaceState({ cm: m[1] + '.html' }, '', location.hash); open(m[1] + '.html', false); }
 })();
 
-/* Long screenshots: scroll down on hover or tap, wait 2s at the bottom, then roll back up */
+/* Long screenshots: scroll down on their own when in view (or on hover / tap), wait 2s at the bottom, roll back up, repeat */
 (function () {
   document.querySelectorAll('.shot.scroll').forEach(function (f) {
     var img = f.querySelector('img:not(.sticky-bar)'); if (!img) return;
@@ -592,10 +592,14 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       f.classList.add('play');
     }
     function stop() { clearTimeout(t); img.style.transition = 'object-position .6s cubic-bezier(.2,.8,.2,1)'; f.classList.remove('play'); }
-    if (window.matchMedia('(hover: hover)').matches) { f.addEventListener('mouseenter', start); f.addEventListener('mouseleave', stop); }
+    var vis = false, auto = null, RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function queue(ms) { clearTimeout(auto); if (vis && !RED) auto = setTimeout(function () { if (vis) start(); }, ms); }
+    if (window.matchMedia('(hover: hover)').matches) f.addEventListener('mouseenter', start);
     else f.addEventListener('click', start);
     img.addEventListener('transitionend', function (e) {
-      if (e.propertyName === 'object-position' && f.classList.contains('play')) t = setTimeout(stop, 2000);
+      if (e.propertyName !== 'object-position') return;
+      if (f.classList.contains('play')) t = setTimeout(stop, 2000); else queue(2000);
     });
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) queue(700); else { clearTimeout(auto); stop(); } }, { threshold: 0.5 }).observe(f);
   });
 })();
