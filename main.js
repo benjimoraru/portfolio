@@ -776,11 +776,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   new IntersectionObserver(function (e) { clearInterval(t); if (e[0].isIntersecting) { i = -1; tick(); t = setInterval(function () { tick(); if (TOUCHJ && i === li.length) clearInterval(t); }, 1300); } else { li.forEach(function (x) { x.classList.remove('lit'); }); i = -1; } }, { threshold: .35 }).observe(j);
 })();
 
-/* Touch screens: play the hover once when a card comes into view, and once per tap. Nothing stays on */
+/* Touch screens: a card plays its hover only when tapped, then turns off by itself */
 (function () {
   if (!window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat');
   function pulse(el, wait) { clearTimeout(el._hv); el._hv = setTimeout(function () { el.classList.add('hov'); el._hv = setTimeout(function () { el.classList.remove('hov'); }, 900); }, wait || 0); }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) pulse(e.target, 450); }); }, { threshold: 0.6 });
-  els.forEach(function (el) { io.observe(el); el.addEventListener('click', function () { pulse(el, 0); }); });
+  els.forEach(function (el) { el.addEventListener('click', function () { pulse(el, 0); }); });
 })();
