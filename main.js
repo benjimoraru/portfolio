@@ -783,3 +783,23 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   function pulse(el, wait) { clearTimeout(el._hv); el._hv = setTimeout(function () { el.classList.add('hov'); el._hv = setTimeout(function () { el.classList.remove('hov'); }, 900); }, wait || 0); }
   els.forEach(function (el) { el.addEventListener('click', function () { pulse(el, 0); }); });
 })();
+
+/* Game shelf bubbles: random pop per opening, whole bubble opens the case study, violet light follows the pointer */
+(function () {
+  var EASE = ['cubic-bezier(.3,1.5,.5,1)', 'cubic-bezier(.2,1.25,.4,1)', 'cubic-bezier(.34,1.7,.6,1)', 'cubic-bezier(.25,1.1,.35,1)'];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  document.querySelectorAll('#games .gspot').forEach(function (s) {
+    var b = s.querySelector('.gbubble'); if (!b) return;
+    b.insertAdjacentHTML('afterbegin', '<i class="gb-glow" aria-hidden="true"></i><i class="gb-edge" aria-hidden="true"></i>');
+    function shuffle() { var sm = matchMedia('(max-width: 640px)').matches ? .4 : 1;
+      b.style.setProperty('--br0', (rnd(-9, 9) * sm).toFixed(1) + 'deg'); b.style.setProperty('--br', (rnd(-2.6, 2.6) * sm).toFixed(1) + 'deg');
+      b.style.setProperty('--bd', rnd(0, .08).toFixed(2) + 's'); b.style.setProperty('--be', EASE[Math.floor(Math.random() * EASE.length)]); }
+    shuffle();
+    s.addEventListener('mouseleave', function () { setTimeout(shuffle, 260); });
+    s.addEventListener('focusout', function () { setTimeout(shuffle, 260); });
+    var mo = new MutationObserver(function () { if (!s.classList.contains('open')) setTimeout(shuffle, 260); }); mo.observe(s, { attributes: true, attributeFilter: ['class'] });
+    var link = b.querySelector('a.more');
+    if (link) b.addEventListener('click', function (e) { if (e.target.closest('a')) return; e.stopPropagation(); link.click(); });
+    b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+})();

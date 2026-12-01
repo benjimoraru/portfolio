@@ -1252,4 +1252,16 @@ nav { z-index: 11; }
   .ai-item.hov span { letter-spacing: .14em; }
 }
 @media (prefers-reduced-motion: reduce) { .skills li, .ai-item, .skills li::after { transform: none !important; } }
+/* Game shelf bubbles: a slightly different pop each time, fully clickable, violet hover */
+#games .gbubble { rotate: var(--br0, -4deg); cursor: pointer; isolation: isolate; overflow: visible; }
+#games .gspot:hover .gbubble, #games .gspot:has(:focus-visible) .gbubble, #games .gspot.open .gbubble { rotate: var(--br, 0deg); transition: opacity .22s ease var(--bd, 0s), transform .5s var(--be, cubic-bezier(.3,1.4,.5,1)) var(--bd, 0s), rotate .6s var(--be, cubic-bezier(.3,1.4,.5,1)) var(--bd, 0s), box-shadow .3s ease, visibility 0s; }
+#games .gbubble .gb-glow { position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(169, 139, 255, .32), transparent 65%); }
+#games .gbubble .gb-edge { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; background: linear-gradient(135deg, #a98bff, #7a52e0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; }
+#games .gbubble .more { display: inline-block; transition: color .3s ease, transform .35s cubic-bezier(.3,1.5,.5,1); }
+@media (hover: hover) {
+  #games .gbubble:hover { box-shadow: 0 22px 50px rgba(122, 82, 224, .45), 0 18px 40px rgba(0,0,0,.3); }
+  #games .gbubble:hover .gb-glow, #games .gbubble:hover .gb-edge { opacity: 1; }
+  #games .gbubble:hover .more { color: #6a42d0; transform: translateX(6px); text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) { #games .gbubble, #games .gspot:hover .gbubble, #games .gspot:has(:focus-visible) .gbubble, #games .gspot.open .gbubble { rotate: none; } }
 html { visibility: visible !important; }
