@@ -233,15 +233,58 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     items.push({ k: k, c: ['#7fd8a8', '#6fa8ff', '#f4f1f7', '#5a4f6b'][i % 4], o: -1, f: k === 'coin' ? coinV[ci++] : ['mega', 'hammer', 'pack'][i % 3] });
   });
   /* Thickness of each piece (layers, gap in px) and how it moves when thrown: m weight, k air drag, sp spin, ax spin axis */
-  var THICK = { card: [2, 1.2], deck: [5, 1.6], coin: [4, 1.4], order: [4, 1.4], meeple: [5, 1.6], cube: [9, 1.8], wdie: [12, 2], d12: [7, 1.8], dino: [6, 1.6], loco: [8, 1.8], trophy: [4, 1.5] };
+  var THICK = { card: [2, 1.2], deck: [5, 1.6], coin: [4, 1.4], order: [4, 1.4], meeple: [9, 1.6], cube: [9, 1.8], wdie: [12, 2], d12: [7, 1.8], dino: [10, 1.7], loco: [12, 1.8], trophy: [4, 1.5] };
   var PHYS = { card: { m: .25, k: 3, sp: 1.2, ax: 'x', fl: 1 }, deck: { m: .8, k: 1, sp: .7, ax: 'r' }, coin: { m: .5, k: .5, sp: 2.4, ax: 'y' }, order: { m: .5, k: .6, sp: 1.6, ax: 'y' },
     meeple: { m: .9, k: .35, sp: .9, ax: 'r' }, cube: { m: .6, k: .25, sp: 1.3, ax: 'r' }, wdie: { m: 1, k: .25, sp: 1, ax: 'r' }, d12: { m: .9, k: .3, sp: 1.1, ax: 'r' },
     dino: { m: 1.4, k: .15, sp: .5, ax: 'z' }, trophy: { m: 1.6, k: .12, sp: .5, ax: 'z' }, loco: { m: 2.4, k: .08, sp: .35, ax: 'z' } };
+  /* Real 3D solids: the Perseverance dice and the small cubes are cubes, the d12 is a dodecahedron */
+  function face(sz, tf, body, lit) { return '<div class="ht-f" style="width:' + sz + 'px;height:' + sz + 'px;transform:' + tf + ';filter:brightness(' + lit + ')">' + body + '</div>'; }
+  function cube(sz, faces) { var h = sz / 2, T = ['translateZ(' + h + 'px)', 'rotateY(180deg) translateZ(' + h + 'px)', 'rotateY(90deg) translateZ(' + h + 'px)', 'rotateY(-90deg) translateZ(' + h + 'px)', 'rotateX(90deg) translateZ(' + h + 'px)', 'rotateX(-90deg) translateZ(' + h + 'px)'], L = [1, .62, .78, .7, .92, .55], s = '';
+    for (var i = 0; i < 6; i++) s += face(sz, T[i], faces[i], L[i]); return '<div class="ht-solid" style="width:' + sz + 'px;height:' + sz + 'px">' + s + '</div>'; }
+  function dieFace(f) { return sv(30, 30, '<rect x="0" y="0" width="30" height="30" rx="5" fill="#fbfaf7" stroke="#e2ddd2"/>' + (f ? '<g transform="translate(3.5,3) scale(.95)">' + ic[f]() + '</g>' : '')); }
+  var dodeca = (function () {
+    var p = (1 + Math.sqrt(5)) / 2, q = 1 / p, V = [], N = [], F = [];
+    [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { [-1, 1].forEach(function (c) { V.push([a, b, c]); }); V.push([0, a * q, b * p]); V.push([a * q, b * p, 0]); V.push([a * p, 0, b * q]); N.push([0, a * p, b]); N.push([a * p, b, 0]); N.push([a, 0, b * p]); }); });
+    function nz(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function cr(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    N = N.map(nz); var n0 = N[0], ax = nz(cr(n0, [0, 0, 1])), an = Math.acos(dot(n0, [0, 0, 1])), co = Math.cos(an), si = Math.sin(an);
+    function rot(v) { var c = cr(ax, v), d = dot(ax, v); return [v[0] * co + c[0] * si + ax[0] * d * (1 - co), v[1] * co + c[1] * si + ax[1] * d * (1 - co), v[2] * co + c[2] * si + ax[2] * d * (1 - co)]; }
+    V = V.map(rot); N = N.map(rot);
+    N.forEach(function (n) {
+      var vs = V.map(function (v) { return { v: v, d: dot(v, n) }; }).sort(function (a, b) { return b.d - a.d; }).slice(0, 5).map(function (o) { return o.v; });
+      var c = [0, 0, 0]; vs.forEach(function (v) { c[0] += v[0] / 5; c[1] += v[1] / 5; c[2] += v[2] / 5; });
+      var u = nz([vs[0][0] - c[0], vs[0][1] - c[1], vs[0][2] - c[2]]), w = cr(n, u);
+      var pts = vs.map(function (v) { var r = [v[0] - c[0], v[1] - c[1], v[2] - c[2]]; return [dot(r, u), dot(r, w)]; }).sort(function (a, b) { return Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]); });
+      F.push({ n: n, c: c, u: u, w: w, pts: pts });
+    });
+    return F;
+  })();
+  function d12solid() {
+    var k = 9.6, rp = 0, s = '', Lt = [-.35, -.55, .76];
+    dodeca.forEach(function (f) { f.pts.forEach(function (pt) { rp = Math.max(rp, Math.hypot(pt[0], pt[1]) * k); }); });
+    dodeca.forEach(function (f, i) {
+      var poly = f.pts.map(function (pt) { return (pt[0] * k).toFixed(2) + ',' + (pt[1] * k).toFixed(2); }).join(' ');
+      var lit = (.62 + .45 * Math.max(0, f.n[0] * Lt[0] + f.n[1] * Lt[1] + f.n[2] * Lt[2])).toFixed(2);
+      var m = 'matrix3d(' + [f.u[0], f.u[1], f.u[2], 0, f.w[0], f.w[1], f.w[2], 0, f.n[0], f.n[1], f.n[2], 0, f.c[0] * k, f.c[1] * k, f.c[2] * k, 1].map(function (x) { return +x.toFixed(4); }).join(',') + ')';
+      var num = i === 0 ? '<text class="v" x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="' + D + '" font-family="sans-serif">3</text>' : '<text x="0" y="3.5" font-size="8" font-weight="700" text-anchor="middle" fill="#8f879c" font-family="sans-serif">' + [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 0, 2][i] + '</text>';
+      s += '<div class="ht-f" style="width:' + (2 * rp).toFixed(1) + 'px;height:' + (2 * rp).toFixed(1) + 'px;left:' + (18 - rp).toFixed(1) + 'px;top:' + (18 - rp).toFixed(1) + 'px;transform:' + m + ';filter:brightness(' + lit + ')"><svg width="' + (2 * rp).toFixed(1) + '" height="' + (2 * rp).toFixed(1) + '" viewBox="' + (-rp).toFixed(1) + ' ' + (-rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + '"><polygon points="' + poly + '" fill="#f4f1f7" stroke="#bfb7cc" stroke-width=".7" stroke-linejoin="round"/>' + num + '</svg></div>';
+    });
+    return '<div class="ht-solid" style="width:36px;height:36px">' + s + '</div>';
+  }
+  var SOLID = {
+    wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(''), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
+    cube: function (it) { var f = sv(20, 20, '<rect x="0" y="0" width="20" height="20" rx="2.5" fill="' + it.c + '"/><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#fff" opacity=".18"/>'); return cube(20, [f, f, f, f, f, f]); },
+    d12: function () { return d12solid(); }
+  };
   var cx = CW / 2, cnt = [0, 0, 0], nc = { deck: 0, wdie: 0, cube: 0, coin: 0 };
   items.forEach(function (it) {
-    var el = document.createElement('div'); el.className = 'ht-piece'; var art = draw[it.k](it.c, it.o, it.f), th = THICK[it.k] || [3, 1.5], lay = '';
-    for (var li = th[0]; li >= 1; li--) lay += '<div class="ht-l" style="transform:translateZ(-' + (li * th[1]).toFixed(1) + 'px)">' + art + '</div>';
-    el.innerHTML = '<div class="ht-3d"><div class="ht-l ht-front">' + art + '</div>' + lay + '</div>'; cv.appendChild(el); it.el = el;
+    var el = document.createElement('div'); el.className = 'ht-piece';
+    if (SOLID[it.k]) el.innerHTML = '<div class="ht-3d">' + SOLID[it.k](it) + '</div>';
+    else { var art = draw[it.k](it.c, it.o, it.f), th = THICK[it.k] || [3, 1.5], lay = '';
+      for (var li = th[0]; li >= 1; li--) lay += '<div class="ht-l" style="transform:translateZ(-' + (li * th[1]).toFixed(1) + 'px)">' + art + '</div>';
+      el.innerHTML = '<div class="ht-3d"><div class="ht-l ht-front">' + art + '</div>' + lay + '</div>'; }
+    cv.appendChild(el); it.el = el;
     it.m = { x: 10 + Math.random() * (CW - 60), y: 10 + Math.random() * (CH - 60), r: Math.random() * 160 - 80 };
     var k;
     if (it.o === 0) { k = cnt[0]++; it.d = { x: 10, y: 60 + k * 50, r: 0 }; }
@@ -275,7 +318,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   function setHint() { hint.textContent = (touch ? 'Tap or shake to ' : 'Click to ') + (mode === 'm' ? 'sort' : mode === 's' ? 'deal' : 'shuffle'); }
   function go(m) {
     mode = m; host.classList.toggle('dealt', m === 'd'); host.classList.toggle('sorted', m === 's');
-    if (m === 'm') { spill(); var ts = d12el ? d12el.querySelectorAll('text') : [], t = ts[0]; if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); for (var ti = 0; ti < ts.length; ti++) ts[ti].textContent = nv; } }
+    if (m === 'm') { spill(); var ts = d12el ? d12el.querySelectorAll('text.v') : [], t = ts[0]; if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); for (var ti = 0; ti < ts.length; ti++) ts[ti].textContent = nv; } }
     set(function (it) { return m === 'd' ? it.d : m === 's' ? it.s : it.m; });
     setHint();
   }
@@ -293,19 +336,21 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   function scaleNow() { return host.clientWidth ? Math.min(1.1, host.clientWidth / CW) : 1; }
   function launch() {
     flipped = true; host.classList.add('flipped'); if (heroEl) heroEl.classList.add('tossing');
+    /* Every flip is different: the table tips a random way, with a random strength */
+    var dirX = (Math.random() - .5) * 900, pow = .75 + Math.random() * .6, spread = .6 + Math.random() * .9; GR = 2100 + Math.random() * 600;
     items.forEach(function (it) {
       var e = it.el, P = PHYS[it.k] || { m: 1, k: .3, sp: 1, ax: 'r' }, ex = parseFloat(e.style.getPropertyValue('--ex')) || (Math.random() - .5), ey = parseFloat(e.style.getPropertyValue('--ey')) || 0;
       var sc = 1 / Math.sqrt(P.m), ax = P.ax === 'x' ? [1, (Math.random() - .5) * .5, (Math.random() - .5) * .4] : P.ax === 'y' ? [(Math.random() - .5) * .3, 1, (Math.random() - .5) * .2] : P.ax === 'z' ? [(Math.random() - .5) * .5, (Math.random() - .5) * .5, 1] : [Math.random() - .5, Math.random() - .5, Math.random() - .5];
-      it.ph = { P: P, x: 0, y: 0, vx: (ex * 360 + (Math.random() - .5) * 520) * Math.sqrt(sc), vy: -Math.min(2100, (820 + Math.random() * 520) * sc) + ey * 120,
-        r: 0, vr: (Math.random() < .5 ? -1 : 1) * (300 + Math.random() * 700) * P.sp, ax: ax, z: 0, vz: (.5 + Math.random() * 1.1) * (P.m < .5 ? 1.3 : 1), ph: Math.random() * 6.28, dl: Math.random() * .1, end: 1.3 + (1 - Math.min(1, P.m)) * 1.5 };
+      it.ph = { P: P, x: 0, y: 0, vx: (dirX + ex * 360 * spread + (Math.random() - .5) * 620) * Math.sqrt(sc), vy: -Math.min(2300, (700 + Math.random() * 760) * sc * pow) + ey * 120,
+        r: 0, vr: (Math.random() < .5 ? -1 : 1) * (300 + Math.random() * 700) * P.sp, ax: ax, z: 0, vz: (.5 + Math.random() * 1.1) * (P.m < .5 ? 1.3 : 1), ph: Math.random() * 6.28, dl: Math.random() * (.05 + Math.random() * .18), end: 1.3 + (1 - Math.min(1, P.m)) * 1.5 };
       e.style.transition = 'transform 1.1s cubic-bezier(.3,1.2,.4,1)'; e.firstElementChild.style.transition = 'none';
     });
     t0 = last = performance.now(); if (!simRaf) simRaf = requestAnimationFrame(step);
   }
-  var last = 0;
+  var last = 0, GR = 2400;
   function step(now) {
     simRaf = 0; if (!flipped) return;
-    var t = (now - t0) / 1000, dt = Math.min(.033, (now - last) / 1000), s = scaleNow(), G = 2400, alive = false; last = now;
+    var t = (now - t0) / 1000, dt = Math.min(.033, (now - last) / 1000), s = scaleNow(), G = GR, alive = false; last = now;
     items.forEach(function (it) {
       var q = it.ph, P = q.P, e = it.el, w = e.firstElementChild;
       if (t >= q.dl) {

@@ -972,4 +972,8 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 /* While the pieces are in the air they pass in front of the section bar */
 nav { z-index: 11; }
 .hero.tossing .wrap { z-index: 10; }
+/* Solid pieces (cubes and the d12) */
+.ht-solid { position: relative; transform-style: preserve-3d; }
+.ht-f { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+.ht-piece .ht-f svg { filter: none; }
 html { visibility: visible !important; }
