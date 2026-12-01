@@ -1302,4 +1302,16 @@ nav { z-index: 11; }
 /* Jump chips: the old hero-chip hover, a golden edge and a small lift */
 .jchip { transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease; }
 @media (hover: hover) { .jchip:not(.on):hover { transform: translateY(-2px); border-color: #ffcc55; color: #fff; box-shadow: 0 6px 16px rgba(255, 204, 85, .12); } .jchip.on:hover { transform: translateY(-2px); } }
+/* Hero flip: table, shadows */
+.hero-table.flipped .ht-shadows { position: absolute; inset: 0; pointer-events: none; }
+.ht-sh { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent); opacity: 0; filter: blur(3px); }
+.hero-table:not(.flipped) .ht-sh { opacity: 0 !important; }
+/* Hero flip: build-up and release */
+.hero-table { --charge: 0; }
+.hero-table.charging .ht-board { transform: perspective(700px) rotateX(calc(var(--charge) * 14deg)) scale(calc(1 - var(--charge) * .03)); transition: none; }
+.hero-table.charging::after { content: ''; position: absolute; left: 10%; right: 10%; top: 20%; bottom: 10%; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 212, 102, calc(var(--charge) * var(--charge) * .55)), transparent); filter: blur(10px); }
+.ht-burst { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(closest-side, rgba(255, 212, 102, .22), rgba(255, 159, 138, .08) 60%, transparent); animation: htBurst .7s ease-out forwards; }
+@keyframes htBurst { from { transform: scale(.6); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+.hero.shake .wrap { animation: htShake .26s ease-out; }
+@keyframes htShake { 25% { translate: -2px 1px; } 50% { translate: 2px -1px; } 75% { translate: -1px 0; } }
 html { visibility: visible !important; }
