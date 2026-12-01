@@ -1008,4 +1008,37 @@ nav { z-index: 11; }
 @media (max-width: 600px) { .quote { padding: 92px 24px 26px; } .q-meeple { left: 24px; top: 24px; width: 44px; height: 44px; } .q-meeple .m3 { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .quote, .quote:hover, .q-meeple .m3 { transform: none !important; } }
 
+/* Summary and audience cards: same tilt, light and gradient edge as the stat cards */
+.tldr, .duo { perspective: 900px; }
+.tldr > div, .duo-item, .reveal.in.duo-item { position: relative; isolation: isolate; overflow: hidden; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease, opacity .7s ease; }
+.tldr > div::before, .duo-item::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 212, 102, .26), transparent 65%); }
+.tldr > div::after, .duo-item::after { content: ''; position: absolute; inset: 0; border-radius: 19px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.duo-item::after { border-radius: 15px; }
+.duo-icon { display: inline-block; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+@media (hover: hover) {
+  .tldr > div:hover, .duo-item:hover, .reveal.in.duo-item:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .tldr > div:hover::before, .tldr > div:hover::after, .duo-item:hover::before, .duo-item:hover::after { opacity: 1; }
+  .duo-item:hover .duo-icon { transform: translateY(-6px) rotate(-10deg) scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) { .tldr > div, .duo-item, .duo-icon { transform: none !important; } }
+/* Findings: the label column takes the width of the longest label, so words are never cut */
+.findings { grid-template-columns: max-content 1fr; column-gap: 20px; }
+.findings li { grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 20px; }
+.findings b { min-width: 60px; padding-right: 2px; }
+@media (max-width: 720px) { .findings li { grid-template-columns: subgrid; } .findings b { font-size: 20px; } }
+/* Insight cards: same tilt and light as the other cards, the dot becomes a game disc that flips on hover */
+.insights { perspective: 900px; }
+.insight { position: relative; isolation: isolate; overflow: hidden; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease, opacity .7s ease; }
+.insight::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 212, 102, .24), transparent 65%); }
+.insight::after { content: ''; position: absolute; inset: 0; border-radius: 19px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.insights .n::before { --dc: #ffd466; --de: #c99a1a; width: 14px; height: 14px; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), var(--dc); box-shadow: 0 2.5px 0 var(--de), 0 4px 6px rgba(0,0,0,.18); margin-right: 12px; position: relative; top: -2px; transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+.insights .insight:nth-child(4n+2) .n::before { --dc: #ff9f8a; --de: #d0644d; }
+.insights .insight:nth-child(4n+3) .n::before { --dc: #a98bff; --de: #7a52e0; }
+.insights .insight:nth-child(4n+4) .n::before { --dc: #5fd3c0; --de: #2a9d8a; }
+@media (hover: hover) {
+  .insight:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .14), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; }
+  .insight:hover::before, .insight:hover::after { opacity: 1; }
+  .insight:hover .n::before { transform: translateY(-5px) rotateX(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .insight, .insights .n::before { transform: none !important; } }
 html { visibility: visible !important; }
