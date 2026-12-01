@@ -238,9 +238,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     meeple: { m: .9, k: .35, sp: .9, ax: 'r' }, cube: { m: .6, k: .25, sp: 1.3, ax: 'r' }, wdie: { m: 1, k: .25, sp: 1, ax: 'r' }, d12: { m: .9, k: .3, sp: 1.1, ax: 'r' },
     dino: { m: 1.4, k: .15, sp: .5, ax: 'z' }, trophy: { m: 1.6, k: .12, sp: .5, ax: 'z' }, loco: { m: 2.4, k: .08, sp: .35, ax: 'z' } };
   /* Real 3D solids: the Perseverance dice and the small cubes are cubes, the d12 is a dodecahedron */
+  function tilt() { return 'rotateX(' + (-22 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + ((Math.random() < .5 ? -1 : 1) * (24 + Math.random() * 16)).toFixed(0) + 'deg)'; }
   function face(sz, tf, body, lit) { return '<div class="ht-f" style="width:' + sz + 'px;height:' + sz + 'px;transform:' + tf + ';filter:brightness(' + lit + ')">' + body + '</div>'; }
   function cube(sz, faces) { var h = sz / 2, T = ['translateZ(' + h + 'px)', 'rotateY(180deg) translateZ(' + h + 'px)', 'rotateY(90deg) translateZ(' + h + 'px)', 'rotateY(-90deg) translateZ(' + h + 'px)', 'rotateX(90deg) translateZ(' + h + 'px)', 'rotateX(-90deg) translateZ(' + h + 'px)'], L = [1, .62, .78, .7, .92, .55], s = '';
-    for (var i = 0; i < 6; i++) s += face(sz, T[i], faces[i], L[i]); return '<div class="ht-solid" style="width:' + sz + 'px;height:' + sz + 'px">' + s + '</div>'; }
+    for (var i = 0; i < 6; i++) s += face(sz, T[i], faces[i], L[i]); return '<div class="ht-solid" style="width:' + sz + 'px;height:' + sz + 'px;transform:' + tilt() + '">' + s + '</div>'; }
   function dieFace(f) { return sv(30, 30, '<rect x="0" y="0" width="30" height="30" rx="5" fill="#fbfaf7" stroke="#e2ddd2"/>' + (f ? '<g transform="translate(3.5,3) scale(.95)">' + ic[f]() + '</g>' : '')); }
   var dodeca = (function () {
     var p = (1 + Math.sqrt(5)) / 2, q = 1 / p, V = [], N = [], F = [];
@@ -270,10 +271,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var num = i === 0 ? '<text class="v" x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="' + D + '" font-family="sans-serif">3</text>' : '<text x="0" y="3.5" font-size="8" font-weight="700" text-anchor="middle" fill="#8f879c" font-family="sans-serif">' + [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 0, 2][i] + '</text>';
       s += '<div class="ht-f" style="width:' + (2 * rp).toFixed(1) + 'px;height:' + (2 * rp).toFixed(1) + 'px;left:' + (18 - rp).toFixed(1) + 'px;top:' + (18 - rp).toFixed(1) + 'px;transform:' + m + ';filter:brightness(' + lit + ')"><svg width="' + (2 * rp).toFixed(1) + '" height="' + (2 * rp).toFixed(1) + '" viewBox="' + (-rp).toFixed(1) + ' ' + (-rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + '"><polygon points="' + poly + '" fill="#f4f1f7" stroke="#bfb7cc" stroke-width=".7" stroke-linejoin="round"/>' + num + '</svg></div>';
     });
-    return '<div class="ht-solid" style="width:36px;height:36px">' + s + '</div>';
+    return '<div class="ht-solid" style="width:36px;height:36px;transform:rotateX(' + (-18 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + (14 + Math.random() * 16).toFixed(0) + 'deg)">' + s + '</div>';
   }
   var SOLID = {
-    wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(''), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
+    wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(o[Math.floor(Math.random() * 3)]), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
     cube: function (it) { var f = sv(20, 20, '<rect x="0" y="0" width="20" height="20" rx="2.5" fill="' + it.c + '"/><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#fff" opacity=".18"/>'); return cube(20, [f, f, f, f, f, f]); },
     d12: function () { return d12solid(); }
   };
