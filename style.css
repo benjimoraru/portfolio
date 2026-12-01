@@ -1314,4 +1314,5 @@ nav { z-index: 11; }
 @keyframes htBurst { from { transform: scale(.6); opacity: 1; } to { transform: scale(5); opacity: 0; } }
 .hero.shake .wrap { animation: htShake .26s ease-out; }
 @keyframes htShake { 25% { translate: -2px 1px; } 50% { translate: 2px -1px; } 75% { translate: -1px 0; } }
+.ht-f { -webkit-backface-visibility: hidden; }
 html { visibility: visible !important; }

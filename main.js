@@ -275,6 +275,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     });
     return '<div class="ht-solid" style="width:36px;height:36px;transform:rotateX(' + (-18 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + (14 + Math.random() * 16).toFixed(0) + 'deg)">' + s + '</div>';
   }
+  /* Safari on iPhone does not assemble the 12 faces correctly, so there the d12 keeps its flat drawing */
+  var FLAT_D12 = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
   var SOLID = {
     wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(o[Math.floor(Math.random() * 3)]), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
     cube: function (it) { var f = sv(20, 20, '<rect x="0" y="0" width="20" height="20" fill="' + it.c + '"/><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#fff" opacity=".18"/>'); return cube(20, [f, f, f, f, f, f]); },
@@ -284,7 +286,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var cx = CW / 2, cnt = [0, 0, 0], nc = { deck: 0, wdie: 0, cube: 0, coin: 0 };
   items.forEach(function (it) {
     var el = document.createElement('div'); el.className = 'ht-piece';
-    if (SOLID[it.k]) el.innerHTML = '<div class="ht-3d">' + SOLID[it.k](it) + '</div>';
+    if (SOLID[it.k] && !(it.k === 'd12' && FLAT_D12)) el.innerHTML = '<div class="ht-3d">' + SOLID[it.k](it) + '</div>';
     else { var art = draw[it.k](it.c, it.o, it.f), th = THICK[it.k] || [3, 1.5], lay = '';
       for (var li = th[0]; li >= 1; li--) lay += '<div class="ht-l" style="transform:translateZ(-' + (li * th[1]).toFixed(1) + 'px)">' + art + '</div>';
       var rest = TILT[it.k] ? ' style="transform:rotateX(' + (-16 - Math.random() * 12).toFixed(0) + 'deg) rotateY(' + ((Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 14)).toFixed(0) + 'deg)"' : '';
@@ -323,7 +325,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   function setHint() { hint.textContent = (touch ? 'Tap or shake to ' : 'Click to ') + (mode === 'm' ? 'sort' : mode === 's' ? 'deal' : 'shuffle'); }
   function go(m) {
     mode = m; host.classList.toggle('dealt', m === 'd'); host.classList.toggle('sorted', m === 's');
-    if (m === 'm') { spill(); var ts = d12el ? d12el.querySelectorAll('text.v') : [], t = ts[0]; if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); for (var ti = 0; ti < ts.length; ti++) ts[ti].textContent = nv; } }
+    if (m === 'm') { spill(); var ts = d12el ? d12el.querySelectorAll('text.v') : []; if (d12el && !ts.length) ts = d12el.querySelectorAll('text'); var t = ts[0]; if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); for (var ti = 0; ti < ts.length; ti++) ts[ti].textContent = nv; } }
     set(function (it) { return m === 'd' ? it.d : m === 's' ? it.s : it.m; });
     setHint();
   }
