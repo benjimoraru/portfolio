@@ -719,9 +719,9 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     else f.addEventListener('click', start);
     img.addEventListener('transitionend', function (e) {
       if (e.propertyName !== 'object-position') return;
-      if (f.classList.contains('play')) t = setTimeout(stop, 2000); else queue(2000);
+      if (f.classList.contains('play')) t = setTimeout(stop, 1600); else queue(1200);
     });
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) queue(700); else { clearTimeout(auto); stop(); } }, { threshold: 0.5 }).observe(f);
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) queue(120); else { clearTimeout(auto); stop(); } }, { threshold: 0.25 }).observe(f);
   });
 })();
 
@@ -731,5 +731,18 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   document.querySelectorAll('.card').forEach(function (c) {
     var v = c.querySelector('.card-visual'); if (!v) return;
     c.addEventListener('mousemove', function (e) { var r = v.getBoundingClientRect(); v.style.setProperty('--mx', (e.clientX - r.left) + 'px'); v.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+})();
+
+/* Stat cards: tilt toward the pointer, light follows it */
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.stat').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      c.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 12).toFixed(2) + 'deg');
+    });
+    c.addEventListener('mouseleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
 })();
