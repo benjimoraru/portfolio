@@ -1170,4 +1170,46 @@ nav { z-index: 11; }
   .pains li:hover::before { transform: translateY(-3px) rotateX(360deg); }
 }
 @media (prefers-reduced-motion: reduce) { .persona div, .hmw div, .pains li, .journey li, .journey b { transform: none !important; } }
+/* Touch screens: no sticky hover. Cards play their hover once when they scroll into view and once per tap (class .hov, set by main.js) */
+@media (hover: none) {
+  .card:hover:not(.hov), .duo-item:hover:not(.hov), .reveal.in.stat:hover:not(.hov), .reveal.in.duo-item:hover:not(.hov), .decision:hover, .reveal.in.decision:hover, .shot:hover, .portrait:hover, .chip:hover, .button:hover, .mini:hover { transform: none; }
+  .card:hover:not(.hov) .mock, .card:hover:not(.hov) .more, .mini:hover .mini-go { transform: none; }
+  .shot:hover { box-shadow: none; }
+.card.hov { transform: translateY(-8px); box-shadow: 0 32px 70px rgba(122, 82, 224, .22), 0 12px 28px rgba(0, 0, 0, .12); }
+  .card.hov::after { opacity: 1; }
+  .card.hov .card-visual::before { opacity: 1; }
+  .card.hov .mock { transform: translateY(-10px) rotate(-2deg) scale(1.04); box-shadow: 0 30px 60px rgba(0, 0, 0, .4); }
+  .card.hov .score-coin { transform: rotate(10deg) translateY(-6px) scale(1.08); }
+  .card.hov .more { transform: translateX(8px); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat.hov, .stats .stat.reveal.in.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .stat.hov::before, .stat.hov::after { opacity: 1; }
+  .stat.hov b { transform: scale(1.08) translateY(-2px); }
+.quote.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .quote.hov::before, .quote.hov::after { opacity: 1; }
+  .quote.hov .q-meeple .m3 { transform: translateY(-10px) rotateX(-10deg) rotateY(332deg); }
+  .quote.hov .q-meeple::after { transform: scale(.7); opacity: .6; }
+.tldr > div.hov, .duo-item.hov, .reveal.in.duo-item.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .tldr > div.hov::before, .tldr > div.hov::after, .duo-item.hov::before, .duo-item.hov::after { opacity: 1; }
+  .duo-item.hov .duo-icon { transform: translateY(-6px) rotate(-10deg) scale(1.2); }
+.insight.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .14), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; }
+  .insight.hov::before, .insight.hov::after { opacity: 1; }
+  .insight.hov .n::before { transform: translateY(-5px) rotateX(360deg); }
+.duo-item.hov .duo-icon.piece { transform: none; } .duo-item.hov .duo-icon.piece .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(332deg); }
+.tldr > div.hov { box-shadow: 0 22px 44px rgba(122, 82, 224, .22), 0 8px 18px rgba(0, 0, 0, .05); }
+.lesson.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .lesson.hov::before, .lesson.hov::after { opacity: 1; }
+  .lesson.hov .ln { transform: scale(1.1) translateY(-2px); }
+  .next-turn.hov .duo-icon.piece .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(332deg); }
+.next-turn.hov .duo-icon.piece::after { transform: scale(.7); opacity: .6; }
+.flow.path li.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .flow.path li.hov::before, .flow.path li.hov::after { opacity: 1; }
+  .flow.path li.hov b { transform: translateY(-6px) rotateX(360deg); }
+.next-turn.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .22), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; }
+  .next-turn.hov::before, .next-turn.hov::after { opacity: 1; }
+.persona div.hov, .hmw div.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 20px 40px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; }
+  .persona div.hov::before, .persona div.hov::after, .hmw div.hov::before, .hmw div.hov::after { opacity: 1; }
+  .pains li.hov { transform: translateX(6px); box-shadow: 0 10px 24px rgba(0,0,0,.06); background: var(--surface); }
+  .pains li.hov::after { opacity: 1; }
+  .pains li.hov::before { transform: translateY(-3px) rotateX(360deg); }
+}
 html { visibility: visible !important; }

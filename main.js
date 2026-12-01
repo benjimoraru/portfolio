@@ -713,13 +713,14 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       f.classList.add('play');
     }
     function stop() { clearTimeout(t); img.style.transition = 'object-position .6s cubic-bezier(.2,.8,.2,1)'; f.classList.remove('play'); }
+    var TOUCH = !window.matchMedia('(hover: hover)').matches;
     var vis = false, auto = null, RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function queue(ms) { clearTimeout(auto); if (vis && !RED) auto = setTimeout(function () { if (vis) start(); }, ms); }
     if (window.matchMedia('(hover: hover)').matches) f.addEventListener('mouseenter', start);
     else f.addEventListener('click', start);
     img.addEventListener('transitionend', function (e) {
       if (e.propertyName !== 'object-position') return;
-      if (f.classList.contains('play')) t = setTimeout(stop, 1600); else queue(1200);
+      if (f.classList.contains('play')) t = setTimeout(stop, 1600); else if (!TOUCH) queue(1200);
     });
     new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) queue(120); else { clearTimeout(auto); stop(); } }, { threshold: 0.25 }).observe(f);
   });
@@ -771,5 +772,15 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var j = document.querySelector('.journey'); if (!j || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var li = j.querySelectorAll('li'), i = -1, t = null;
   function tick() { li.forEach(function (x) { x.classList.remove('lit'); }); i = (i + 1) % (li.length + 2); if (i < li.length) li[i].classList.add('lit'); }
-  new IntersectionObserver(function (e) { clearInterval(t); if (e[0].isIntersecting) { tick(); t = setInterval(tick, 1300); } else { li.forEach(function (x) { x.classList.remove('lit'); }); i = -1; } }, { threshold: .35 }).observe(j);
+  var TOUCHJ = window.matchMedia('(hover: none)').matches;
+  new IntersectionObserver(function (e) { clearInterval(t); if (e[0].isIntersecting) { i = -1; tick(); t = setInterval(function () { tick(); if (TOUCHJ && i === li.length) clearInterval(t); }, 1300); } else { li.forEach(function (x) { x.classList.remove('lit'); }); i = -1; } }, { threshold: .35 }).observe(j);
+})();
+
+/* Touch screens: play the hover once when a card comes into view, and once per tap. Nothing stays on */
+(function () {
+  if (!window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li');
+  function pulse(el, wait) { clearTimeout(el._hv); el._hv = setTimeout(function () { el.classList.add('hov'); el._hv = setTimeout(function () { el.classList.remove('hov'); }, 900); }, wait || 0); }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) pulse(e.target, 450); }); }, { threshold: 0.6 });
+  els.forEach(function (el) { io.observe(el); el.addEventListener('click', function () { pulse(el, 0); }); });
 })();
