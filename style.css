@@ -976,4 +976,5 @@ nav { z-index: 11; }
 .ht-solid { position: relative; transform-style: preserve-3d; }
 .ht-f { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
 .ht-piece .ht-f svg { filter: none; }
+.ht-cf svg { width: 100%; height: 100%; }
 html { visibility: visible !important; }

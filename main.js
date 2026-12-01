@@ -240,10 +240,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     dino: { m: 1.4, k: .15, sp: .6, ax: 'r' }, trophy: { m: 1.6, k: .12, sp: .6, ax: 'y' }, loco: { m: 2.4, k: .08, sp: .45, ax: 'r' } };
   /* Real 3D solids: the Perseverance dice and the small cubes are cubes, the d12 is a dodecahedron */
   function tilt() { return 'rotateX(' + (-22 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + ((Math.random() < .5 ? -1 : 1) * (24 + Math.random() * 16)).toFixed(0) + 'deg)'; }
-  function face(sz, tf, body, lit) { return '<div class="ht-f" style="width:' + sz + 'px;height:' + sz + 'px;transform:' + tf + ';filter:brightness(' + lit + ')">' + body + '</div>'; }
+  function face(sz, tf, body, lit) { return '<div class="ht-f ht-cf" style="width:' + sz + 'px;height:' + sz + 'px;transform:' + tf + ' scale(1.025);filter:brightness(' + lit + ')">' + body + '</div>'; }
   function cube(sz, faces) { var h = sz / 2, T = ['translateZ(' + h + 'px)', 'rotateY(180deg) translateZ(' + h + 'px)', 'rotateY(90deg) translateZ(' + h + 'px)', 'rotateY(-90deg) translateZ(' + h + 'px)', 'rotateX(90deg) translateZ(' + h + 'px)', 'rotateX(-90deg) translateZ(' + h + 'px)'], L = [1, .62, .78, .7, .92, .55], s = '';
     for (var i = 0; i < 6; i++) s += face(sz, T[i], faces[i], L[i]); return '<div class="ht-solid" style="width:' + sz + 'px;height:' + sz + 'px;transform:' + tilt() + '">' + s + '</div>'; }
-  function dieFace(f) { return sv(30, 30, '<rect x="0" y="0" width="30" height="30" rx="5" fill="#fbfaf7" stroke="#e2ddd2"/>' + (f ? '<g transform="translate(3.5,3) scale(.95)">' + ic[f]() + '</g>' : '')); }
+  function dieFace(f) { return sv(30, 30, '<rect x="0" y="0" width="30" height="30" fill="#fbfaf7"/><rect x=".6" y=".6" width="28.8" height="28.8" rx="4" fill="none" stroke="#fff" stroke-width="1.2"/>' + (f ? '<g transform="translate(3.5,3) scale(.95)">' + ic[f]() + '</g>' : '')); }
   var dodeca = (function () {
     var p = (1 + Math.sqrt(5)) / 2, q = 1 / p, V = [], N = [], F = [];
     [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { [-1, 1].forEach(function (c) { V.push([a, b, c]); }); V.push([0, a * q, b * p]); V.push([a * q, b * p, 0]); V.push([a * p, 0, b * q]); N.push([0, a * p, b]); N.push([a * p, b, 0]); N.push([a, 0, b * p]); }); });
@@ -276,7 +276,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   }
   var SOLID = {
     wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(o[Math.floor(Math.random() * 3)]), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
-    cube: function (it) { var f = sv(20, 20, '<rect x="0" y="0" width="20" height="20" rx="2.5" fill="' + it.c + '"/><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#fff" opacity=".18"/>'); return cube(20, [f, f, f, f, f, f]); },
+    cube: function (it) { var f = sv(20, 20, '<rect x="0" y="0" width="20" height="20" fill="' + it.c + '"/><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#fff" opacity=".18"/>'); return cube(20, [f, f, f, f, f, f]); },
     d12: function () { return d12solid(); }
   };
   var cx = CW / 2, cnt = [0, 0, 0], nc = { deck: 0, wdie: 0, cube: 0, coin: 0 };
@@ -363,7 +363,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       }
       e.style.translate = (q.x / s).toFixed(1) + 'px ' + (q.y / s).toFixed(1) + 'px';
       w.style.rotate = q.ax[0].toFixed(2) + ' ' + q.ax[1].toFixed(2) + ' ' + q.ax[2].toFixed(2) + ' ' + q.r.toFixed(1) + 'deg';
-      w.style.scale = (1 + q.z * 1.5).toFixed(3);
+      var sc3 = (1 + q.z * 1.5).toFixed(3); w.style.scale = sc3 + ' ' + sc3 + ' ' + sc3;
       var o = t < q.end ? 1 : Math.max(0, 1 - (t - q.end) / .6); e.style.opacity = o.toFixed(3);
       if (o > 0) alive = true;
     });
