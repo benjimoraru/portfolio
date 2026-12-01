@@ -757,7 +757,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Stat cards: tilt toward the pointer, light follows it */
 (function () {
   if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat').forEach(function (c) {
+  document.querySelectorAll('.stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat, .ai-item, .skills li').forEach(function (c) {
     c.addEventListener('mousemove', function (e) {
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
@@ -779,7 +779,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Touch screens: a card plays its hover only when tapped, then turns off by itself */
 (function () {
   if (!window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat');
+  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat, .ai-item, .skills li');
   function pulse(el, wait) { clearTimeout(el._hv); el._hv = setTimeout(function () { el.classList.add('hov'); el._hv = setTimeout(function () { el.classList.remove('hov'); }, 900); }, wait || 0); }
   els.forEach(function (el) { el.addEventListener('click', function () { pulse(el, 0); }); });
 })();

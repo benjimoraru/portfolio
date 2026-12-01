@@ -1223,4 +1223,33 @@ nav { z-index: 11; }
 .chat::after { content: ''; position: absolute; inset: 0; border-radius: 19px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 @media (hover: hover) { .chat:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 20px 40px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; } .chat:hover::before, .chat:hover::after { opacity: 1; } }
 @media (hover: none) { .chat.hov { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(122, 82, 224, .16); border-color: transparent; } .chat.hov::before, .chat.hov::after { opacity: 1; } }
+/* What I do: each skill is a row with a game disc; on hover it slides, the disc flips and a gradient edge appears */
+.skills li { position: relative; isolation: isolate; border-left: 0; padding: 12px 16px 12px 46px; border-radius: 14px; transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s ease, box-shadow .3s ease; }
+.skills li::after { content: ''; position: absolute; left: 16px; top: 17px; width: 14px; height: 14px; border-radius: 50%; --dc: #ffd466; --de: #c99a1a; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), var(--dc); box-shadow: 0 2.5px 0 var(--de), 0 4px 6px rgba(0,0,0,.16); transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+.skills li:nth-child(4n+2)::after { --dc: #ff9f8a; --de: #d0644d; } .skills li:nth-child(4n+3)::after { --dc: #a98bff; --de: #7a52e0; } .skills li:nth-child(4n+4)::after { --dc: #5fd3c0; --de: #2a9d8a; }
+.skills li::before { content: ''; position: absolute; inset: 0; border-radius: 13px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.skills { gap: 6px; }
+/* How I use AI: cards with tilt, light and gradient edge, violet labels */
+.ai-grid { perspective: 900px; }
+.ai-item { position: relative; isolation: isolate; overflow: hidden; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease, opacity .7s ease; }
+.ai-item span { color: #6a42d0; transition: letter-spacing .4s ease; }
+.ai-item::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 212, 102, .26), transparent 65%); }
+.ai-item::after { content: ''; position: absolute; inset: 0; border-radius: 19px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+@media (hover: hover) {
+  .skills li:hover { transform: translateX(8px); background: var(--surface); box-shadow: 0 12px 26px rgba(0,0,0,.06); }
+  .skills li:hover::before { opacity: 1; }
+  .skills li:hover::after { transform: translateY(-4px) rotateX(360deg); }
+  .ai-item:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .ai-item:hover::before, .ai-item:hover::after { opacity: 1; }
+  .ai-item:hover span { letter-spacing: .14em; }
+}
+@media (hover: none) {
+  .skills li.hov { transform: translateX(8px); background: var(--surface); box-shadow: 0 12px 26px rgba(0,0,0,.06); }
+  .skills li.hov::before { opacity: 1; }
+  .skills li.hov::after { transform: translateY(-4px) rotateX(360deg); }
+  .ai-item.hov { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 22px 44px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .06); border-color: transparent; }
+  .ai-item.hov::before, .ai-item.hov::after { opacity: 1; }
+  .ai-item.hov span { letter-spacing: .14em; }
+}
+@media (prefers-reduced-motion: reduce) { .skills li, .ai-item, .skills li::after { transform: none !important; } }
 html { visibility: visible !important; }
