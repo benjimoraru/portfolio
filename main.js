@@ -757,7 +757,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Stat cards: tilt toward the pointer, light follows it */
 (function () {
   if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li').forEach(function (c) {
+  document.querySelectorAll('.stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat').forEach(function (c) {
     c.addEventListener('mousemove', function (e) {
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
@@ -779,7 +779,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Touch screens: play the hover once when a card comes into view, and once per tap. Nothing stays on */
 (function () {
   if (!window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li');
+  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat');
   function pulse(el, wait) { clearTimeout(el._hv); el._hv = setTimeout(function () { el.classList.add('hov'); el._hv = setTimeout(function () { el.classList.remove('hov'); }, 900); }, wait || 0); }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) pulse(e.target, 450); }); }, { threshold: 0.6 });
   els.forEach(function (el) { io.observe(el); el.addEventListener('click', function () { pulse(el, 0); }); });

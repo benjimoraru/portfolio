@@ -1212,4 +1212,15 @@ nav { z-index: 11; }
   .pains li.hov::after { opacity: 1; }
   .pains li.hov::before { transform: translateY(-3px) rotateX(360deg); }
 }
+/* Design Review: the Slack message rebuilt as text, so it reads clearly */
+.chat { position: relative; isolation: isolate; overflow: hidden; display: flex; gap: 14px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; text-align: left; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease; }
+.chat-av { flex: none; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.chat-b { min-width: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.chat-b p { margin: 0 0 10px; overflow-wrap: anywhere; } .chat-b p:last-child { margin-bottom: 0; }
+.chat-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px !important; } .chat-h b { font-weight: 700; } .chat-h span { font-size: 12px; color: var(--muted); }
+.chat-b a { color: #1264a3; text-decoration: none; }
+.chat::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 212, 102, .24), transparent 65%); }
+.chat::after { content: ''; position: absolute; inset: 0; border-radius: 19px; padding: 1.5px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+@media (hover: hover) { .chat:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px); transition: transform .12s ease-out, box-shadow .35s ease, border-color .3s ease; box-shadow: 0 20px 40px rgba(122, 82, 224, .16), 0 8px 18px rgba(0, 0, 0, .05); border-color: transparent; } .chat:hover::before, .chat:hover::after { opacity: 1; } }
+@media (hover: none) { .chat.hov { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(122, 82, 224, .16); border-color: transparent; } .chat.hov::before, .chat.hov::after { opacity: 1; } }
 html { visibility: visible !important; }
