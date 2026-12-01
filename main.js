@@ -745,6 +745,14 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   });
 })();
 
+/* Audience cards: build the 3D pieces */
+(function () {
+  document.querySelectorAll('.duo-icon.piece').forEach(function (p) {
+    var s = '<span class="m3">'; for (var i = 8; i >= 1; i--) s += '<i style="transform:translateZ(-' + (i * 1.2).toFixed(1) + 'px)"></i>';
+    p.innerHTML = s + '<i class="f"></i></span>';
+  });
+})();
+
 /* Stat cards: tilt toward the pointer, light follows it */
 (function () {
   if (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

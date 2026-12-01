@@ -1041,4 +1041,17 @@ nav { z-index: 11; }
   .insight:hover .n::before { transform: translateY(-5px) rotateX(360deg); }
 }
 @media (prefers-reduced-motion: reduce) { .insight, .insights .n::before { transform: none !important; } }
+/* Audience cards: 3D game pieces instead of emoji */
+.duo-icon.piece { display: block; width: 40px; height: 40px; margin-bottom: 14px; perspective: 400px; font-size: 0; }
+.duo-icon.piece .m3 { display: block; position: relative; width: 40px; height: 40px; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(-28deg); transition: transform .8s cubic-bezier(.3,1.4,.5,1); }
+.duo-icon.piece .m3 > i { position: absolute; inset: 0; background: var(--pe); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; }
+.duo-icon.piece .m3 > i.f { background: linear-gradient(160deg, rgba(255,255,255,.45), transparent 45%), var(--pc); }
+.duo-icon.piece[data-piece="meeple"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 2a6 6 0 0 1 6 6a6 6 0 0 1-1.5 4L33 15a3 3 0 0 1-1 5.5L24 20l4 13a2 2 0 0 1-2 2h-5l-3-8-3 8h-5a2 2 0 0 1-2-2l4-13-8 .5a3 3 0 0 1-1-5.5L13.5 12A6 6 0 0 1 12 8a6 6 0 0 1 6-6z'/%3E%3C/svg%3E"); }
+.duo-icon.piece[data-piece="house"] { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3 33 15v17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V15Z'/%3E%3C/svg%3E"); }
+@media (hover: hover) { .duo-item:hover .duo-icon.piece { transform: none; } .duo-item:hover .duo-icon.piece .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(332deg); } }
+/* Summary cards: violet labels, violet hover */
+.tldr span { color: #6a42d0; }
+.tldr > div::before { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(169, 139, 255, .26), transparent 65%); }
+.tldr > div::after { background: linear-gradient(135deg, #a98bff, #7a52e0); }
+@media (hover: hover) { .tldr > div:hover { box-shadow: 0 22px 44px rgba(122, 82, 224, .22), 0 8px 18px rgba(0, 0, 0, .05); } }
 html { visibility: visible !important; }
