@@ -605,7 +605,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   if (window.self !== window.top) return;
   var links = document.querySelectorAll('#work a.card, #earlier a.card, .games a.more');
   if (!links.length) return;
-  var wrap = null;
+  var wrap = null, baseLen = 0;
   var SMALL = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
   var ORDER = ['eshop.html', 'sastrify-spend.html', 'foodcircle.html', 'design-review.html', 'my-memorial.html', 'min-gava.html'];
   function open(href, push) {
@@ -615,8 +615,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     wrap.innerHTML = '<div class="cm-sheet"><div class="cm-nav"><button class="cm-btn cm-prev" aria-label="Previous case study">' + ARW('M19 12H5M11 6l-6 6 6 6') + '</button><button class="cm-btn cm-next" aria-label="Next case study">' + ARW('M5 12h14M13 6l6 6-6 6') + '</button></div><button class="cm-btn cm-close" aria-label="Close case study">' + ARW('M6 6l12 12M18 6 6 18') + '</button><div class="cm-bar" aria-hidden="true"><div class="cm-thumb"></div></div><iframe title="Case study" src="' + href + '"></iframe></div>';
     document.body.appendChild(wrap); document.documentElement.classList.add('cm-lock');
     requestAnimationFrame(function () { wrap.classList.add('open'); });
-    wrap.querySelector('.cm-close').addEventListener('click', function () { history.state && history.state.cm ? history.back() : close(); });
-    wrap.addEventListener('click', function (e) { if (e.target === wrap) { history.state && history.state.cm ? history.back() : close(); } });
+    wrap.querySelector('.cm-close').addEventListener('click', shut);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) shut(); });
     wrap.tabIndex = -1; wrap.focus({ preventScroll: true });
     var frame = wrap.querySelector('iframe');
     function go(step) {
@@ -624,7 +624,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var i = ORDER.indexOf(cur); if (i < 0) i = ORDER.indexOf(href);
       var nxt = ORDER[(i + step + ORDER.length) % ORDER.length];
       frame.classList.add('swap');
-      setTimeout(function () { frame.src = nxt; }, 180);
+      setTimeout(function () { try { frame.contentWindow.location.replace(nxt); } catch (e) { frame.src = nxt; } }, 180);
     }
     var bar = wrap.querySelector('.cm-bar'), thumb = wrap.querySelector('.cm-thumb');
     function sync() {
@@ -653,6 +653,15 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     window.addEventListener('resize', sync);
     frame.addEventListener('load', function () {
       try { frame.contentWindow.addEventListener('scroll', sync, { passive: true }); frame.contentWindow.addEventListener('resize', sync); } catch (e) {}
+      /* Links inside the case study replace the page in the sheet instead of stacking history entries */
+      try {
+        frame.contentDocument.addEventListener('click', function (ev) {
+          var a = ev.target.closest && ev.target.closest('a[href]'); if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+          var h = a.getAttribute('href'); if (a.target === '_top' || a.target === '_blank') return;
+          if (h.charAt(0) === '#') { var el = h.length > 1 && frame.contentDocument.getElementById(h.slice(1)); if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); } return; }
+          var f = h.split('#')[0].split('/').pop(); if (ORDER.indexOf(f) > -1) { ev.preventDefault(); frame.classList.add('swap'); setTimeout(function () { frame.contentWindow.location.replace(f); }, 180); }
+        });
+      } catch (e) {}
       sync(); setTimeout(sync, 600); setTimeout(sync, 2000);
       frame.classList.remove('swap');
       try { var f = frame.contentWindow.location.pathname.split('/').pop(); if (ORDER.indexOf(f) > -1) { history.replaceState({ cm: f }, '', '#case-' + f.replace('.html', '')); } } catch (e) {}
@@ -667,7 +676,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       b.addEventListener('mouseleave', function () { b.style.transform = ''; });
     });
     if (push) history.pushState({ cm: href }, '', '#case-' + href.replace('.html', ''));
+    baseLen = history.length;
   }
+  /* X, Esc and the backdrop always go straight back to the home page, however many case studies were opened */
+  function shut() { if (!wrap) return; if (history.state && history.state.cm) { var extra = Math.max(0, history.length - baseLen); history.go(-(1 + extra)); setTimeout(function () { if (wrap) close(); }, 400); } else close(); }
   function close() {
     if (!wrap) return; var w = wrap; wrap = null;
     w.classList.remove('open'); document.documentElement.classList.remove('cm-lock');
@@ -680,7 +692,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       e.preventDefault(); open(a.getAttribute('href'), true);
     });
   });
-  document.addEventListener('keydown', function (e) { if (wrap && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('input,textarea')) { wrap.querySelector(e.key === 'ArrowLeft' ? '.cm-prev' : '.cm-next').click(); } if (e.key === 'Escape' && wrap) { history.state && history.state.cm ? history.back() : close(); } });
+  document.addEventListener('keydown', function (e) { if (wrap && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('input,textarea')) { wrap.querySelector(e.key === 'ArrowLeft' ? '.cm-prev' : '.cm-next').click(); } if (e.key === 'Escape' && wrap) shut(); });
   window.addEventListener('popstate', function (e) { if (wrap && !(e.state && e.state.cm)) close(); else if (!wrap && e.state && e.state.cm) open(e.state.cm, false); });
   var m = location.hash.match(/^#case-([\w-]+)$/);
   if (m && SMALL) { location.replace(m[1] + '.html'); return; }
