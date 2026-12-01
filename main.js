@@ -255,10 +255,12 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   function spill() { items.forEach(function (it) { it.m = { x: 10 + Math.random() * (CW - 60), y: 10 + Math.random() * (CH - 60), r: Math.random() * 160 - 80 }; }); }
   function set(pick, j) {
     items.forEach(function (it) { var p = pick(it), dx = j ? Math.random() * 16 - 8 : 0, dy = j ? Math.random() * 16 - 8 : 0, dr = j ? Math.random() * 30 - 15 : 0;
-      it.el.style.transform = 'translate(' + (p.x + dx) + 'px,' + (p.y + dy) + 'px) rotate(' + (p.r + dr) + 'deg)'; });
+      it.el.style.transform = 'translate(' + (p.x + dx) + 'px,' + (p.y + dy) + 'px) rotate(' + (p.r + dr) + 'deg)';
+      it.el.style.setProperty('--ex', ((p.x + 18 - CW / 2) / (CW / 2) || .1).toFixed(2)); it.el.style.setProperty('--ey', ((p.y + 18 - CH / 2) / (CH / 2) || .1).toFixed(2)); });
   }
   function fit() { var w = host.clientWidth, s = Math.min(1.1, w / CW); cv.style.transform = 'scale(' + s + ')'; host.style.height = (CH * s) + 'px'; }
   fit(); window.addEventListener('resize', fit);
+  items.forEach(function (it) { it.el.style.setProperty('--z', (0.6 + Math.random() * 0.9).toFixed(2)); });
   var d12el = (items.filter(function (it) { return it.k === 'd12'; })[0] || {}).el;
   var mode = 'm';
   var touch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -278,6 +280,18 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   go('m');
   if (reduce) return;
+  /* Scrolling down: the pieces fly out of the table toward the viewer */
+  var flyRaf = 0;
+  function fly() {
+    flyRaf = 0;
+    var top = host.getBoundingClientRect().top + window.scrollY, vh = window.innerHeight;
+    var start = Math.max(0, top - vh * 0.35), len = vh * 0.65;
+    var p = Math.max(0, Math.min(1, (window.scrollY - start) / len));
+    host.style.setProperty('--fp', (p * p).toFixed(3));
+    host.classList.toggle('flying', p > 0);
+  }
+  window.addEventListener('scroll', function () { if (!flyRaf) flyRaf = requestAnimationFrame(fly); }, { passive: true });
+  window.addEventListener('resize', fly); fly();
   /* Phones (iOS Safari/Chrome and Android): pieces drift as the phone tilts, and a shake goes to the next step */
   var touchy = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   if (touchy && ('DeviceOrientationEvent' in window || 'DeviceMotionEvent' in window)) {
@@ -601,5 +615,14 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       if (f.classList.contains('play')) t = setTimeout(stop, 2000); else queue(2000);
     });
     new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) queue(700); else { clearTimeout(auto); stop(); } }, { threshold: 0.5 }).observe(f);
+  });
+})();
+
+/* Case study cards: a soft light follows the pointer over the visual */
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.card').forEach(function (c) {
+    var v = c.querySelector('.card-visual'); if (!v) return;
+    c.addEventListener('mousemove', function (e) { var r = v.getBoundingClientRect(); v.style.setProperty('--mx', (e.clientX - r.left) + 'px'); v.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 })();

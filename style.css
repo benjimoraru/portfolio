@@ -941,4 +941,25 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 .vtabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .vswitch.eq .vpane[data-v="m"] .shot.phone { height: var(--vh) !important; width: calc(var(--vh) * 9 / 19.5); max-width: none !important; margin: 0 auto; }
 @media (max-width: 760px) { .vswitch .vpane[data-v="m"] .shot.phone { margin: 0 auto; } .vtabs button { font-size: 13px; padding: 6px 22px; } }
+/* Hero: pieces fly toward the viewer while scrolling down (--fp goes 0 to 1) */
+.ht-piece { translate: calc(var(--ex, 0) * var(--z, 1) * var(--fp, 0) * 560px) calc(var(--ey, 0) * var(--z, 1) * var(--fp, 0) * 460px); opacity: calc(1 - var(--fp, 0) * 1.25); }
+.ht-piece svg { scale: calc(1 + var(--fp, 0) * var(--z, 1) * 6); }
+.ht-board, .ht-seat { filter: opacity(calc(1 - var(--fp, 0) * 2)); }
+.hero-table.flying .ht-piece { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .ht-piece { translate: none; opacity: 1; } .ht-piece svg { scale: none; } }
+
+/* Case study cards: a stronger hover */
+.card { position: relative; isolation: isolate; }
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 3; }
+.card-visual::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, .22), transparent 60%); }
+.card .mock { position: relative; z-index: 2; }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-8px); box-shadow: 0 32px 70px rgba(122, 82, 224, .22), 0 12px 28px rgba(0, 0, 0, .12); }
+  .card:hover::after { opacity: 1; }
+  .card:hover .card-visual::before { opacity: 1; }
+  .card:hover .mock { transform: translateY(-10px) rotate(-2deg) scale(1.04); box-shadow: 0 30px 60px rgba(0, 0, 0, .4); }
+  .card:hover .score-coin { transform: rotate(10deg) translateY(-6px) scale(1.08); }
+  .card:hover .more { transform: translateX(8px); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover, .card:hover .mock, .card:hover .score-coin { transform: none !important; } }
 html { visibility: visible !important; }
