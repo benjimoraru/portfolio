@@ -1293,4 +1293,10 @@ nav { z-index: 11; }
 @media (hover: none) { .kw-q.hov { rotate: 0deg; translate: 0 -6px; border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } .kw-q.hov blockquote::before { transform: translateY(-6px) rotateX(360deg); } }
 @media (max-width: 640px) { #kind-words .kw { width: auto; margin-left: 0; transform: none; gap: 22px; } .kw-q, .kw-q:nth-child(n) { width: auto; margin: 0 6px; padding: 26px 22px 20px; rotate: calc(var(--kr) * .5); } .kw-q:nth-child(even) { margin-left: 18px; } .kw-q:nth-child(odd) { margin-right: 18px; } }
 @media (prefers-reduced-motion: reduce) { .kw-q { transition: none; } }
+/* What I do and How might we: gradient edge as a real border too */
+.skills li::before, .hmw div::after { content: none !important; }
+.skills li { border: 1.5px solid transparent; }
+.hmw div { border: 1.5px solid transparent; }
+@media (hover: hover) { .skills li:hover { background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } .hmw div:hover { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #a98bff, #7a52e0) border-box; } }
+@media (hover: none) { .skills li.hov { background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } .hmw div.hov { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #a98bff, #7a52e0) border-box; } }
 html { visibility: visible !important; }
