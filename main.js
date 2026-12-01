@@ -779,7 +779,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Touch screens: a card plays its hover only when tapped, then turns off by itself */
 (function () {
   if (!window.matchMedia('(hover: none)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat, .ai-item, .skills li');
+  var els = document.querySelectorAll('.card, .stat, .quote, .tldr > div, .duo-item, .insight, .lesson, .flow.path li, .next-turn, .persona div, .hmw div, .pains li, .chat, .ai-item, .skills li, .kw-q');
   function pulse(el, wait) { clearTimeout(el._hv); el._hv = setTimeout(function () { el.classList.add('hov'); el._hv = setTimeout(function () { el.classList.remove('hov'); }, 900); }, wait || 0); }
   els.forEach(function (el) { el.addEventListener('click', function () { pulse(el, 0); }); });
 })();

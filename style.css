@@ -1264,4 +1264,33 @@ nav { z-index: 11; }
   #games .gbubble:hover .more { color: #6a42d0; transform: translateX(6px); text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { #games .gbubble, #games .gspot:hover .gbubble, #games .gspot:has(:focus-visible) .gbubble, #games .gspot.open .gbubble { rotate: none; } }
+/* Gradient edges follow the card's own corner exactly (card radius minus its 1px border) */
+.ai-item::after { border-radius: 21px; }
+.skills li::before { border-radius: 14px; }
+.hmw div::after { border-radius: 18px; }
+.stat::after, .tldr > div::after, .lesson::after, .next-turn::after, .insight::after, .flow.path li::after, .chat::after { border-radius: 19px; }
+#games .gbubble .gb-edge { border-radius: 18px; padding: 2px; }
+/* Gradient edge drawn as the card's own border, so corners stay even (no white ring, no thick corners) */
+.stat::after, .tldr > div::after, .lesson::after, .insight::after, .flow.path li::after, .chat::after, .ai-item::after, .quote::after, .duo-item::after, .persona div::after { content: none !important; }
+.stat, .tldr > div, .lesson, .insight, .flow.path li, .chat, .ai-item, .quote, .duo-item, .persona div { border-width: 1.5px; }
+@media (hover: hover) { .stat:hover, .tldr > div:hover, .lesson:hover, .insight:hover, .flow.path li:hover, .chat:hover, .ai-item:hover, .quote:hover, .duo-item:hover, .persona div:hover { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } }
+@media (hover: none) { .stat.hov, .tldr > div.hov, .lesson.hov, .insight.hov, .flow.path li.hov, .chat.hov, .ai-item.hov, .quote.hov, .duo-item.hov, .persona div.hov { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } }
+.tldr > div:hover, .tldr > div.hov { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #a98bff, #7a52e0) border-box !important; }
+.next-turn::after { content: none !important; }
+@media (hover: hover) { .next-turn:hover { border-color: #8d6bf0 !important; } }
+@media (hover: none) { .next-turn.hov { border-color: #8d6bf0 !important; } }
+/* Kind words: notes left on the table, alternating sides, slightly crooked. On hover a note straightens and lifts */
+#kind-words .kw { gap: 26px; width: min(980px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+.kw-q { --kr: -2deg; --kc: #ffd466; --ke: #c99a1a; position: relative; width: min(680px, 86%); padding: 30px 34px 26px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; box-shadow: 0 14px 30px -16px rgba(17,12,24,.22); rotate: var(--kr); transition: rotate .45s cubic-bezier(.3,1.4,.5,1), translate .45s cubic-bezier(.3,1.4,.5,1), box-shadow .35s ease, border-color .3s ease, background .3s ease; }
+.kw-q:nth-child(2) { --kr: 1.6deg; --kc: #ff9f8a; --ke: #d0644d; margin-left: auto; margin-top: -8px; }
+.kw-q:nth-child(3) { --kr: -1deg; --kc: #a98bff; --ke: #7a52e0; margin-left: 4%; margin-top: -6px; }
+.kw-q:nth-child(4) { --kr: 2.4deg; --kc: #5fd3c0; --ke: #2a9d8a; margin-left: auto; margin-right: 6%; margin-top: -10px; }
+.kw-q blockquote { font-size: clamp(21px, 2.4vw, 28px); line-height: 1.28; }
+.kw-q blockquote::before { content: ''; position: absolute; top: -13px; left: 30px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 45%), var(--kc); box-shadow: 0 3px 0 var(--ke), 0 6px 10px rgba(0,0,0,.18); transition: transform .6s cubic-bezier(.3,1.5,.5,1); }
+.kw-q:nth-child(even) blockquote::before { left: auto; right: 30px; }
+.kw-q figcaption { margin-top: 16px; }
+@media (hover: hover) { .kw-q:hover { rotate: 0deg; translate: 0 -6px; box-shadow: 0 26px 50px -18px rgba(122, 82, 224, .4); border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } .kw-q:hover blockquote::before { transform: translateY(-6px) rotateX(360deg); } }
+@media (hover: none) { .kw-q.hov { rotate: 0deg; translate: 0 -6px; border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; } .kw-q.hov blockquote::before { transform: translateY(-6px) rotateX(360deg); } }
+@media (max-width: 640px) { #kind-words .kw { width: auto; margin-left: 0; transform: none; gap: 22px; } .kw-q, .kw-q:nth-child(n) { width: auto; margin: 0 6px; padding: 26px 22px 20px; rotate: calc(var(--kr) * .5); } .kw-q:nth-child(even) { margin-left: 18px; } .kw-q:nth-child(odd) { margin-right: 18px; } }
+@media (prefers-reduced-motion: reduce) { .kw-q { transition: none; } }
 html { visibility: visible !important; }
