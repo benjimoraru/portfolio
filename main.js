@@ -407,7 +407,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     sVel = sVel * .4 + ((y - lastY) / dtS * 1000) * .6; lastY = y; lastT = now;
     var top = host.getBoundingClientRect().top + window.scrollY, vh = window.innerHeight, start = Math.max(0, top - vh * 0.4);
     /* Build-up: the first part of the scroll charges the table, the release comes at the peak */
-    var CH = Math.min(320, vh * .38), c = Math.max(0, Math.min(1, (y - start) / CH));
+    var CH = Math.min(220, vh * .26), c = Math.max(0, Math.min(1, (y - start) / CH));
     if (!flipped) {
       charge = c;
       if (c >= 1) { host.style.setProperty('--charge', 0); host.classList.remove('charging'); burst(); launch(); }
