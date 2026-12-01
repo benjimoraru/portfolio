@@ -963,4 +963,13 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
   .card:hover .more { transform: translateX(8px); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .card:hover, .card:hover .mock, .card:hover .score-coin { transform: none !important; } }
+/* Hero pieces in 3D: stacked layers give each piece a real thickness when it turns */
+.ht-piece { perspective: 520px; }
+.ht-3d { position: relative; transform-style: preserve-3d; }
+.ht-l { position: absolute; left: 0; top: 0; }
+.ht-l.ht-front { position: relative; }
+.ht-l:not(.ht-front) svg { filter: brightness(.5) saturate(.85); }
+/* While the pieces are in the air they pass in front of the section bar */
+nav { z-index: 11; }
+.hero.tossing .wrap { z-index: 10; }
 html { visibility: visible !important; }

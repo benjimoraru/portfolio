@@ -232,9 +232,16 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   ['deck', 'deck', 'wdie', 'wdie', 'wdie', 'cube', 'cube', 'cube', 'cube', 'coin', 'coin', 'coin', 'd12', 'trophy'].forEach(function (k, i) {
     items.push({ k: k, c: ['#7fd8a8', '#6fa8ff', '#f4f1f7', '#5a4f6b'][i % 4], o: -1, f: k === 'coin' ? coinV[ci++] : ['mega', 'hammer', 'pack'][i % 3] });
   });
+  /* Thickness of each piece (layers, gap in px) and how it moves when thrown: m weight, k air drag, sp spin, ax spin axis */
+  var THICK = { card: [2, 1.2], deck: [5, 1.6], coin: [4, 1.4], order: [4, 1.4], meeple: [5, 1.6], cube: [9, 1.8], wdie: [12, 2], d12: [7, 1.8], dino: [6, 1.6], loco: [8, 1.8], trophy: [4, 1.5] };
+  var PHYS = { card: { m: .25, k: 3, sp: 1.2, ax: 'x', fl: 1 }, deck: { m: .8, k: 1, sp: .7, ax: 'r' }, coin: { m: .5, k: .5, sp: 2.4, ax: 'y' }, order: { m: .5, k: .6, sp: 1.6, ax: 'y' },
+    meeple: { m: .9, k: .35, sp: .9, ax: 'r' }, cube: { m: .6, k: .25, sp: 1.3, ax: 'r' }, wdie: { m: 1, k: .25, sp: 1, ax: 'r' }, d12: { m: .9, k: .3, sp: 1.1, ax: 'r' },
+    dino: { m: 1.4, k: .15, sp: .5, ax: 'z' }, trophy: { m: 1.6, k: .12, sp: .5, ax: 'z' }, loco: { m: 2.4, k: .08, sp: .35, ax: 'z' } };
   var cx = CW / 2, cnt = [0, 0, 0], nc = { deck: 0, wdie: 0, cube: 0, coin: 0 };
   items.forEach(function (it) {
-    var el = document.createElement('div'); el.className = 'ht-piece'; el.innerHTML = draw[it.k](it.c, it.o, it.f); cv.appendChild(el); it.el = el;
+    var el = document.createElement('div'); el.className = 'ht-piece'; var art = draw[it.k](it.c, it.o, it.f), th = THICK[it.k] || [3, 1.5], lay = '';
+    for (var li = th[0]; li >= 1; li--) lay += '<div class="ht-l" style="transform:translateZ(-' + (li * th[1]).toFixed(1) + 'px)">' + art + '</div>';
+    el.innerHTML = '<div class="ht-3d"><div class="ht-l ht-front">' + art + '</div>' + lay + '</div>'; cv.appendChild(el); it.el = el;
     it.m = { x: 10 + Math.random() * (CW - 60), y: 10 + Math.random() * (CH - 60), r: Math.random() * 160 - 80 };
     var k;
     if (it.o === 0) { k = cnt[0]++; it.d = { x: 10, y: 60 + k * 50, r: 0 }; }
@@ -268,7 +275,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   function setHint() { hint.textContent = (touch ? 'Tap or shake to ' : 'Click to ') + (mode === 'm' ? 'sort' : mode === 's' ? 'deal' : 'shuffle'); }
   function go(m) {
     mode = m; host.classList.toggle('dealt', m === 'd'); host.classList.toggle('sorted', m === 's');
-    if (m === 'm') { spill(); var t = d12el && d12el.querySelector('text'); if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); t.textContent = nv; } }
+    if (m === 'm') { spill(); var ts = d12el ? d12el.querySelectorAll('text') : [], t = ts[0]; if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); for (var ti = 0; ti < ts.length; ti++) ts[ti].textContent = nv; } }
     set(function (it) { return m === 'd' ? it.d : m === 's' ? it.s : it.m; });
     setHint();
   }
@@ -282,34 +289,40 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   if (reduce) return;
   /* Table flip, like Tabletop Simulator: when you start scrolling down, the table flips and every piece is thrown
      into the air, tumbles on its own and falls toward the viewer. Back at the top, the pieces return to the table. */
-  var flipped = false, simRaf = 0, t0 = 0, armed = true;
+  var flipped = false, simRaf = 0, t0 = 0, heroEl = host.closest('.hero');
   function scaleNow() { return host.clientWidth ? Math.min(1.1, host.clientWidth / CW) : 1; }
   function launch() {
-    flipped = true; host.classList.add('flipped');
+    flipped = true; host.classList.add('flipped'); if (heroEl) heroEl.classList.add('tossing');
     items.forEach(function (it) {
-      var e = it.el, ex = parseFloat(e.style.getPropertyValue('--ex')) || (Math.random() - .5), ey = parseFloat(e.style.getPropertyValue('--ey')) || 0;
-      it.ph = { vx: ex * 380 + (Math.random() - .5) * 520, vy: -(760 + Math.random() * 820) + ey * 160, ax: Math.random() - .5, ay: Math.random() - .5, az: Math.random() - .5,
-        vr: (Math.random() < .5 ? -1 : 1) * (380 + Math.random() * 900), g: 1 + Math.random() * 1.8, dl: Math.random() * 0.12 };
-      e.style.transition = 'transform 1.1s cubic-bezier(.3,1.2,.4,1)'; it.el.firstElementChild.style.transition = 'none';
+      var e = it.el, P = PHYS[it.k] || { m: 1, k: .3, sp: 1, ax: 'r' }, ex = parseFloat(e.style.getPropertyValue('--ex')) || (Math.random() - .5), ey = parseFloat(e.style.getPropertyValue('--ey')) || 0;
+      var sc = 1 / Math.sqrt(P.m), ax = P.ax === 'x' ? [1, (Math.random() - .5) * .5, (Math.random() - .5) * .4] : P.ax === 'y' ? [(Math.random() - .5) * .3, 1, (Math.random() - .5) * .2] : P.ax === 'z' ? [(Math.random() - .5) * .5, (Math.random() - .5) * .5, 1] : [Math.random() - .5, Math.random() - .5, Math.random() - .5];
+      it.ph = { P: P, x: 0, y: 0, vx: (ex * 360 + (Math.random() - .5) * 520) * Math.sqrt(sc), vy: -Math.min(2100, (820 + Math.random() * 520) * sc) + ey * 120,
+        r: 0, vr: (Math.random() < .5 ? -1 : 1) * (300 + Math.random() * 700) * P.sp, ax: ax, z: 0, vz: (.5 + Math.random() * 1.1) * (P.m < .5 ? 1.3 : 1), ph: Math.random() * 6.28, dl: Math.random() * .1, end: 1.3 + (1 - Math.min(1, P.m)) * 1.5 };
+      e.style.transition = 'transform 1.1s cubic-bezier(.3,1.2,.4,1)'; e.firstElementChild.style.transition = 'none';
     });
-    t0 = performance.now(); if (!simRaf) simRaf = requestAnimationFrame(step);
+    t0 = last = performance.now(); if (!simRaf) simRaf = requestAnimationFrame(step);
   }
+  var last = 0;
   function step(now) {
     simRaf = 0; if (!flipped) return;
-    var t = (now - t0) / 1000, s = scaleNow(), G = 2300, alive = false;
+    var t = (now - t0) / 1000, dt = Math.min(.033, (now - last) / 1000), s = scaleNow(), G = 2400, alive = false; last = now;
     items.forEach(function (it) {
-      var q = it.ph, tt = Math.max(0, t - q.dl), e = it.el, sv = e.firstElementChild;
-      var x = q.vx * tt, y = q.vy * tt + 0.5 * G * tt * tt;
-      e.style.translate = (x / s).toFixed(1) + 'px ' + (y / s).toFixed(1) + 'px';
-      sv.style.rotate = q.ax.toFixed(2) + ' ' + q.ay.toFixed(2) + ' ' + q.az.toFixed(2) + ' ' + (q.vr * tt).toFixed(1) + 'deg';
-      sv.style.scale = (1 + tt * q.g * 1.6).toFixed(3);
-      var o = tt < 1.1 ? 1 : Math.max(0, 1 - (tt - 1.1) / 0.7); e.style.opacity = o.toFixed(3);
+      var q = it.ph, P = q.P, e = it.el, w = e.firstElementChild;
+      if (t >= q.dl) {
+        var axx = -P.k * q.vx + (P.fl ? Math.sin(t * 7 + q.ph) * 1400 : 0), ayy = G - P.k * q.vy;
+        q.vx += axx * dt; q.vy += ayy * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+        q.vr *= Math.max(0, 1 - (P.fl ? 1.1 : .2) * dt); q.r += q.vr * dt; q.z += q.vz * dt;
+      }
+      e.style.translate = (q.x / s).toFixed(1) + 'px ' + (q.y / s).toFixed(1) + 'px';
+      w.style.rotate = q.ax[0].toFixed(2) + ' ' + q.ax[1].toFixed(2) + ' ' + q.ax[2].toFixed(2) + ' ' + q.r.toFixed(1) + 'deg';
+      w.style.scale = (1 + q.z * 1.5).toFixed(3);
+      var o = t < q.end ? 1 : Math.max(0, 1 - (t - q.end) / .6); e.style.opacity = o.toFixed(3);
       if (o > 0) alive = true;
     });
     if (alive) simRaf = requestAnimationFrame(step);
   }
   function settle() {
-    flipped = false; host.classList.remove('flipped'); cancelAnimationFrame(simRaf); simRaf = 0;
+    flipped = false; host.classList.remove('flipped'); if (heroEl) heroEl.classList.remove('tossing'); cancelAnimationFrame(simRaf); simRaf = 0;
     items.forEach(function (it) {
       var e = it.el, sv = e.firstElementChild;
       e.style.transition = 'transform 1.1s cubic-bezier(.3,1.2,.4,1), translate .9s cubic-bezier(.3,1.1,.4,1), opacity .4s ease';
