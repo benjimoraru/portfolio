@@ -1088,4 +1088,10 @@ nav { z-index: 11; }
 .shot.flow img { transition: opacity .25s ease .5s !important; z-index: 0; }
 .shot.flow img.on { transition: opacity .5s ease !important; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .shot.flow img, .shot.flow img.on { transition: none !important; } }
+/* Next turn meeple: same as the quote meeple, bigger, with its shadow */
+.next-turn { align-items: center; }
+.next-turn .duo-icon.piece { position: relative; width: 52px; height: 52px; margin: 0 4px 6px 0; }
+.next-turn .duo-icon.piece .m3 { width: 52px; height: 52px; }
+.next-turn .duo-icon.piece::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: -8px; height: 8px; border-radius: 50%; background: rgba(60, 30, 120, .2); filter: blur(3px); transition: transform .8s cubic-bezier(.3,1.4,.5,1), opacity .5s ease; }
+@media (hover: hover) { .next-turn:hover .duo-icon.piece::after { transform: scale(.7); opacity: .6; } }
 html { visibility: visible !important; }
