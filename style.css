@@ -1327,4 +1327,5 @@ nav { z-index: 11; }
 .kw-m::after { content: ''; position: absolute; left: 5px; right: 5px; bottom: -5px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.16); filter: blur(2.5px); transition: transform .8s cubic-bezier(.3,1.4,.5,1), opacity .5s ease; }
 @media (hover: hover) { .kw-q:hover .kw-m .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(334deg); } .kw-q:hover .kw-m::after { transform: scale(.7); opacity: .6; } }
 @media (hover: none) { .kw-q.hov .kw-m .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(334deg); } }
+.kw-q:nth-child(5) { --kr: -1.6deg; --kc: #7fb2ff; --ke: #3f78cc; margin-left: 2%; margin-top: -8px; }
 html { visibility: visible !important; }
