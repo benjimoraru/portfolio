@@ -1315,4 +1315,16 @@ nav { z-index: 11; }
 .hero.shake .wrap { animation: htShake .26s ease-out; }
 @keyframes htShake { 25% { translate: -2px 1px; } 50% { translate: 2px -1px; } 75% { translate: -1px 0; } }
 .ht-f { -webkit-backface-visibility: hidden; }
+/* Kind words: a real 3D meeple pinned on each note (teal is kept for the hiring manager) */
+.kw-q blockquote::before { content: none !important; }
+.kw-q:nth-child(4) { --kc: #4a3f5a; --ke: #241c2e; }
+.kw-m { position: absolute; top: -22px; left: 26px; width: 38px; height: 38px; perspective: 300px; pointer-events: none; }
+.kw-q:nth-child(even) .kw-m { left: auto; right: 26px; }
+.kw-m .m3 { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(-26deg); transition: transform .8s cubic-bezier(.3,1.4,.5,1); }
+.kw-q:nth-child(even) .kw-m .m3 { transform: rotateX(-14deg) rotateY(26deg); }
+.kw-m .m3 > i { position: absolute; inset: 0; background: var(--ke); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 2a6 6 0 0 1 6 6a6 6 0 0 1-1.5 4L33 15a3 3 0 0 1-1 5.5L24 20l4 13a2 2 0 0 1-2 2h-5l-3-8-3 8h-5a2 2 0 0 1-2-2l4-13-8 .5a3 3 0 0 1-1-5.5L13.5 12A6 6 0 0 1 12 8a6 6 0 0 1 6-6z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 2a6 6 0 0 1 6 6a6 6 0 0 1-1.5 4L33 15a3 3 0 0 1-1 5.5L24 20l4 13a2 2 0 0 1-2 2h-5l-3-8-3 8h-5a2 2 0 0 1-2-2l4-13-8 .5a3 3 0 0 1-1-5.5L13.5 12A6 6 0 0 1 12 8a6 6 0 0 1 6-6z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.kw-m .m3 > i.f { background: linear-gradient(160deg, rgba(255,255,255,.5), transparent 45%), var(--kc); }
+.kw-m::after { content: ''; position: absolute; left: 5px; right: 5px; bottom: -5px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.16); filter: blur(2.5px); transition: transform .8s cubic-bezier(.3,1.4,.5,1), opacity .5s ease; }
+@media (hover: hover) { .kw-q:hover .kw-m .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(334deg); } .kw-q:hover .kw-m::after { transform: scale(.7); opacity: .6; } }
+@media (hover: none) { .kw-q.hov .kw-m .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(334deg); } }
 html { visibility: visible !important; }

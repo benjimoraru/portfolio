@@ -856,3 +856,12 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 })();
+
+/* Kind words: build a layered 3D meeple on each note */
+(function () {
+  document.querySelectorAll('.kw-q').forEach(function (q) {
+    if (q.querySelector('.kw-m')) return;
+    var s = '<span class="kw-m" aria-hidden="true"><span class="m3">'; for (var i = 9; i >= 1; i--) s += '<i style="transform:translateZ(-' + (i * 1.1).toFixed(1) + 'px)"></i>';
+    q.insertAdjacentHTML('afterbegin', s + '<i class="f"></i></span></span>');
+  });
+})();
