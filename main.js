@@ -438,8 +438,43 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     var r = document.createElement('i'); r.className = 'ht-burst'; host.appendChild(r); setTimeout(function () { r.remove(); }, 900);
     if (heroEl) { heroEl.classList.remove('shake'); void heroEl.offsetWidth; heroEl.classList.add('shake'); setTimeout(function () { heroEl.classList.remove('shake'); }, 400); }
   }
-  window.addEventListener('scroll', fly, { passive: true });
-  window.addEventListener('resize', fly); fly();
+  /* Vortex: scrolling down, the pieces spiral outward from the table and grow toward the viewer;
+     scrolling back up, they spiral back in, like a black hole closing. The scroll drives every frame. */
+  items.forEach(function (it) {
+    it.vx = { dir: Math.random() < .5 ? -1 : 1, turns: 1.1 + Math.random() * .9, grow: .8 + Math.random() * .7, z: .6 + Math.random() * 1.2,
+      ax: [Math.random() - .5, Math.random() - .5, Math.random() - .5], spin: (Math.random() < .5 ? -1 : 1) * (240 + Math.random() * 420), lag: Math.random() * .12 };
+  });
+  var vxOn = false, vxRaf = 0;
+  function vortex() {
+    vxRaf = 0;
+    var r = host.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+    var top = r.top + window.scrollY, start = Math.max(0, top - vh * 0.4), len = vh * 0.85;
+    var p = Math.max(0, Math.min(1, (window.scrollY - start) / len));
+    var s = scaleNow(), cx = CW / 2, cy = CH / 2, R = Math.max(vw, vh) * 0.85 / s;
+    if (p <= 0) {
+      if (vxOn) { vxOn = false; host.classList.remove('vortex'); if (heroEl) heroEl.classList.remove('tossing');
+        items.forEach(function (it) { var e = it.el, w = e.firstElementChild; e.style.translate = ''; e.style.opacity = ''; w.style.rotate = ''; w.style.scale = ''; w.style.transition = ''; e.style.transition = ''; }); }
+      host.style.setProperty('--vp', 0); return;
+    }
+    if (!vxOn) { vxOn = true; host.classList.add('vortex'); if (heroEl) heroEl.classList.add('tossing');
+      items.forEach(function (it) { it.el.style.transition = 'none'; it.el.firstElementChild.style.transition = 'none'; }); }
+    host.style.setProperty('--vp', p.toFixed(3));
+    items.forEach(function (it) {
+      var q = it.vx, b = cur(it), x0 = b.x + 18 - cx, y0 = b.y + 18 - cy;
+      var k = Math.max(0, Math.min(1, (p - q.lag) / (1 - q.lag))), e = k * k;
+      var r0 = Math.hypot(x0, y0) || 8, a0 = Math.atan2(y0, x0), rad = r0 + e * R * q.grow, ang = a0 + q.dir * q.turns * Math.PI * 2 * Math.pow(k, .8);
+      var x = Math.cos(ang) * rad - x0, y = Math.sin(ang) * rad - y0;
+      it.el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+      var w = it.el.firstElementChild, sc = (1 + e * q.z * 2.4).toFixed(3);
+      w.style.rotate = q.ax[0].toFixed(2) + ' ' + q.ax[1].toFixed(2) + ' ' + (q.ax[2] + .8).toFixed(2) + ' ' + (k * q.spin).toFixed(1) + 'deg';
+      w.style.scale = sc + ' ' + sc + ' ' + sc;
+      it.el.style.opacity = (k < .7 ? 1 : Math.max(0, 1 - (k - .7) / .3)).toFixed(3);
+    });
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', function () { if (!vxRaf) vxRaf = requestAnimationFrame(vortex); }, { passive: true });
+    window.addEventListener('resize', vortex); vortex();
+  }
   /* Phones (iOS Safari/Chrome and Android): pieces drift as the phone tilts, and a shake goes to the next step */
   var touchy = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   if (touchy && ('DeviceOrientationEvent' in window || 'DeviceMotionEvent' in window)) {
