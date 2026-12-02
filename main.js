@@ -438,105 +438,42 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     var r = document.createElement('i'); r.className = 'ht-burst'; host.appendChild(r); setTimeout(function () { r.remove(); }, 900);
     if (heroEl) { heroEl.classList.remove('shake'); void heroEl.offsetWidth; heroEl.classList.add('shake'); setTimeout(function () { heroEl.classList.remove('shake'); }, 400); }
   }
-  /* Vortex: once you scroll past the hero top it plays on its own: the pieces gather into a whirlpool,
-     orbit faster and faster, then fling outward. Back at the top, a black hole sucks them in and the table reappears. */
-  var VDIR = -1;
+  /* Vortex: scrolling down, the pieces spiral outward from the table and grow toward the viewer;
+     scrolling back up, they spiral back in, like a black hole closing. The scroll drives every frame. */
   items.forEach(function (it) {
-    it.vx = { turns: 2.4 + Math.random() * 1.1, grow: .85 + Math.random() * .6, z: .6 + Math.random() * 1.2,
-      ax: [Math.random() - .5, Math.random() - .5, Math.random() - .5], spin: (Math.random() < .5 ? -1 : 1) * (300 + Math.random() * 420), lag: Math.random() * .14 };
+    it.vx = { dir: Math.random() < .5 ? -1 : 1, turns: 1.1 + Math.random() * .9, grow: .8 + Math.random() * .7, z: .6 + Math.random() * 1.2,
+      ax: [Math.random() - .5, Math.random() - .5, Math.random() - .5], spin: (Math.random() < .5 ? -1 : 1) * (240 + Math.random() * 420), lag: Math.random() * .12 };
   });
-  var vState = 'rest', vT = 0, vDirn = 1, vLast = 0, vAnim = 0, OUT_MS = 2300, IN_MS = 2000;
-  function sm(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-  function vSet(it, x, y, sc, rot, op) {
-    var w = it.el.firstElementChild;
-    it.el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
-    it.el.style.opacity = op.toFixed(3);
-    w.style.scale = sc.toFixed(3) + ' ' + sc.toFixed(3) + ' ' + sc.toFixed(3);
-    w.style.rotate = it.vx.ax[0].toFixed(2) + ' ' + it.vx.ax[1].toFixed(2) + ' ' + (it.vx.ax[2] + .8).toFixed(2) + ' ' + rot.toFixed(1) + 'deg';
-  }
-  function vGeom() { var vw = window.innerWidth, vh = window.innerHeight; return { cx: CW / 2, cy: CH / 2, R: Math.max(vw, vh) * .8 / scaleNow() }; }
-  /* out: t 0..1 */
-  function drawOut(t) {
-    var g = vGeom();
-    host.style.setProperty('--vp', Math.min(1, t * 1.3).toFixed(3));
-    host.style.setProperty('--vh', sm(0, .25, t) * (1 - sm(.75, 1, t)));
-    items.forEach(function (it) {
-      var q = it.vx, b = cur(it), x0 = b.x + 18 - g.cx, y0 = b.y + 18 - g.cy;
-      var k = Math.max(0, Math.min(1, (t - q.lag) / (1 - q.lag)));
-      var r0 = Math.hypot(x0, y0) || 8, a0 = Math.atan2(y0, x0);
-      var gather = sm(0, .38, k), e = Math.pow(Math.max(0, (k - .42) / .58), 2.1);
-      var rc = 26 + r0 * .45, rad = r0 + (rc - r0) * gather + e * g.R * q.grow;
-      var ang = a0 + VDIR * Math.PI * 2 * q.turns * (k * k * (1.6 - .6 * k));
-      var squash = 1 - .45 * gather * (1 - Math.min(1, e * 3));
-      var x = Math.cos(ang) * rad - x0, y = Math.sin(ang) * rad * squash - y0;
-      var sc = (1 - .18 * gather) * (1 - Math.min(1, e * 4)) + (1 + e * q.z * 2.4) * Math.min(1, e * 4);
-      vSet(it, x, y, sc, k * q.spin, k < .72 ? 1 : Math.max(0, 1 - (k - .72) / .28));
-    });
-  }
-  /* in: s 0..1, from outside spiralling into the centre faster and faster, then popping back to their seats */
-  function drawIn(s) {
-    var g = vGeom();
-    host.style.setProperty('--vp', (1 - sm(.7, 1, s)).toFixed(3));
-    host.style.setProperty('--vh', sm(0, .15, s) * (1 - sm(.78, .9, s)));
-    items.forEach(function (it) {
-      var q = it.vx, b = cur(it), x0 = b.x + 18 - g.cx, y0 = b.y + 18 - g.cy;
-      var a = Math.max(0, Math.min(1, (s - q.lag * .6) / .74));
-      if (a < 1) {
-        var Rg = g.R * q.grow, rad = Rg * Math.pow(1 - a, 1.7), a0 = Math.atan2(y0, x0) + 1.3;
-        var ang = a0 + VDIR * Math.PI * 2 * q.turns * Math.pow(a, 2.3);
-        var squash = .55 + .45 * Math.pow(1 - a, 2);
-        var sc = .2 + (1 + q.z * 2.4 - .2) * Math.pow(1 - a, 2.4);
-        vSet(it, Math.cos(ang) * rad - x0, Math.sin(ang) * rad * squash - y0, sc, (1 - a) * q.spin * 2, Math.min(1, a * 6) * (a > .9 ? 1 - (a - .9) * 6 : 1));
-      } else {
-        var bb = Math.max(0, Math.min(1, (s - .84) / .16)), o = 1 + 2.2 * Math.pow(bb - 1, 3) + 1.2 * Math.pow(bb - 1, 2);
-        vSet(it, -x0 * (1 - o), -y0 * (1 - o), .2 + .8 * o, 0, Math.min(1, bb * 3));
-      }
-    });
-  }
-  function vReset() {
-    host.classList.remove('vortex'); if (heroEl) heroEl.classList.remove('tossing');
-    host.style.setProperty('--vp', 0); host.style.setProperty('--vh', 0);
-    items.forEach(function (it) { var e = it.el, w = e.firstElementChild; e.style.translate = ''; e.style.opacity = ''; w.style.rotate = ''; w.style.scale = ''; w.style.transition = ''; e.style.transition = ''; });
-  }
-  function vPrep() {
-    host.classList.add('vortex'); if (heroEl) heroEl.classList.add('tossing');
-    items.forEach(function (it) { it.el.style.transition = 'none'; it.el.firstElementChild.style.transition = 'none'; });
-  }
-  function vTick(now) {
-    var dt = Math.min(50, now - vLast); vLast = now; vAnim = 0;
-    if (vState === 'out') {
-      vT += vDirn * dt / OUT_MS;
-      if (vT >= 1) { vT = 1; drawOut(1); vState = 'gone'; vCheck(); return; }
-      if (vT <= 0) { vT = 0; vState = 'rest'; vReset(); vCheck(); return; }
-      drawOut(vT);
-    } else if (vState === 'in') {
-      vT += dt / IN_MS;
-      if (vT >= 1) { vState = 'rest'; vReset(); vCheck(); return; }
-      drawIn(vT);
+  var vxOn = false, vxRaf = 0;
+  function vortex() {
+    vxRaf = 0;
+    var r = host.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+    var top = r.top + window.scrollY, start = Math.max(0, top - vh * 0.4), len = vh * 0.85;
+    var p = Math.max(0, Math.min(1, (window.scrollY - start) / len));
+    var s = scaleNow(), cx = CW / 2, cy = CH / 2, R = Math.max(vw, vh) * 0.85 / s;
+    if (p <= 0) {
+      if (vxOn) { vxOn = false; host.classList.remove('vortex'); if (heroEl) heroEl.classList.remove('tossing');
+        items.forEach(function (it) { var e = it.el, w = e.firstElementChild; e.style.translate = ''; e.style.opacity = ''; w.style.rotate = ''; w.style.scale = ''; w.style.transition = ''; e.style.transition = ''; }); }
+      host.style.setProperty('--vp', 0); return;
     }
-    vAnim = requestAnimationFrame(vTick);
-  }
-  function vRun() { if (!vAnim) { vLast = performance.now(); vAnim = requestAnimationFrame(vTick); } }
-  function vWant() {
-    var r = host.getBoundingClientRect(), y = window.scrollY, start = Math.max(0, r.top + y - window.innerHeight * .4);
-    if (y > start + 70) return 'gone';
-    if (y < start + 24) return 'rest';
-    return vState === 'gone' || (vState === 'out' && vDirn > 0) ? 'gone' : 'rest';
-  }
-  function vCheck() {
-    var w = vWant();
-    if (w === 'gone') {
-      if (vState === 'rest') { if (flipped) return; vPrep(); vState = 'out'; vT = 0; vDirn = 1; vRun(); }
-      else if (vState === 'out') { vDirn = 1; vRun(); }
-    } else {
-      if (vState === 'gone') { vState = 'in'; vT = 0; vRun(); }
-      else if (vState === 'out') { vDirn = -1; vRun(); }
-    }
+    if (!vxOn) { vxOn = true; host.classList.add('vortex'); if (heroEl) heroEl.classList.add('tossing');
+      items.forEach(function (it) { it.el.style.transition = 'none'; it.el.firstElementChild.style.transition = 'none'; }); }
+    host.style.setProperty('--vp', p.toFixed(3));
+    items.forEach(function (it) {
+      var q = it.vx, b = cur(it), x0 = b.x + 18 - cx, y0 = b.y + 18 - cy;
+      var k = Math.max(0, Math.min(1, (p - q.lag) / (1 - q.lag))), e = k * k;
+      var r0 = Math.hypot(x0, y0) || 8, a0 = Math.atan2(y0, x0), rad = r0 + e * R * q.grow, ang = a0 + q.dir * q.turns * Math.PI * 2 * Math.pow(k, .8);
+      var x = Math.cos(ang) * rad - x0, y = Math.sin(ang) * rad - y0;
+      it.el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+      var w = it.el.firstElementChild, sc = (1 + e * q.z * 2.4).toFixed(3);
+      w.style.rotate = q.ax[0].toFixed(2) + ' ' + q.ax[1].toFixed(2) + ' ' + (q.ax[2] + .8).toFixed(2) + ' ' + (k * q.spin).toFixed(1) + 'deg';
+      w.style.scale = sc + ' ' + sc + ' ' + sc;
+      it.el.style.opacity = (k < .7 ? 1 : Math.max(0, 1 - (k - .7) / .3)).toFixed(3);
+    });
   }
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('scroll', vCheck, { passive: true });
-    window.addEventListener('resize', function () { if (vState === 'gone') drawOut(1); });
-    if (vWant() === 'gone') { vPrep(); vState = 'gone'; vT = 1; drawOut(1); }
+    window.addEventListener('scroll', function () { if (!vxRaf) vxRaf = requestAnimationFrame(vortex); }, { passive: true });
+    window.addEventListener('resize', vortex); vortex();
   }
   /* Phones (iOS Safari/Chrome and Android): pieces drift as the phone tilts, and a shake goes to the next step */
   var touchy = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;

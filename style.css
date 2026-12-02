@@ -1328,18 +1328,9 @@ nav { z-index: 11; }
 @media (hover: hover) { .kw-q:hover .kw-m .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(334deg); } .kw-q:hover .kw-m::after { transform: scale(.7); opacity: .6; } }
 @media (hover: none) { .kw-q.hov .kw-m .m3 { transform: translateY(-8px) rotateX(-10deg) rotateY(334deg); } }
 .kw-q:nth-child(5) { --kr: -1.6deg; --kc: #7fb2ff; --ke: #3f78cc; margin-left: 2%; margin-top: -8px; }
-/* Hero vortex: the table fades, a swirling whirlpool opens in the centre (--vh), the pieces orbit and fling out */
+/* Hero vortex: the table fades as the pieces spiral out (--vp goes 0 to 1 with the scroll) */
 .hero-table.vortex { z-index: 40; }
 .hero-table.vortex .ht-piece { pointer-events: none; }
 .hero-table.vortex .ht-board, .hero-table.vortex .ht-seat { transition: none; opacity: calc(1 - var(--vp, 0) * 3); }
-.hero-table.vortex::before { content: ''; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(10, 6, 16, .95) 0 9%, rgba(40, 20, 70, .55) 18%, transparent 70%),
-    repeating-conic-gradient(from 0deg, rgba(122, 82, 224, .32) 0 14deg, transparent 14deg 40deg, rgba(255, 140, 90, .18) 40deg 52deg, transparent 52deg 90deg);
-  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent 100%); mask: radial-gradient(closest-side, #000 30%, transparent 100%);
-  --vs: calc(.2 + var(--vh, 0) * .8); opacity: var(--vh, 0); animation: vx-spin .9s linear infinite; }
-.hero-table.vortex::after { content: ''; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; pointer-events: none;
-  background: repeating-conic-gradient(from 20deg, transparent 0 25deg, rgba(122, 82, 224, .22) 25deg 31deg, transparent 31deg 60deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 20%, #000 45%, transparent 95%); mask: radial-gradient(closest-side, transparent 20%, #000 45%, transparent 95%);
-  --vs: calc(.3 + var(--vh, 0) * 1.1); opacity: calc(var(--vh, 0) * .9); animation: vx-spin 1.6s linear infinite; }
-@keyframes vx-spin { from { transform: scaleY(.55) scale(var(--vs)) rotate(0deg); } to { transform: scaleY(.55) scale(var(--vs)) rotate(-360deg); } }
+.hero-table.vortex::before { content: ''; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(10, 6, 16, .9), rgba(122, 82, 224, .25) 55%, transparent); transform: scale(calc(var(--vp, 0) * 4)); opacity: calc(1 - var(--vp, 0)); }
 html { visibility: visible !important; }
