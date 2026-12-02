@@ -964,7 +964,7 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 @media (prefers-reduced-motion: reduce) { .card:hover, .card:hover .mock, .card:hover .score-coin { transform: none !important; } }
 /* Hero pieces in 3D: stacked layers give each piece a real thickness when it turns */
 .ht-piece { perspective: 520px; }
-.ht-3d { position: relative; transform-style: preserve-3d; }
+.ht-3d { position: relative; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
 .ht-l { position: absolute; left: 0; top: 0; }
 .ht-l.ht-front { position: relative; }
 .ht-l:not(.ht-front) svg { filter: brightness(.5) saturate(.85); }
@@ -972,8 +972,9 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
 nav { z-index: 11; }
 .hero.tossing .wrap { z-index: 10; }
 /* Solid pieces (cubes and the d12) */
-.ht-solid { position: relative; transform-style: preserve-3d; }
-.ht-f { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+.ht-solid { position: relative; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
+.ht-f { position: absolute; left: 0; top: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; -webkit-transform-style: preserve-3d; }
+.ht-shade { position: absolute; inset: 0; display: block; pointer-events: none; }
 .ht-piece .ht-f svg { filter: none; }
 .ht-cf svg { width: 100%; height: 100%; }
 .stats { perspective: 900px; }
