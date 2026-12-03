@@ -989,3 +989,40 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     reset();
   });
 })();
+
+/* My Memorial desktop condolence flow: page scrolls (actions stay on the right), modal opens, fills with photos, posted with photos sliding */
+(function () {
+  var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
+  document.querySelectorAll('.shot.dflow').forEach(function (f) {
+    var q = function (c) { return f.querySelector(c); }, p1 = q('.df-p1'), p4 = q('.df-p4'), trig = q('.df-trig'), strip = q('.df-strip'), dots = f.querySelectorAll('.df-dots i');
+    var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, cycles = 0, VH = 982;
+    function u() { return f.clientWidth / 1512; }
+    function setU() { f.style.setProperty('--u', u() + 'px'); }
+    function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function scroll(el, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
+    function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
+    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; trig.style.opacity = 1; p1.style.transform = ''; slide(0); }
+    function go(n, auto) {
+      reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      var next = function (ms) { if (auto && !RED) later(function () { var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms); };
+      if (n === 0) { if (!RED) later(function () { scroll(p1, 0, 1779 - VH, 3400); }, 700); next(5000); }
+      else if (n === 1 || n === 2) {
+        p1.style.transform = 'translateY(' + (-(1779 - VH) * u()).toFixed(1) + 'px)';
+        f.classList.add('m-on'); if (n === 2) f.classList.add('m-two');
+        next(n === 1 ? 2800 : 3000);
+      } else {
+        p1.style.opacity = 0; p4.style.opacity = 1;
+        if (!RED) [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1000 + i * 1300); });
+        next(6600);
+      }
+    }
+    window.addEventListener('resize', function () { setU(); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH || k === step) return; go(k, true); }); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 4, !TCH); });
+    new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
+    new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
+    reset();
+  });
+})();
