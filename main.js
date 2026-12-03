@@ -982,7 +982,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
         next(6400);
       }
     }
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH || k === step) return; go(k, true); }); });
     f.addEventListener('click', function () { cycles = 0; go((step + 1) % 5, !TCH); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) { clear(); } }, { threshold: .4 }).observe(f);
     new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
