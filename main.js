@@ -943,3 +943,49 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     new MutationObserver(function () { layout(); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
   });
 })();
+
+/* My Memorial condolence flow: memorial scrolls (name collapses, actions stay at the bottom), form, photo picker over it, review, posted with the photos sliding */
+(function () {
+  var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
+  document.querySelectorAll('.shot.cflow').forEach(function (f) {
+    var q = function (c) { return f.querySelector(c); }, p1 = q('.cf-p1'), top = q('.cf-top'), p2 = q('.cf-p2'), p4 = q('.cf-p4'), p5 = q('.cf-p5'), trig = q('.cf-trig'), strip = q('.cf-strip'), dots = f.querySelectorAll('.cf-dots i');
+    var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, cycles = 0, raf = 0;
+    var H = 871, P1 = 1810, P4 = 1007;
+    function u() { return f.clientWidth / 402; }
+    function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function scroll(el, to, ms, onStep, done) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = to * ease(k); el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (onStep) onStep(y); if (k < 1) raf = requestAnimationFrame(fr); else if (done) done(); })(t0); }
+    function show(el, on) { el.style.opacity = on ? 1 : 0; }
+    function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
+    function setU() { f.style.setProperty('--u', u() + 'px'); }
+    window.addEventListener('resize', setU);
+    function reset() { clear(); setU(); f.classList.remove('s2'); [p2, p4, p5, top].forEach(function (e) { show(e, 0); }); show(p1, 1); show(trig, 1); p1.style.transform = ''; p4.style.transform = ''; slide(0); }
+    function go(n, auto) {
+      reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      var next = function (ms) { if (auto && !RED) later(function () { var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms); };
+      if (n === 0) {
+        if (RED) { next(0); return; }
+        later(function () { scroll(p1, P1 - H, 3600, function (y) { show(top, y > 330 ? 1 : 0); }); }, 700);
+        next(5200);
+      } else if (n === 1 || n === 2) {
+        show(p1, 0); show(trig, 0); show(p2, 1);
+        if (n === 2) later(function () { f.classList.add('s2'); }, RED ? 0 : 350);
+        next(n === 1 ? 2600 : 3600);
+      } else if (n === 3) {
+        show(p1, 0); show(trig, 0); show(p4, 1);
+        if (!RED) later(function () { scroll(p4, P4 - H, 1400); }, 1100);
+        next(3800);
+      } else {
+        show(p1, 0); show(p5, 1); show(trig, 1);
+        if (!RED) [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 900 + i * 1300); });
+        next(6400);
+      }
+    }
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 5, !TCH); });
+    new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) { clear(); } }, { threshold: .4 }).observe(f);
+    new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
+    reset();
+  });
+})();
