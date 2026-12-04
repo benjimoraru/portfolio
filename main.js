@@ -951,7 +951,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.shot.cflow').forEach(function (f) {
     var q = function (c) { return f.querySelector(c); }, p1 = q('.cf-p1'), top = q('.cf-top'), p2 = q('.cf-p2'), p4 = q('.cf-p4'), p5 = q('.cf-p5'), trig = q('.cf-trig'), strip = q('.cf-strip'), dots = f.querySelectorAll('.cf-dots i');
-    var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, cycles = 0, raf = 0;
+    var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, cycles = 0, raf = 0, hold = -1;
     var H = 871, P1 = 1810, P4 = 1007;
     function u() { return f.clientWidth / 402; }
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
@@ -962,10 +962,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     window.addEventListener('resize', setU);
-    function reset() { clear(); setU(); f.classList.remove('s2'); [p2, p4, p5, top].forEach(function (e) { show(e, 0); }); show(p1, 1); show(trig, 1); p1.style.transform = ''; p4.style.transform = ''; slide(0); }
+    function reset() { clear(); setU(); f.classList.remove('s2'); [p2, p4, p5, top].forEach(function (e) { show(e, 0); }); show(p1, 1); show(trig, 1); p1.style.transform = ''; p4.style.transform = ''; p5.classList.add('nt'); p5.classList.remove('tg', 'up'); slide(0); void p5.offsetWidth; p5.classList.remove('nt'); }
     function go(n, auto) {
       reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
-      var next = function (ms) { if (auto && !RED) later(function () { var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms); };
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms); };
       if (n === 0) {
         if (RED) { next(0); return; }
         later(function () { scroll(p1, P1 - H, 3600, function (y) { show(top, y > 330 ? 1 : 0); }); }, 700);
@@ -980,11 +980,13 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
         next(3800);
       } else {
         show(p1, 0); show(p5, 1); show(trig, 1);
-        if (!RED) [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 900 + i * 1300); });
-        next(6400);
+        if (RED) { p5.classList.add('tg', 'up'); next(0); return; }
+        later(function () { p5.classList.add('tg'); }, 1300); later(function () { p5.classList.add('up'); }, 1700);
+        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1200 + i * 1300); });
+        next(6600);
       }
     }
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH || k === step) return; go(k, true); }); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
     f.addEventListener('click', function () { cycles = 0; go((step + 1) % 5, !TCH); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) { clear(); } }, { threshold: .4 }).observe(f);
     new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
@@ -997,7 +999,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.shot.dflow').forEach(function (f) {
     var q = function (c) { return f.querySelector(c); }, p1 = q('.df-p1'), p4 = q('.df-p4'), trig = q('.df-trig'), strip = q('.df-strip'), dots = f.querySelectorAll('.df-dots i');
-    var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, cycles = 0, VH = 982;
+    var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, cycles = 0, VH = 982, hold = -1;
     function u() { return f.clientWidth / 1512; }
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
@@ -1005,10 +1007,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     function scroll(el, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
-    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; trig.style.opacity = 1; p1.style.transform = ''; slide(0); }
+    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; trig.style.opacity = 1; p1.style.transform = ''; p4.classList.add('nt'); p4.classList.remove('tg', 'up'); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
     function go(n, auto) {
       reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
-      var next = function (ms) { if (auto && !RED) later(function () { var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms); };
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms); };
       if (n === 0) { if (!RED) later(function () { scroll(p1, 0, 1779 - VH, 3400); }, 700); next(5000); }
       else if (n === 1 || n === 2) {
         p1.style.transform = 'translateY(' + (-(1779 - VH) * u()).toFixed(1) + 'px)';
@@ -1016,12 +1018,14 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
         next(n === 1 ? 2800 : 3000);
       } else {
         p1.style.opacity = 0; p4.style.opacity = 1;
-        if (!RED) [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1000 + i * 1300); });
-        next(6600);
+        if (RED) { p4.classList.add('tg', 'up'); next(0); return; }
+        later(function () { p4.classList.add('tg'); }, 1300); later(function () { p4.classList.add('up'); }, 1700);
+        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1300 + i * 1300); });
+        next(6900);
       }
     }
     window.addEventListener('resize', function () { setU(); });
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH || k === step) return; go(k, true); }); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
     f.addEventListener('click', function () { cycles = 0; go((step + 1) % 4, !TCH); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
     new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
@@ -1033,7 +1037,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 (function () {
   var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.shot.oflow').forEach(function (f) {
-    var L = f.querySelectorAll('.of-l'), bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timer = 0, raf = 0, vis = false, cycles = 0;
+    var L = f.querySelectorAll('.of-l'), bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timer = 0, raf = 0, vis = false, cycles = 0, hold = -1;
     function clear() { clearTimeout(timer); cancelAnimationFrame(raf); }
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     function go(n, auto) {
@@ -1042,11 +1046,11 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       bt.forEach(function (b, i) { b.classList.toggle('on', i === n); });
       var l = L[n], dy = Math.max(0, Math.min(l.offsetHeight - f.clientHeight, f.clientHeight * 1.4));
       if (RED) return;
-      var t0 = performance.now() + 700, ms = 3200;
-      (function fr(now) { var k = Math.max(0, Math.min(1, (now - t0) / ms)); l.style.transform = 'translateY(' + (-dy * ease(k)).toFixed(1) + 'px)'; if (k < 1) raf = requestAnimationFrame(fr); })(performance.now());
-      if (auto) timer = setTimeout(function () { var m = (n + 1) % L.length; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, 5000);
+      var m0 = /translateY\((-?[\d.]+)px\)/.exec(l.style.transform), from = m0 ? -parseFloat(m0[1]) : 0, back = from > 1 ? 900 : 0, t0 = performance.now() + 700 + back, ms = 3200, tb = performance.now();
+      (function fr(now) { var y; if (now < tb + back) { y = from * (1 - ease((now - tb) / back)); } else { y = dy * ease(Math.max(0, Math.min(1, (now - t0) / ms))); } l.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; if (now < t0 + ms) raf = requestAnimationFrame(fr); })(performance.now());
+      if (auto) timer = setTimeout(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % L.length; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, 5000 + back);
     }
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH || k === step) return; go(k, true); }); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
     f.addEventListener('click', function () { cycles = 0; go((step + 1) % L.length, !TCH); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
     L[0].classList.add('on');
