@@ -698,7 +698,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   if (!links.length) return;
   var wrap = null, baseLen = 0;
   var SMALL = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
-  var ORDER = ['eshop.html', 'sastrify-spend.html', 'foodcircle.html', 'design-review.html', 'my-memorial.html', 'min-gava.html', 'vigil.html'];
+  var ORDER = ['vigil.html', 'eshop.html', 'sastrify-spend.html', 'foodcircle.html', 'design-review.html', 'my-memorial.html', 'min-gava.html'];
   function open(href, push) {
     if (wrap) return;
     wrap = document.createElement('div'); wrap.className = 'cmodal'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
