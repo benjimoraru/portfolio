@@ -1056,3 +1056,34 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     L[0].classList.add('on');
   });
 })();
+
+/* Case study chapters: board track with a meeple, shown inside the case study, opens a chapter list on hover */
+(function () {
+  var eb = [].slice.call(document.querySelectorAll('section p.eyebrow')).filter(function (p) { return /^(\d\d · |Reflection)/.test(p.textContent.trim()); });
+  if (eb.length < 3) return;
+  var MP = '<svg viewBox="0 0 36 36"><defs><linearGradient id="tocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd466"/><stop offset=".5" stop-color="#ff9f8a"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs><path d="M18 2a6 6 0 0 1 6 6a6 6 0 0 1-1.5 4L33 15a3 3 0 0 1-1 5.5L24 20l4 13a2 2 0 0 1-2 2h-5l-3-8-3 8h-5a2 2 0 0 1-2-2l4-13-8 .5a3 3 0 0 1-1-5.5L13.5 12A6 6 0 0 1 12 8a6 6 0 0 1 6-6z" fill="url(#tocg)"/></svg>';
+  var toc = document.createElement('div'); toc.className = 'toc' + (/my-memorial/.test(location.pathname) ? ' calm' : ''); toc.setAttribute('role', 'navigation'); toc.setAttribute('aria-label', 'Chapters');
+  var rail = document.createElement('div'); rail.className = 'toc-rail'; var panel = document.createElement('div'); panel.className = 'toc-panel'; panel.innerHTML = '<p>Chapters</p>';
+  var mp = document.createElement('span'); mp.className = 'toc-mp'; mp.innerHTML = MP;
+  var secs = eb.map(function (p, i) {
+    var s = p.closest('section') || p, t = p.textContent.trim(), m = /^(\d\d) · (.*)$/.exec(t), id = s.id || ('ch-' + (i + 1));
+    s.id = id; rail.appendChild(document.createElement('i'));
+    var a = document.createElement('a'); a.href = '#' + id; a.innerHTML = '<b>' + (m ? m[1] : '✓') + '</b><span>' + (m ? m[2] : t) + '</span>';
+    a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); });
+    panel.appendChild(a); return s;
+  });
+  rail.appendChild(mp); toc.appendChild(rail); toc.appendChild(panel); document.body.appendChild(toc);
+  var ticks = rail.querySelectorAll('i'), links = panel.querySelectorAll('a'), cur = -2, idle = 0;
+  function place(k) { var t = ticks[Math.max(0, k)]; mp.style.transform = 'translateY(' + (t.offsetTop + 4 - 13) + 'px)'; mp.style.opacity = k < 0 ? 0 : 1; }
+  function upd(fromScroll) {
+    var y = window.innerHeight * .35, k = -1, last = secs[secs.length - 1].getBoundingClientRect(), inCase = secs[0].getBoundingClientRect().top < window.innerHeight * .8 && last.bottom > window.innerHeight * .3;
+    toc.classList.toggle('in', inCase);
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= y) k = i; });
+    if (fromScroll && inCase) { toc.classList.add('show'); clearTimeout(idle); idle = setTimeout(function () { toc.classList.remove('show'); }, 1600); }
+    if (!inCase) toc.classList.remove('show');
+    if (k === cur) return; var first = cur === -2; cur = k;
+    for (var i = 0; i < secs.length; i++) { ticks[i].classList.toggle('on', i === k); ticks[i].classList.toggle('past', i < k); links[i].classList.toggle('on', i === k); links[i].classList.toggle('past', i < k); }
+    place(k); if (!first && !toc.classList.contains('calm')) { mp.classList.remove('hop'); void mp.offsetWidth; mp.classList.add('hop'); }
+  }
+  window.addEventListener('scroll', function () { upd(true); }, { passive: true }); window.addEventListener('resize', function () { place(cur); }); upd(false);
+})();
