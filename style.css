@@ -1361,7 +1361,7 @@ nav { z-index: 11; }
 .shot.cflow .cf-l > img { display: block; width: 100% !important; height: auto !important; position: static !important; object-fit: fill !important; }
 .shot.cflow .cf-p2, .shot.cflow .cf-p4, .shot.cflow .cf-p5, .shot.cflow .cf-top, .shot.cflow .cf-dim, .shot.cflow .cf-sheet { opacity: 0; }
 .shot.cflow .cf-top { z-index: 3; transition: opacity .25s ease; }
-.shot.cflow .cf-trig { top: auto !important; bottom: 0 !important; z-index: 4; }
+.shot.cflow .cf-trig { top: auto !important; bottom: 0 !important; z-index: 4; background: transparent !important; }
 .shot.cflow .cf-dim { height: 100% !important; bottom: 0 !important; background: rgba(17, 12, 24, .55); z-index: 5; }
 .shot.cflow .cf-sheet { top: auto !important; bottom: 0 !important; z-index: 6; transform: translateY(100%); transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .2s ease; filter: drop-shadow(0 -6px 18px rgba(0,0,0,.18)); }
 .shot.cflow.s2 .cf-dim { opacity: 1; }
