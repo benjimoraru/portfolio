@@ -1466,4 +1466,7 @@ nav { z-index: 11; }
 @media (max-width: 760px) { .vg-phones { grid-template-columns: repeat(2, 1fr); } }
 .v-vigil { background: #0f1318; padding: 0; }
 .v-vigil img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.shot.mbp.oflow.vg { border-color: rgba(255,255,255,.1); background: #0f1318; transform: none; }
+.shot.mbp.oflow.vg:hover { transform: none; box-shadow: none; }
+.shot.oflow.vg .of-l img { background: #0f1318; transform: scale(1.006); }
 html { visibility: visible !important; }
