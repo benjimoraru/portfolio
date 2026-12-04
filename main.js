@@ -1075,6 +1075,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       clear(); step = n;
       L.forEach(function (l, i) { var was = l.classList.contains('on'); l.classList.toggle('on', i === n); clearTimeout(l._rt); if (i === n) { if (!was) l.style.transform = ''; } else if (was) { l._rt = setTimeout(function () { if (!l.classList.contains('on')) l.style.transform = ''; }, 600); } });
       bt.forEach(function (b, i) { b.classList.toggle('on', i === n); });
+      var fx = L[n].querySelector('.fx'); if (fx) { fx.classList.remove('run'); void fx.offsetWidth; fx.classList.add('run'); }
       var l = L[n], dy = Math.max(0, Math.min(l.offsetHeight - f.clientHeight, f.clientHeight * 1.4));
       if (RED) return;
       var m0 = /translateY\((-?[\d.]+)px\)/.exec(l.style.transform), from = m0 ? -parseFloat(m0[1]) : 0, back = from > 1 ? 900 : 0, t0 = performance.now() + 700 + back, ms = 3200, tb = performance.now();
