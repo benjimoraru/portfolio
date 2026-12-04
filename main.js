@@ -968,7 +968,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms); };
       if (n === 0) {
         if (RED) { next(0); return; }
-        later(function () { scroll(p1, P1 - H, 3600, function (y) { show(top, y > 330 ? 1 : 0); }); }, 700);
+        later(function () { scroll(p1, P1 - H, 3600, function (y) { show(top, y > 330 ? 1 : 0); show(trig, y > 706 ? 0 : 1); }); }, 700);
         next(5200);
       } else if (n === 1 || n === 2) {
         show(p1, 0); show(trig, 0); show(p2, 1);
@@ -998,30 +998,34 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 (function () {
   var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.shot.dflow').forEach(function (f) {
-    var q = function (c) { return f.querySelector(c); }, p1 = q('.df-p1'), p4 = q('.df-p4'), trig = q('.df-trig'), strip = q('.df-strip'), dots = f.querySelectorAll('.df-dots i');
+    var q = function (c) { return f.querySelector(c); }, p1 = q('.df-p1'), p4 = q('.df-p4'), L1 = p1.querySelector('.df-left'), L4 = p4.querySelector('.df-left'), trig = q('.df-trig'), strip = q('.df-strip'), dots = f.querySelectorAll('.df-dots i');
     var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, cycles = 0, VH = 982, hold = -1;
     function u() { return f.clientWidth / 1512; }
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-    function scroll(el, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
+    /* the left column sticks once it is fully visible, until the footer pushes it up */
+    function stick(y, D) { return y <= 148 ? y : y <= 148 + D ? 148 : y - D; }
+    function setY(el, L, y, D) { el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = y > 650 ? 0 : 1; }
+    function scroll(el, L, D, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); setY(el, L, y, D); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
-    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; trig.style.opacity = 1; p1.style.transform = ''; p4.classList.add('nt'); p4.classList.remove('tg', 'up'); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
+    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; trig.style.opacity = 1; setY(p1, L1, 0, 500); setY(p4, L4, 0, 1380); p4.classList.add('nt'); p4.classList.remove('tg', 'up'); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
     function go(n, auto) {
       reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
       var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms); };
-      if (n === 0) { if (!RED) later(function () { scroll(p1, 0, 1779 - VH, 3400); }, 700); next(5000); }
+      if (n === 0) { if (!RED) later(function () { scroll(p1, L1, 500, 0, 1779 - VH, 3400); }, 700); next(5000); }
       else if (n === 1 || n === 2) {
-        p1.style.transform = 'translateY(' + (-(1779 - VH) * u()).toFixed(1) + 'px)';
+        setY(p1, L1, 1779 - VH, 500);
         f.classList.add('m-on'); if (n === 2) f.classList.add('m-two');
         next(n === 1 ? 2800 : 3000);
       } else {
         p1.style.opacity = 0; p4.style.opacity = 1;
         if (RED) { p4.classList.add('tg', 'up'); next(0); return; }
         later(function () { p4.classList.add('tg'); }, 1300); later(function () { p4.classList.add('up'); }, 1700);
-        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1300 + i * 1300); });
-        next(6900);
+        later(function () { scroll(p4, L4, 1380, 0, 155, 1000); }, 2300);
+        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 2200 + i * 1300); });
+        next(7800);
       }
     }
     window.addEventListener('resize', function () { setU(); });
@@ -1061,7 +1065,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 (function () {
   var eb = [].slice.call(document.querySelectorAll('section p.eyebrow')).filter(function (p) { return /^(\d\d · |Reflection)/.test(p.textContent.trim()); });
   if (eb.length < 3) return;
-  var MP = '<svg viewBox="0 0 36 36"><defs><linearGradient id="tocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd466"/><stop offset=".5" stop-color="#ff9f8a"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs><path d="M18 2a6 6 0 0 1 6 6a6 6 0 0 1-1.5 4L33 15a3 3 0 0 1-1 5.5L24 20l4 13a2 2 0 0 1-2 2h-5l-3-8-3 8h-5a2 2 0 0 1-2-2l4-13-8 .5a3 3 0 0 1-1-5.5L13.5 12A6 6 0 0 1 12 8a6 6 0 0 1 6-6z" fill="url(#tocg)"/></svg>';
+  var MP = '<svg viewBox="0 0 36 36"><defs><linearGradient id="tocg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f28c28"/><stop offset="1" stop-color="#7a52e0"/></linearGradient></defs><path d="M18 2a6 6 0 0 1 6 6a6 6 0 0 1-1.5 4L33 15a3 3 0 0 1-1 5.5L24 20l4 13a2 2 0 0 1-2 2h-5l-3-8-3 8h-5a2 2 0 0 1-2-2l4-13-8 .5a3 3 0 0 1-1-5.5L13.5 12A6 6 0 0 1 12 8a6 6 0 0 1 6-6z" fill="url(#tocg)"/></svg>';
   var toc = document.createElement('div'); toc.className = 'toc' + (/my-memorial/.test(location.pathname) ? ' calm' : ''); toc.setAttribute('role', 'navigation'); toc.setAttribute('aria-label', 'Chapters');
   var rail = document.createElement('div'); rail.className = 'toc-rail'; var panel = document.createElement('div'); panel.className = 'toc-panel'; panel.innerHTML = '<p>Chapters</p>';
   var mp = document.createElement('span'); mp.className = 'toc-mp'; mp.innerHTML = MP;
