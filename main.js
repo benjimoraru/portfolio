@@ -917,11 +917,13 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       pg.style.height = (g[1] * s) + 'px';
       win.style.left = (g[2] * s) + 'px'; win.style.top = (g[3] * s) + 'px'; win.style.width = (g[4] * s) + 'px'; win.style.height = (g[5] * s) + 'px';
       strip.style.width = (g[6] * s) + 'px';
+      f.querySelectorAll('.hs-arr').forEach(function (a) { var p = a.dataset.at.split(' ').map(Number); a.style.left = (p[0] * s) + 'px'; a.style.top = (p[1] * s) + 'px'; a.style.width = a.style.height = (56 * s) + 'px'; });
       dx = (g[6] - g[4]) * s; dy = Math.max(0, g[1] * s - fh);
       /* phase lengths in ms: wait, cards, wait, down, wait at bottom, up */
       ph = [900, Math.max(2200, dx / 180 * 1000), 700, Math.max(1500, dy / 220 * 1000), 1600, 1400];
     }
-    function set(x, y) { strip.style.transform = 'translateX(' + (-x).toFixed(1) + 'px)'; pg.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; }
+    var aL = f.querySelector('.hs-arr:not(.hs-r)'), aR = f.querySelector('.hs-arr.hs-r');
+    function set(x, y) { strip.style.transform = 'translateX(' + (-x).toFixed(1) + 'px)'; if (aL) aL.classList.toggle('on', x > 1); if (aR) aR.classList.toggle('end', x >= dx - 1); pg.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; }
     function frame(now) {
       var e = now - t0, x = 0, y = 0, a = ph[0], b = a + ph[1], c = b + ph[2], d = c + ph[3], h = d + ph[4], u = h + ph[5];
       if (e < a) { x = 0; y = 0; }

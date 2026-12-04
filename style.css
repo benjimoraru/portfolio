@@ -1400,4 +1400,11 @@ nav { z-index: 11; }
 .shot.dflow .df-dots i { width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: 50%; background: #ddd5c7; transition: background .3s ease; }
 .shot.dflow .df-dots i.on { background: #766c4c; }
 @media (prefers-reduced-motion: reduce) { .shot.dflow *, .shot.dflow img { transition: none !important; } }
+.shot.hscroll .hs-arr { position: absolute; }
+.shot.hscroll .hs-arr img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: fill !important; transition: opacity .25s ease !important; }
+.shot.hscroll .hs-arr .a-on { opacity: 0; }
+.shot.hscroll .hs-arr.on .a-on { opacity: 1; }
+.shot.hscroll .hs-arr.on .a-off { opacity: 0; }
+.shot.hscroll .hs-arr.hs-r .a-on { opacity: 1; } .shot.hscroll .hs-arr.hs-r .a-off { opacity: 0; }
+.shot.hscroll .hs-arr.hs-r.end .a-on { opacity: 0; } .shot.hscroll .hs-arr.hs-r.end .a-off { opacity: 1; }
 html { visibility: visible !important; }
