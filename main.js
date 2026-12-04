@@ -1072,7 +1072,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var secs = eb.map(function (p, i) {
     var s = p.closest('section') || p, t = p.textContent.trim(), m = /^(\d\d) · (.*)$/.exec(t), id = s.id || ('ch-' + (i + 1));
     s.id = id; rail.appendChild(document.createElement('i'));
-    var a = document.createElement('a'); a.href = '#' + id; a.innerHTML = '<b>' + (m ? m[1] : '✓') + '</b><span>' + (m ? m[2] : t) + '</span>';
+    var a = document.createElement('a'); a.href = '#' + id; a.innerHTML = '<b><span>' + (m ? m[1] : '✓') + '</span></b><span>' + (m ? m[2] : t) + '</span>';
     a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); });
     panel.appendChild(a); return s;
   });
