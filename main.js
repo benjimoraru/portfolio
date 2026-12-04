@@ -957,32 +957,45 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-    function scroll(el, to, ms, onStep, done) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = to * ease(k); el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (onStep) onStep(y); if (k < 1) raf = requestAnimationFrame(fr); else if (done) done(); })(t0); }
+    function scroll(el, from, to, ms, onStep, done) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); el._y = y; el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (onStep) onStep(y); if (k < 1) raf = requestAnimationFrame(fr); else if (done) done(); })(t0); }
     function show(el, on) { el.style.opacity = on ? 1 : 0; }
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     window.addEventListener('resize', setU);
-    function reset() { clear(); setU(); f.classList.remove('s2'); [p2, p4, p5, top].forEach(function (e) { show(e, 0); }); show(p1, 1); show(trig, 1); p1.style.transform = ''; p4.style.transform = ''; p5.classList.add('nt'); p5.classList.remove('tg', 'up'); slide(0); void p5.offsetWidth; p5.classList.remove('nt'); }
+    var started = false;
+    function cb0(y) { show(top, y > 330 ? 1 : 0); show(trig, y > 706 ? 0 : 1); }
+    function reset() { clear(); setU(); f.classList.remove('s2'); [p2, p4, p5, top].forEach(function (e) { show(e, 0); }); show(p1, 1); show(trig, 1); p1.style.transform = ''; p1._y = 0; p4.style.transform = ''; p4._y = 0; p5.classList.add('nt'); p5.classList.remove('tg', 'up'); slide(0); void p5.offsetWidth; p5.classList.remove('nt'); }
     function go(n, auto) {
-      reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
-      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms); };
+      var loop = n === step && started; started = true;
+      step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      var d = 0;
+      if (!loop) reset();
+      else {
+        /* replaying the same step: rewind quickly instead of jumping back */
+        clear(); setU();
+        if (n === 0 && p1._y > 1) { d = 700; scroll(p1, p1._y, 0, 600, cb0); }
+        else if (n === 2) { f.classList.remove('s2'); d = 450; }
+        else if (n === 3 && p4._y > 1) { d = 700; scroll(p4, p4._y, 0, 600); }
+        else if (n === 4) { d = 800; p5.classList.remove('tg', 'up'); slide(0); }
+      }
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms + d); };
       if (n === 0) {
         if (RED) { next(0); return; }
-        later(function () { scroll(p1, P1 - H, 3600, function (y) { show(top, y > 330 ? 1 : 0); show(trig, y > 706 ? 0 : 1); }); }, 700);
+        later(function () { scroll(p1, 0, P1 - H, 3600, cb0); }, 700 + d);
         next(5200);
       } else if (n === 1 || n === 2) {
         show(p1, 0); show(trig, 0); show(p2, 1);
-        if (n === 2) later(function () { f.classList.add('s2'); }, RED ? 0 : 350);
+        if (n === 2) later(function () { f.classList.add('s2'); }, RED ? 0 : 350 + d);
         next(n === 1 ? 2600 : 3600);
       } else if (n === 3) {
         show(p1, 0); show(trig, 0); show(p4, 1);
-        if (!RED) later(function () { scroll(p4, P4 - H, 1400); }, 1100);
+        if (!RED) later(function () { scroll(p4, 0, P4 - H, 1400); }, 1100 + d);
         next(3800);
       } else {
         show(p1, 0); show(p5, 1); show(trig, 1);
         if (RED) { p5.classList.add('tg', 'up'); next(0); return; }
-        later(function () { p5.classList.add('tg'); }, 1300); later(function () { p5.classList.add('up'); }, 1700);
-        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1200 + i * 1300); });
+        later(function () { p5.classList.add('tg'); }, 1300 + d); later(function () { p5.classList.add('up'); }, 1700 + d);
+        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 1200 + i * 1300 + d); });
         next(6600);
       }
     }
@@ -1007,24 +1020,37 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     /* the left column sticks once it is fully visible, until the footer pushes it up */
     function stick(y, D) { return y <= 148 ? y : y <= 148 + D ? 148 : y - D; }
-    function setY(el, L, y, D) { el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = y > 650 ? 0 : 1; }
+    function setY(el, L, y, D) { el._y = y; el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = y > 650 ? 0 : 1; }
     function scroll(el, L, D, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); setY(el, L, y, D); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
-    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; trig.style.opacity = 1; setY(p1, L1, 0, 500); setY(p4, L4, 0, 1380); p4.classList.add('nt'); p4.classList.remove('tg', 'up'); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
+    var started = false, MAX = 1779 - VH;
+    function resetP4() { p4.classList.add('nt'); p4.classList.remove('tg', 'up'); setY(p4, L4, 0, 1380); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
+    function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; setY(p1, L1, 0, 500); resetP4(); }
     function go(n, auto) {
-      reset(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
-      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms); };
-      if (n === 0) { if (!RED) later(function () { scroll(p1, L1, 500, 0, 1779 - VH, 3400); }, 700); next(5000); }
-      else if (n === 1 || n === 2) {
-        setY(p1, L1, 1779 - VH, 500);
-        f.classList.add('m-on'); if (n === 2) f.classList.add('m-two');
+      var loop = n === step && started, v1 = p1.style.opacity !== '0', v4 = p4.style.opacity === '1'; started = true;
+      clear(); setU(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      var d = 0;
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms + d); };
+      if (n === 0) {
+        f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
+        if (v1 && p1._y > 1) { d = 700; scroll(p1, L1, 500, p1._y, 0, 600); } else setY(p1, L1, 0, 500);
+        if (!RED) later(function () { scroll(p1, L1, 500, 0, MAX, 3400); }, 700 + d);
+        next(5000);
+      } else if (n === 1 || n === 2) {
+        p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
+        if (v1 && Math.abs(p1._y - MAX) > 1 && !RED) { d = 600; scroll(p1, L1, 500, p1._y, MAX, 550); } else setY(p1, L1, MAX, 500);
+        if (loop && n === 2) { f.classList.remove('m-two'); d = Math.max(d, 450); }
+        if (n === 1) f.classList.remove('m-two');
+        later(function () { f.classList.add('m-on'); if (n === 2) f.classList.add('m-two'); }, d);
         next(n === 1 ? 2800 : 3000);
       } else {
-        p1.style.opacity = 0; p4.style.opacity = 1;
+        f.classList.remove('m-on', 'm-two'); p1.style.opacity = 0; p4.style.opacity = 1; trig.style.opacity = 1;
+        later(function () { setY(p1, L1, 0, 500); trig.style.opacity = 1; }, 500);
+        if (loop && v4) { d = 800; p4.classList.remove('tg', 'up'); slide(0); scroll(p4, L4, 1380, p4._y || 0, 0, 600); } else resetP4();
         if (RED) { p4.classList.add('tg', 'up'); next(0); return; }
-        later(function () { p4.classList.add('tg'); }, 1300); later(function () { p4.classList.add('up'); }, 1700);
-        later(function () { scroll(p4, L4, 1380, 0, 155, 1000); }, 2300);
-        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 2200 + i * 1300); });
+        later(function () { p4.classList.add('tg'); }, 1300 + d); later(function () { p4.classList.add('up'); }, 1700 + d);
+        later(function () { scroll(p4, L4, 1380, 0, 155, 1000); }, 2300 + d);
+        [1, 2, 3].forEach(function (i) { later(function () { slide(i); }, 2200 + i * 1300 + d); });
         next(7800);
       }
     }
