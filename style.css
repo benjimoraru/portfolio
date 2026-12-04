@@ -1472,9 +1472,10 @@ nav { z-index: 11; }
 .shot.oflow.vg .of-l img { background: #0f1318; transform: scale(1.006); }
 .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .fx > * { position: absolute; opacity: 0; }
-.fx-r { border: 2px solid currentColor; border-radius: 9px; box-sizing: border-box; }
-.fx-g { border-radius: 9px; background: currentColor; }
-.fx-p, .fx-f { border-radius: 9px; background: #fff; }
+.shot.oflow.vg .of-l { container-type: inline-size; }
+.fx-r { border: max(1px, .15cqw) solid currentColor; border-radius: var(--r, 8px); box-sizing: border-box; }
+.fx-g { border-radius: var(--r, 8px); background: currentColor; }
+.fx-p, .fx-f { border-radius: var(--r, 8px); background: #fff; }
 .fx-f { transform-origin: left center; transform: scaleX(0); }
 .c-amber { color: #ffcc55; } .c-red { color: #ff7a66; } .c-green { color: #7ee0a8; } .c-blue { color: #7ab8ff; } .c-cream { color: #e6dcc6; }
 .fx.run .fx-r { animation: fxring 1.5s ease-in-out infinite; }
