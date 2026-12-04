@@ -1459,4 +1459,11 @@ nav { z-index: 11; }
 .shot.dflow .df-arr.on .a-on { opacity: 1; }
 .shot.dflow .df-arr.on .a-off { opacity: 0; }
 .shot.dflow .df-p4.up .df-arr { transform: translateY(calc(var(--u) * -162)); }
+
+.shot.mbp.oflow.vg { aspect-ratio: 16 / 10; background: #0f1318; }
+.vg-phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0 8px; }
+.vg-phones img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid var(--line); }
+@media (max-width: 760px) { .vg-phones { grid-template-columns: repeat(2, 1fr); } }
+.v-vigil { background: #0f1318; padding: 0; }
+.v-vigil img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 html { visibility: visible !important; }
