@@ -1397,7 +1397,7 @@ nav { z-index: 11; }
 .shot.dflow.m-two .df-modal { height: calc(var(--u) * 1021 * .92); }
 .shot.dflow .df-win { position: absolute; left: calc(var(--u) * 557.5); top: calc(var(--u) * 573); width: calc(var(--u) * 640); height: calc(var(--u) * 426); overflow: hidden; border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; }
 .shot.dflow img.df-strip { position: absolute !important; inset: auto !important; left: 0 !important; top: 0 !important; width: 400% !important; height: 100% !important; max-width: none; object-fit: fill !important; transition: transform .7s cubic-bezier(.4,0,.2,1) !important; }
-.shot.dflow .df-dots { position: absolute; left: calc(var(--u) * 800); top: calc(var(--u) * 1027); width: calc(var(--u) * 156); height: calc(var(--u) * 24); background: #f7f5f1; display: flex; align-items: center; gap: calc(var(--u) * 16); padding-left: calc(var(--u) * 5.5); }
+.shot.dflow .df-dots { position: absolute; left: calc(var(--u) * 800); top: calc(var(--u) * 1027); width: calc(var(--u) * 156); height: calc(var(--u) * 24); background: #f7f6f2; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 16); }
 .shot.dflow .df-dots i { width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: 50%; background: #ddd5c7; transition: background .3s ease; }
 .shot.dflow .df-dots i.on { background: #766c4c; }
 @media (prefers-reduced-motion: reduce) { .shot.dflow *, .shot.dflow img { transition: none !important; } }
@@ -1451,4 +1451,12 @@ nav { z-index: 11; }
 .shot.dflow .df-l > img.df-left { position: absolute !important; inset: auto !important; left: calc(var(--u) * 90) !important; top: calc(var(--u) * 185) !important; width: calc(var(--u) * 380) !important; height: auto !important; object-fit: fill !important; background: transparent !important; }
 .shot.dflow img.df-trig, .shot.cflow .cf-trig { transition: opacity .35s ease !important; }
 .shot.dflow .df-modal img { background: transparent !important; }
+.shot.dflow .df-arr { position: absolute; top: calc(var(--u) * 1015); width: calc(var(--u) * 48); height: calc(var(--u) * 48); background: #f7f6f2; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+.shot.dflow .df-al { left: calc(var(--u) * 572.5); }
+.shot.dflow .df-ar { left: calc(var(--u) * 1132.5); }
+.shot.dflow .df-arr img { position: absolute !important; inset: auto !important; left: calc(var(--u) * 4) !important; top: calc(var(--u) * 4) !important; width: calc(var(--u) * 40) !important; height: calc(var(--u) * 40) !important; object-fit: fill !important; background: transparent !important; transition: opacity .3s ease !important; }
+.shot.dflow .df-arr .a-on { opacity: 0; }
+.shot.dflow .df-arr.on .a-on { opacity: 1; }
+.shot.dflow .df-arr.on .a-off { opacity: 0; }
+.shot.dflow .df-p4.up .df-arr { transform: translateY(calc(var(--u) * -162)); }
 html { visibility: visible !important; }

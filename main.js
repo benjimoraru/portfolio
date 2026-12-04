@@ -932,7 +932,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       else if (e < d) { var k = ease((e - c) / ph[3]); y = dy * k; x = y > (g[3] + g[5]) * s + 4 ? 0 : dx; }
       else if (e < h) { y = dy; }
       else if (e < u) { y = dy * (1 - ease((e - h) / ph[5])); }
-      else { set(0, 0); if (TOUCH || !vis) { raf = 0; f.classList.remove('play'); return; } t0 = now; }
+      else { set(0, 0); if (!vis) { raf = 0; f.classList.remove('play'); return; } t0 = now; }
       set(x, y); raf = requestAnimationFrame(frame);
     }
     function start() { if (raf || RED) return; layout(); f.classList.add('play'); t0 = performance.now(); raf = requestAnimationFrame(frame); }
@@ -940,7 +940,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     layout(); window.addEventListener('resize', layout);
     if (strip.complete) layout(); else strip.addEventListener('load', layout);
     if (TOUCH) f.addEventListener('click', start);
-    new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis && !TOUCH) start(); else if (!vis) stop(); }, { threshold: 0.25 }).observe(f);
+    new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis) start(); else stop(); }, { threshold: 0.25 }).observe(f);
     /* tabs switch panes: lay out again when shown */
     new MutationObserver(function () { layout(); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
   });
@@ -978,7 +978,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
         else if (n === 3 && p4._y > 1) { d = 700; scroll(p4, p4._y, 0, 600); }
         else if (n === 4) { d = 800; p5.classList.remove('tg', 'up'); slide(0); }
       }
-      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; if (m === 0) { cycles++; if (TCH && cycles >= 1) return; } go(m, true); }, ms + d); };
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; go(m, true); }, ms + d); };
       if (n === 0) {
         if (RED) { next(0); return; }
         later(function () { scroll(p1, 0, P1 - H, 3600, cb0); }, 700 + d);
@@ -999,8 +999,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
         next(6600);
       }
     }
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
-    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 5, !TCH); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 5, true); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) { clear(); } }, { threshold: .4 }).observe(f);
     new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
     reset();
@@ -1022,7 +1022,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     function stick(y, D) { return y <= 148 ? y : y <= 148 + D ? 148 : y - D; }
     function setY(el, L, y, D) { el._y = y; el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = y > 650 ? 0 : 1; }
     function scroll(el, L, D, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); setY(el, L, y, D); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
-    function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
+    var aL = f.querySelector('.df-al'), aR = f.querySelector('.df-ar');
+    function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); aL.classList.toggle('on', i > 0); aR.classList.toggle('on', i < dots.length - 1); }
     var started = false, MAX = 1779 - VH;
     function resetP4() { p4.classList.add('nt'); p4.classList.remove('tg', 'up'); setY(p4, L4, 0, 1380); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
     function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; setY(p1, L1, 0, 500); resetP4(); }
@@ -1030,7 +1031,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var loop = n === step && started, v1 = p1.style.opacity !== '0', v4 = p4.style.opacity === '1'; started = true;
       clear(); setU(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
       var d = 0;
-      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, ms + d); };
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; go(m, true); }, ms + d); };
       if (n === 0) {
         f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1) { d = 700; scroll(p1, L1, 500, p1._y, 0, 600); } else setY(p1, L1, 0, 500);
@@ -1055,8 +1056,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       }
     }
     window.addEventListener('resize', function () { setU(); });
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
-    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 4, !TCH); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 4, true); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
     new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
     reset();
@@ -1078,10 +1079,10 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       if (RED) return;
       var m0 = /translateY\((-?[\d.]+)px\)/.exec(l.style.transform), from = m0 ? -parseFloat(m0[1]) : 0, back = from > 1 ? 900 : 0, t0 = performance.now() + 700 + back, ms = 3200, tb = performance.now();
       (function fr(now) { var y; if (now < tb + back) { y = from * (1 - ease((now - tb) / back)); } else { y = dy * ease(Math.max(0, Math.min(1, (now - t0) / ms))); } l.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; if (now < t0 + ms) raf = requestAnimationFrame(fr); })(performance.now());
-      if (auto) timer = setTimeout(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % L.length; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, 5000 + back);
+      if (auto) timer = setTimeout(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % L.length; go(m, true); }, 5000 + back);
     }
-    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
-    f.addEventListener('click', function () { cycles = 0; go((step + 1) % L.length, !TCH); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % L.length, true); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
     L[0].classList.add('on');
   });
