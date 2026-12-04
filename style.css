@@ -1477,15 +1477,12 @@ nav { z-index: 11; }
 .fx-p, .fx-f { border-radius: 9px; background: #fff; }
 .fx-f { transform-origin: left center; transform: scaleX(0); }
 .c-amber { color: #ffcc55; } .c-red { color: #ff7a66; } .c-green { color: #7ee0a8; } .c-blue { color: #7ab8ff; } .c-cream { color: #e6dcc6; }
-.fx .fx-c { width: 22px; height: 22px; max-width: 22px; max-height: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 .fx.run .fx-r { animation: fxring 1.5s ease-in-out infinite; }
 .fx.run .fx-g { animation: fxglow 1.6s ease-out both; }
-.fx.run .fx-c { animation: fxcur 4.2s ease-in-out .5s both; }
 .fx.run .fx-f { animation: fxfill 4.2s ease-in-out .5s both; }
 .fx.run .fx-p { animation: fxflash 4.2s ease-out .5s both; }
 @keyframes fxring { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @keyframes fxglow { 0% { opacity: 0; } 30% { opacity: .22; } 100% { opacity: .1; } }
-@keyframes fxcur { 0% { left: var(--sx); top: var(--sy); opacity: 0; transform: scale(1); } 10% { opacity: 1; } 55% { left: var(--ex); top: var(--ey); transform: scale(1); } 62% { left: var(--ex); top: var(--ey); transform: scale(.78); } 70% { transform: scale(1); } 92% { left: var(--ex); top: var(--ey); opacity: 1; } 100% { left: var(--ex); top: var(--ey); opacity: 0; } }
 @keyframes fxfill { 0%, 60% { transform: scaleX(0); opacity: 0; } 61% { opacity: .38; } 92% { transform: scaleX(1); opacity: .38; } 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes fxflash { 0%, 60% { opacity: 0; } 64% { opacity: .5; } 90%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fx { display: none; } }
