@@ -1028,3 +1028,27 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     reset();
   });
 })();
+
+/* My Memorial: acquired platforms, crossfade between pages, each scrolls down slowly */
+(function () {
+  var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
+  document.querySelectorAll('.shot.oflow').forEach(function (f) {
+    var L = f.querySelectorAll('.of-l'), bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timer = 0, raf = 0, vis = false, cycles = 0;
+    function clear() { clearTimeout(timer); cancelAnimationFrame(raf); }
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function go(n, auto) {
+      clear(); step = n;
+      L.forEach(function (l, i) { l.classList.toggle('on', i === n); if (i !== n) l.style.transform = ''; });
+      bt.forEach(function (b, i) { b.classList.toggle('on', i === n); });
+      var l = L[n], dy = Math.max(0, Math.min(l.offsetHeight - f.clientHeight, f.clientHeight * 1.4));
+      if (RED) return;
+      var t0 = performance.now() + 700, ms = 3200;
+      (function fr(now) { var k = Math.max(0, Math.min(1, (now - t0) / ms)); l.style.transform = 'translateY(' + (-dy * ease(k)).toFixed(1) + 'px)'; if (k < 1) raf = requestAnimationFrame(fr); })(performance.now());
+      if (auto) timer = setTimeout(function () { var m = (n + 1) % L.length; if (m === 0 && TCH && ++cycles >= 1) return; go(m, true); }, 5000);
+    }
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, !TCH); }); b.addEventListener('mouseenter', function () { if (TCH || k === step) return; go(k, true); }); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % L.length, !TCH); });
+    new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
+    L[0].classList.add('on');
+  });
+})();

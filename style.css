@@ -1407,4 +1407,8 @@ nav { z-index: 11; }
 .shot.hscroll .hs-arr.on .a-off { opacity: 0; }
 .shot.hscroll .hs-arr.hs-r .a-on { opacity: 1; } .shot.hscroll .hs-arr.hs-r .a-off { opacity: 0; }
 .shot.hscroll .hs-arr.hs-r.end .a-on { opacity: 0; } .shot.hscroll .hs-arr.hs-r.end .a-off { opacity: 1; }
+.shot.mbp.oflow { overflow: hidden; cursor: pointer; background: #fff; }
+.shot.oflow .of-l { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity .5s ease; }
+.shot.oflow .of-l.on { opacity: 1; }
+.shot.oflow .of-l img { position: static !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; object-fit: fill !important; }
 html { visibility: visible !important; }
