@@ -1411,4 +1411,6 @@ nav { z-index: 11; }
 .shot.oflow .of-l { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity .5s ease; }
 .shot.oflow .of-l.on { opacity: 1; }
 .shot.oflow .of-l img { position: static !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; object-fit: fill !important; }
+.of-steps { flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 760px) { .of-steps { flex-wrap: wrap; } .of-steps::before, .of-steps::after { content: ""; flex-basis: 100%; height: 0; } .of-steps::before { order: 1; } .of-steps::after { order: 3; } .of-steps button:nth-child(n+3) { order: 2; } .of-steps button:nth-child(n+5) { order: 4; } }
 html { visibility: visible !important; }
