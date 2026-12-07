@@ -1560,7 +1560,7 @@ nav { z-index: 11; }
 .shot.dflow .cx-root { position: absolute; inset: 0; --k: calc(var(--u) * .46); pointer-events: none; }
 .shot.cflow .cx-root { position: absolute; left: 0; top: 0; width: 100%; height: 100%; --k: calc(var(--u) * .44617); pointer-events: none; }
 .shot .cx-f { position: absolute; background: #f7f6f2; opacity: 0; transition: opacity .15s ease, transform .45s ease; }
-.shot .cx-f.on { opacity: 1; }
+.shot .cx-f.on { opacity: 1; transition: opacity 0s, transform .45s ease; }
 .shot .cx-t { position: absolute; font: 400 calc(var(--k) * 31.500) / calc(var(--k) * 50) 'GF Lato', Lato, system-ui, sans-serif; color: #151513; white-space: normal; transition: transform .45s ease; }
 .shot .cx-t.typing::after { content: ""; display: inline-block; width: calc(var(--k) * 2.500); height: calc(var(--k) * 32); margin-left: 1px; background: #151513; vertical-align: -.2em; animation: gfblink .8s steps(1) infinite; }
 .shot .cx-x { position: absolute; width: calc(var(--k) * 24); height: calc(var(--k) * 24); opacity: 0; transition: opacity .2s ease, transform .45s ease; }
@@ -1697,20 +1697,20 @@ nav { z-index: 11; }
 .shot.dflow .fd-feed { position: absolute; left: calc(var(--u) * 557.5); top: calc(var(--u) * 403.2); width: calc(var(--u) * 640); padding-top: calc(var(--u) * 17); }
 .shot.dflow .fd-c { border-radius: calc(var(--u) * 16); margin-bottom: calc(var(--u) * 9); }
 .shot.dflow .fd-b { padding: calc(var(--u) * 20) calc(var(--u) * 24) calc(var(--u) * 22); }
-.shot.dflow .fd-b b { font-size: calc(var(--u) * 17.6); line-height: calc(var(--u) * 26); }
-.shot.dflow .fd-b small { font-size: calc(var(--u) * 14); line-height: calc(var(--u) * 22); }
-.shot.dflow .fd-b p { margin-top: calc(var(--u) * 20); font-size: calc(var(--u) * 15.2); line-height: calc(var(--u) * 24.6); }
-.shot.dflow .fd-f { margin-top: calc(var(--u) * 26); height: calc(var(--u) * 28); }
+.shot.dflow .fd-b b { font-size: calc(var(--u) * 17.6); line-height: calc(var(--u) * 24); }
+.shot.dflow .fd-b small { font-size: calc(var(--u) * 13.8); line-height: calc(var(--u) * 20); }
+.shot.dflow .fd-b p { margin-top: calc(var(--u) * 22.4); font-size: calc(var(--u) * 16.2); line-height: calc(var(--u) * 25.2); }
+.shot.dflow .fd-f { margin-top: calc(var(--u) * 23.8); height: calc(var(--u) * 28); }
 .shot.dflow .fd-l { font-size: calc(var(--u) * 17); gap: calc(var(--u) * 6); }
-.shot.dflow .fd-l svg { width: calc(var(--u) * 26); height: calc(var(--u) * 26); }
+.shot.dflow .fd-l svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
 .shot.dflow .fd-dots i { width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); }
 .shot.cflow .fd-feed { padding-top: 0; }
 .shot.cflow .fd-c { margin-bottom: calc(var(--u) * 8); }
 .shot.cflow .fd-b { padding: calc(var(--u) * 17) calc(var(--u) * 16) calc(var(--u) * 18); }
-.shot.cflow .fd-b b { font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 22); }
-.shot.cflow .fd-b small { font-size: calc(var(--u) * 12.5); line-height: calc(var(--u) * 18); }
-.shot.cflow .fd-b p { margin-top: calc(var(--u) * 16); font-size: calc(var(--u) * 13.6); line-height: calc(var(--u) * 22); }
-.shot.cflow .fd-f { margin-top: calc(var(--u) * 20); height: calc(var(--u) * 26); }
+.shot.cflow .fd-b b { font-size: calc(var(--u) * 15.6); line-height: calc(var(--u) * 20); }
+.shot.cflow .fd-b small { font-size: calc(var(--u) * 11.7); line-height: calc(var(--u) * 17); }
+.shot.cflow .fd-b p { margin-top: calc(var(--u) * 16.2); font-size: calc(var(--u) * 14.1); line-height: calc(var(--u) * 21.9); }
+.shot.cflow .fd-f { margin-top: calc(var(--u) * 18.2); height: calc(var(--u) * 26); }
 .shot.cflow .fd-l { font-size: calc(var(--u) * 15); gap: calc(var(--u) * 5); }
 .shot.cflow .fd-l svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
 .shot.cflow .fd-dots i { width: calc(var(--u) * 3); height: calc(var(--u) * 3); }
@@ -1732,4 +1732,10 @@ nav { z-index: 11; }
 .shot.cflow .cf-sheet > img.ps-fin { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; opacity: 0; transition: opacity .3s ease; }
 .shot.cflow.psfin .cf-sheet > img.ps-fin { opacity: 1; }
 .shot.cflow.psfin .ps-s i.ps-r, .shot.cflow.psfin .ps-s b, .shot.cflow.psfin .ps-cnt { opacity: 0 !important; }
+/* tap feedback on the floating Condolence button */
+.shot .tp-btn { position: absolute; background: rgba(150, 185, 235, .5); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.shot.dflow .tp-btn { left: calc(var(--u) * 1348.2); top: calc(var(--u) * 896.7); width: calc(var(--u) * 127.2); height: calc(var(--u) * 62.5); border-radius: calc(var(--u) * 31); z-index: 3; }
+.shot.cflow .tp-btn { left: calc(var(--u) * 268.1); top: calc(var(--u) * 796.6); width: calc(var(--u) * 117); height: calc(var(--u) * 60.2); border-radius: calc(var(--u) * 30); z-index: 4; }
+.shot.tapc .tp-btn { opacity: 1; }
+.shot.cflow .fd-after { padding-top: calc(var(--u) * 8); }
 html { visibility: visible !important; }
