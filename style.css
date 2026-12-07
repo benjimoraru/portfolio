@@ -1536,7 +1536,12 @@ nav { z-index: 11; }
 .shot.gflow .gf-comp img.gf-l.on { opacity: 1; }
 .shot.gflow .gf-dim { position: absolute; inset: 0; background: rgba(17, 12, 24, .5); opacity: 0; z-index: 4; transition: opacity .4s ease; pointer-events: none; }
 .shot.gflow .gf-modal { position: absolute !important; inset: auto !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -47%); opacity: 0; z-index: 5; transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1) !important; border-radius: calc(var(--u) * 12); box-shadow: 0 20px 50px rgba(0,0,0,.28); background: #fff; height: auto !important; object-fit: fill !important; pointer-events: none; }
-.shot.gflow img.gf-m-up, .shot.gflow img.gf-m-crop, .shot.gflow img.gf-m-prev { width: calc(var(--u) * 546) !important; }
+.shot.gflow img.gf-m-up, .shot.gflow img.gf-m-prev, .shot.gflow div.gf-m-crop { width: calc(var(--u) * 546) !important; }
+.shot.gflow div.gf-m-crop { overflow: hidden; }
+.shot.gflow .gf-m-crop > img { position: static !important; inset: auto !important; width: 100% !important; height: auto !important; display: block; object-fit: fill !important; }
+.shot.gflow .gf-selw { position: absolute; left: calc(var(--u) * 16); top: calc(var(--u) * 105); width: calc(var(--u) * 514); height: calc(var(--u) * 410); overflow: hidden; border-radius: calc(var(--u) * 8); }
+.shot.gflow .gf-sel { position: absolute; left: 0; top: calc(var(--u) * 53); width: 100%; height: calc(var(--u) * 304); box-sizing: border-box; border: 1px solid #fff; box-shadow: 0 0 0 2000px rgba(10, 12, 20, .55); }
+.shot.gflow.m-crop .gf-sel { top: calc(var(--u) * 94); transition: top 1.300s cubic-bezier(.45, 0, .2, 1) .45s; }
 .shot.gflow.m-up .gf-dim, .shot.gflow.m-crop .gf-dim, .shot.gflow.m-prev .gf-dim, .shot.gflow.m-pay .gf-dim { opacity: 1; }
 .shot.gflow.m-up .gf-m-up, .shot.gflow.m-crop .gf-m-crop, .shot.gflow.m-prev .gf-m-prev, .shot.gflow.m-pay .gf-pay { opacity: 1; transform: translate(-50%, -50%); }
 .shot.gflow .gf-pay { width: calc(var(--u) * 440); padding: calc(var(--u) * 28) calc(var(--u) * 30) calc(var(--u) * 30); box-sizing: border-box; color: #2b2d3a; }
