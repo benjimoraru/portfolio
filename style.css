@@ -1510,8 +1510,7 @@ nav { z-index: 11; }
 .shot.gflow .gf-nav li { display: flex; align-items: center; gap: calc(var(--u) * 14); height: calc(var(--u) * 52); padding-left: calc(var(--u) * 9); margin-bottom: calc(var(--u) * 4); border-radius: calc(var(--u) * 13); font-size: calc(var(--u) * 20); font-weight: 400; line-height: 1; white-space: nowrap; }
 .shot.gflow .gf-nav li i { flex: none; width: calc(var(--u) * 36); height: calc(var(--u) * 36); border: 1px solid #dcd8e8; border-radius: calc(var(--u) * 10); display: flex; align-items: center; justify-content: center; background: #fff; }
 .shot.gflow .gf-nav li i svg { width: 66%; height: 66%; }
-.shot.gflow .gf-nav li.on { color: #6d5bd0; font-weight: 700; background: #f3f0fd; }
-.shot.gflow .gf-nav li.on i { border-color: #c7bcf3; background: #fff; }
+.shot.gflow .gf-nav li.on { color: #6d5bd0; font-weight: 700; }
 .shot.gflow .gf-sign { position: absolute; left: calc(var(--u) * 20); right: calc(var(--u) * 20); bottom: calc(var(--u) * 218); height: calc(var(--u) * 44); border: 1px solid #cfc6f3; border-radius: calc(var(--u) * 12); color: #2a2540; font-size: calc(var(--u) * 17); font-weight: 700; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: #faf9ff; }
 .shot.gflow .gf-who i img { position: static !important; inset: auto !important; width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 50%; display: block; }
 
