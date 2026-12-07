@@ -1164,6 +1164,7 @@ function mkFill(host, F, later) {
       if (n === 0) {
         start('gf-s1d', 0);
         if (RED) { f.classList.add('ph-on', 'fl-g', 'fl-n', 'sh-on'); tg.textContent = GREET; tn.textContent = NAME; setY(mx('gf-s1d')); return; }
+        d -= 1100;
         later(function () { scroll(0, 488, 2400); }, 1800 + d);
         later(function () { modal('m-up'); }, 4600 + d);
         later(function () { modal('m-crop'); }, 6000 + d);
@@ -1273,6 +1274,7 @@ function mkFill(host, F, later) {
         start('mf-s1', 0);
         if (RED) { f.classList.add('ph-on', 'sh-on'); allF('g1'); setY(mx('mf-s1')); return; }
         var UP = 1067 - H / 2;
+        d -= 800;
         later(function () { scroll(0, UP, 2400); }, 1500 + d);
         later(function () { modal('m-act'); }, 4500 + d);
         later(function () { modal('m-crop'); }, 6100 + d);
