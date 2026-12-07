@@ -450,8 +450,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     vxRaf = 0;
     var r = host.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
     var top = r.top + window.scrollY, start = Math.max(0, Math.min(top - vh * 0.4, top - 60)), len = vh * 0.85;
-    /* phones: the table sits low, so the vortex waits until the table reaches the top of the screen and can be tapped first */
-    if (window.matchMedia('(pointer: coarse)').matches) start = Math.max(0, top - 60);
+    /* phones: starts earlier (table about a third down the screen) and runs over a shorter scroll so it is clearly visible */
+    if (window.matchMedia('(pointer: coarse)').matches) { start = Math.max(0, top - vh * 0.35); len = vh * 0.7; }
     var p = Math.max(0, Math.min(1, (window.scrollY - start) / len));
     var s = scaleNow(), cx = CW / 2, cy = CH / 2, R = Math.max(vw, vh) * 0.85 / s;
     if (p <= 0) {
