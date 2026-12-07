@@ -1092,10 +1092,13 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     function scroll(from, to, ms) { cancelAnimationFrame(raf); var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms); setY(from + (to - from) * ease(k)); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
     function show(k) { cur0 = k; thumb(); Object.keys(L).forEach(function (n) { L[n].classList.toggle('on', n === k); }); }
     function modal(c) { f.classList.remove('m-up', 'm-crop', 'm-prev', 'm-pay'); if (c) f.classList.add(c); }
+    var tg = f.querySelector('.gf-tg'), tn = f.querySelector('.gf-tn'), GREET = 'Your memory will always be a blessing.', NAME = 'The Smiths';
+    function typeIn(el, s, ms, lead) { el.textContent = ''; el.classList.add('typing'); for (var k = 1; k <= s.length; k++) (function (k) { later(function () { el.textContent = s.slice(0, k); if (k === s.length) later(function () { el.classList.remove('typing'); }, 500); }, lead + k * ms); })(k); }
+    function clearFill() { f.classList.remove('ph-on', 'fl-g', 'fl-n', 'sh-on'); tg.textContent = ''; tn.textContent = ''; tg.classList.remove('typing'); tn.classList.remove('typing'); }
     function pay(on) { f.classList.remove('p-go', 'p-ok'); if (on) { void f.offsetWidth; f.classList.add('p-go'); } }
     function reset() { clear(); setU(); modal(''); pay(false); show('gf-s1d'); setY(0); }
     function go(n, auto) {
-      clear(); setU(); started = true; step = n; modal(''); pay(false);
+      clear(); setU(); started = true; step = n; modal(''); pay(false); clearFill();
       bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
       var cur = null; Object.keys(L).forEach(function (k) { if (L[k].classList.contains('on')) cur = k; });
       var d = 0, y0 = cy;
@@ -1103,14 +1106,17 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var start = function (k, y) { show(k); if (y0 > 1 && !RED && y !== y0) { d = 600; scroll(y0, y, 550); } else setY(y); };
       if (n === 0) {
         start('gf-s1d', 0);
-        if (RED) { show('gf-s1i'); setY(mx('gf-s1i')); return; }
+        if (RED) { f.classList.add('ph-on', 'fl-g', 'fl-n', 'sh-on'); tg.textContent = GREET; tn.textContent = NAME; setY(mx('gf-s1d')); return; }
         later(function () { scroll(0, 488, 2400); }, 1800 + d);
         later(function () { modal('m-up'); }, 4600 + d);
         later(function () { modal('m-crop'); }, 6000 + d);
         later(function () { modal(''); }, 7700 + d);
-        later(function () { show('gf-s1i'); }, 7900 + d);
-        later(function () { scroll(488, mx('gf-s1i'), 2400); }, 8700 + d);
-        next(11600);
+        later(function () { f.classList.add('ph-on'); }, 7900 + d);
+        later(function () { scroll(488, mx('gf-s1d'), 3800); }, 8700 + d);
+        later(function () { f.classList.add('fl-g'); typeIn(tg, GREET, 42, 100); }, 8900 + d);
+        later(function () { f.classList.add('fl-n'); typeIn(tn, NAME, 80, 100); }, 11000 + d);
+        later(function () { f.classList.add('sh-on'); }, 12000 + d);
+        next(14200);
       } else if (n === 1) {
         start('gf-s2', 0);
         if (RED) { show('gf-s2t'); setY(mx('gf-s2t')); return; }
