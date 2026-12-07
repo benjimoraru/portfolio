@@ -1495,4 +1495,37 @@ nav { z-index: 11; }
 }
 .todos li:active { transform: translateY(-1px) scale(.98); }
 @media (prefers-reduced-motion: reduce) { .todos li, .todos li b { transition: none; } .todos li:hover, .todos li:hover b { transform: none; } }
+/* Min Gåva: full desktop donation flow, page chrome in HTML, only the design component moves */
+.shot.mbp.gflow { overflow: hidden; cursor: pointer; --u: 1px; background: #fafbfe; font-family: Lato, Carlito, system-ui, sans-serif; }
+.shot.gflow::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 8% 30%, rgba(190, 180, 240, .16), transparent 70%); pointer-events: none; }
+.shot.gflow .gf-nav { position: absolute; left: calc(var(--u) * 106); top: calc(var(--u) * 114); width: calc(var(--u) * 262); height: calc(var(--u) * 768); background: #fff; border: 1px solid #ebe9f2; border-radius: calc(var(--u) * 4); z-index: 1; color: #6f6a82; }
+.shot.gflow .gf-nav > b { position: absolute; left: calc(var(--u) * 14); top: calc(var(--u) * 12); width: calc(var(--u) * 30); height: calc(var(--u) * 30); border: 1px solid #c9c0f0; border-radius: calc(var(--u) * 6); color: #a99be6; display: flex; align-items: center; justify-content: center; }
+.shot.gflow .gf-nav > b svg { width: 62%; height: 62%; }
+.shot.gflow .gf-nav ul { list-style: none; margin: 0; padding: 0; position: absolute; left: calc(var(--u) * 14); top: calc(var(--u) * 60); right: calc(var(--u) * 10); }
+.shot.gflow .gf-nav li { display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 29); margin-bottom: calc(var(--u) * 8); font-size: calc(var(--u) * 15.500); line-height: 1; white-space: nowrap; }
+.shot.gflow .gf-nav li i { flex: none; width: calc(var(--u) * 29); height: calc(var(--u) * 29); border: 1px solid #bdb8cc; border-radius: calc(var(--u) * 6); display: flex; align-items: center; justify-content: center; }
+.shot.gflow .gf-nav li i svg { width: 74%; height: 74%; }
+.shot.gflow .gf-nav li.on { color: #a99be6; }
+.shot.gflow .gf-nav li.on i { border-color: #c9c0f0; background: #f1eefc; }
+.shot.gflow .gf-comp { position: absolute; left: calc(var(--u) * 567); top: calc(var(--u) * 114); width: calc(var(--u) * 616); will-change: transform; }
+.shot.gflow .gf-comp img.gf-l { position: absolute !important; inset: auto !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; object-fit: fill !important; background: transparent !important; opacity: 0; transition: opacity .5s ease !important; }
+.shot.gflow .gf-comp img.gf-l.on { opacity: 1; }
+.shot.gflow .gf-dim { position: absolute; inset: 0; background: rgba(17, 12, 24, .5); opacity: 0; z-index: 4; transition: opacity .4s ease; pointer-events: none; }
+.shot.gflow .gf-modal { position: absolute !important; inset: auto !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -47%); opacity: 0; z-index: 5; transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1) !important; border-radius: calc(var(--u) * 12); box-shadow: 0 20px 50px rgba(0,0,0,.28); background: #fff; height: auto !important; object-fit: fill !important; pointer-events: none; }
+.shot.gflow img.gf-m-up, .shot.gflow img.gf-m-crop, .shot.gflow img.gf-m-prev { width: calc(var(--u) * 546) !important; }
+.shot.gflow.m-up .gf-dim, .shot.gflow.m-crop .gf-dim, .shot.gflow.m-prev .gf-dim, .shot.gflow.m-pay .gf-dim { opacity: 1; }
+.shot.gflow.m-up .gf-m-up, .shot.gflow.m-crop .gf-m-crop, .shot.gflow.m-prev .gf-m-prev, .shot.gflow.m-pay .gf-pay { opacity: 1; transform: translate(-50%, -50%); }
+.shot.gflow .gf-pay { width: calc(var(--u) * 440); padding: calc(var(--u) * 28) calc(var(--u) * 30) calc(var(--u) * 30); box-sizing: border-box; color: #2b2d3a; }
+.shot.gflow .gf-pay h4 { margin: 0 0 calc(var(--u) * 18); font-size: calc(var(--u) * 22); font-weight: 800; }
+.shot.gflow .gf-amt { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: calc(var(--u) * 14) 0; border-top: 1px solid #ebe9f0; border-bottom: 1px solid #ebe9f0; font-size: calc(var(--u) * 16); }
+.shot.gflow .gf-amt b { font-size: calc(var(--u) * 22); }
+.shot.gflow .gf-st { position: relative; height: calc(var(--u) * 22); margin: calc(var(--u) * 22) 0 calc(var(--u) * 12); font-size: calc(var(--u) * 15.500); color: #6b6f7d; }
+.shot.gflow .gf-st span { position: absolute; left: 0; top: 0; transition: opacity .4s ease; }
+.shot.gflow .gf-s2 { opacity: 0; color: #047481; font-weight: 800; }
+.shot.gflow .gf-bar { height: calc(var(--u) * 6); border-radius: 99px; background: #e6eaee; overflow: hidden; }
+.shot.gflow .gf-bar i { display: block; height: 100%; width: 0; background: #047481; border-radius: 99px; }
+.shot.gflow.p-go .gf-bar i { width: 100%; transition: width 1.200s cubic-bezier(.4,0,.2,1); }
+.shot.gflow.p-ok .gf-s1 { opacity: 0; }
+.shot.gflow.p-ok .gf-s2 { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .shot.gflow *, .shot.gflow img { transition: none !important; } }
 html { visibility: visible !important; }
