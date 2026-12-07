@@ -964,12 +964,14 @@ function mkFill(host, F, later) {
     w.style.cssText = 'left:calc(var(--k)*' + d.x + ');top:calc(var(--k)*' + d.y + ');width:calc(var(--k)*' + d.w + ');height:calc(var(--k)*' + d.h + ')';
     var t = document.createElement('span'); t.className = 'cx-t'; t.style.cssText = 'left:calc(var(--k)*' + d.tx + ');top:calc(var(--k)*' + d.ty + ');width:calc(var(--k)*' + d.tw + ');line-height:calc(var(--k)*50)';
     var x = document.createElement('i'); x.className = 'cx-x'; if (d.xx) x.style.cssText = 'left:calc(var(--k)*' + d.xx + ');top:calc(var(--k)*' + d.xy + ')'; else x.style.display = 'none';
-    root.appendChild(w); root.appendChild(t); root.appendChild(x); E[d.k] = { w: w, t: t, x: x, s: d.s };
+    root.appendChild(w); root.appendChild(t); root.appendChild(x); E[d.k] = { w: w, t: t, x: x, s: d.s, ph: d.ph };
   });
-  function typeIn(o, ms, lead) { o.w.classList.add('on'); o.t.textContent = ''; o.t.classList.add('typing'); for (var k = 1; k <= o.s.length; k++) (function (k) { later(function () { o.t.textContent = o.s.slice(0, k); if (k === o.s.length) later(function () { o.t.classList.remove('typing'); o.x.classList.add('on'); }, 400); }, lead + k * ms); })(k); }
+  function typeIn(o, ms, lead) { o.w.classList.add('on'); o.t.style.color = ''; o.t.textContent = ''; o.t.classList.add('typing'); for (var k = 1; k <= o.s.length; k++) (function (k) { later(function () { o.t.textContent = o.s.slice(0, k); if (k === o.s.length) later(function () { o.t.classList.remove('typing'); o.x.classList.add('on'); }, 400); }, lead + k * ms); })(k); }
   return {
     type: function (k, ms, lead) { typeIn(E[k], ms, lead || 0); },
-    all: function () { Object.keys(E).forEach(function (k) { var o = E[k]; o.w.classList.add('on'); o.t.textContent = o.s; o.t.classList.remove('typing'); o.x.classList.add('on'); }); },
+    blank: function () { Object.keys(E).forEach(function (k) { var o = E[k]; o.w.classList.add('on'); o.t.style.color = '#8c877b'; o.t.textContent = o.ph || ''; o.t.classList.remove('typing'); o.x.classList.remove('on'); }); },
+    some: function (ks) { ks.forEach(function (k) { var o = E[k]; o.w.classList.add('on'); o.t.style.color = ''; o.t.textContent = o.s; o.t.classList.remove('typing'); o.x.classList.add('on'); }); },
+    all: function () { Object.keys(E).forEach(function (k) { var o = E[k]; o.w.classList.add('on'); o.t.style.color = ''; o.t.textContent = o.s; o.t.classList.remove('typing'); o.x.classList.add('on'); }); },
     clear: function () { Object.keys(E).forEach(function (k) { var o = E[k]; o.w.classList.remove('on'); o.t.textContent = ''; o.t.classList.remove('typing'); o.x.classList.remove('on'); }); }
   };
 }
@@ -982,9 +984,11 @@ function mkFill(host, F, later) {
     var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, cycles = 0, raf = 0, hold = -1;
     var H = 871, P1 = 1810, P4 = 1007;
     var FX = mkFill(p2, [
-      { k: 'w', x: 44, y: 438, w: 812, h: 160, tx: 72, ty: 466, tw: 758, s: CF_WORDS },
-      { k: 'n', x: 64, y: 1565, w: 772, h: 60, tx: 72, ty: 1570, tw: 700, s: CF_NAME, xx: 805, xy: 1584 },
-      { k: 'm', x: 64, y: 1758, w: 772, h: 60, tx: 72, ty: 1763, tw: 700, s: CF_MAIL, xx: 805, xy: 1777 }
+      { k: 'w', x: 44, y: 438, w: 812, h: 160, tx: 72, ty: 466, tw: 758, s: CF_WORDS }
+    ], later);
+    var FB = mkFill(p4, [
+      { k: 'n', x: 64, y: 1656, w: 772, h: 60, tx: 72, ty: 1661, tw: 700, s: CF_NAME, ph: 'First and last name', xx: 805, xy: 1675 },
+      { k: 'm', x: 64, y: 1848, w: 772, h: 60, tx: 72, ty: 1853, tw: 700, s: CF_MAIL, ph: 'Email address', xx: 805, xy: 1867 }
     ], later);
     function u() { return f.clientWidth / 402; }
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
@@ -1002,7 +1006,7 @@ function mkFill(host, F, later) {
       var loop = n === step && started; started = true;
       step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
       var d = 0;
-      FX.clear();
+      FX.clear(); FB.clear(); f.classList.remove('tapping');
       if (!loop) reset();
       else {
         /* replaying the same step: rewind quickly instead of jumping back */
@@ -1016,16 +1020,27 @@ function mkFill(host, F, later) {
       if (n === 0) {
         if (RED) { next(0); return; }
         later(function () { scroll(p1, 0, P1 - H, 3600, cb0); }, 700 + d);
-        next(5200);
+        later(function () { scroll(p1, P1 - H, 0, 650, cb0); }, 4600 + d);
+        next(5500);
       } else if (n === 1 || n === 2) {
-        show(p1, 0); show(trig, 0); show(p2, 1);
-        if (n === 2) { FX.all(); later(function () { f.classList.add('s2'); }, RED ? 0 : 350 + d); }
-        else if (RED) FX.all();
-        else { later(function () { FX.type('w', 24, 0); }, 700 + d); later(function () { FX.type('n', 70, 0); }, 3700 + d); later(function () { FX.type('m', 45, 0); }, 4800 + d); }
-        next(n === 1 ? 6600 : 3600);
+        show(p1, 0); show(trig, 0); show(p2, 1); show(p4, 0); p4.style.transform = ''; p4._y = 0;
+        if (n === 1) {
+          if (RED) FX.all(); else later(function () { FX.type('w', 24, 0); }, 700 + d);
+          next(4400);
+        } else {
+          FX.some(['w']);
+          if (RED) { f.classList.add('s2'); next(0); return; }
+          later(function () { f.classList.add('tapping'); }, 450 + d); later(function () { f.classList.remove('tapping'); }, 1500 + d);
+          later(function () { f.classList.add('s2'); }, 950 + d);
+          later(function () { f.classList.remove('s2'); }, 3300 + d);
+          later(function () { show(p4, 1); FB.blank(); }, 3600 + d);
+          later(function () { show(p2, 0); scroll(p4, 0, P4 - H, 700); }, 4100 + d);
+          later(function () { FB.type('n', 70, 0); }, 5100 + d); later(function () { FB.type('m', 45, 0); }, 6200 + d);
+          next(7800);
+        }
       } else if (n === 3) {
-        show(p1, 0); show(trig, 0); show(p4, 1);
-        if (!RED) later(function () { scroll(p4, 0, P4 - H, 1400); }, 1100 + d);
+        show(p1, 0); show(p2, 0); show(trig, 0); show(p4, 1);
+        if (!RED) later(function () { scroll(p4, p4._y || 0, P4 - H, 1400); }, 1100 + d);
         next(3800);
       } else {
         show(p1, 0); show(p5, 1); show(trig, 1);
@@ -1078,7 +1093,8 @@ function mkFill(host, F, later) {
       if (n === 0) {
         f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1) { d = 700; scroll(p1, L1, 500, p1._y, 0, 600); } else setY(p1, L1, 0, 500);
-        next(2600);
+        if (!RED) { later(function () { scroll(p1, L1, 500, 0, MAX, 3400); }, 700 + d); later(function () { scroll(p1, L1, 500, MAX, 0, 650); }, 4400 + d); }
+        next(RED ? 2600 : 5300);
       } else if (n === 1 || n === 2) {
         p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1 && !RED) { d = 600; scroll(p1, L1, 500, p1._y, 0, 550); } else setY(p1, L1, 0, 500);
