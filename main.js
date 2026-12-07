@@ -1080,9 +1080,9 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     var comp = f.querySelector('.gf-comp'), L = {}, bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, hold = -1, started = false, cy = 0;
     f.querySelectorAll('.gf-l').forEach(function (i) { L[(i.className.match(/gf-s1d|gf-s1i|gf-s2t|gf-s2|gf-s3|gf-fin/) || [''])[0]] = i; });
     var MAX = { 'gf-s1d': 1785, 'gf-s1i': 1772, 'gf-s2': 1250, 'gf-s2t': 1572, 'gf-s3': 1070, 'gf-fin': 891 };
-    var sb = f.querySelector('.gf-sb'), cur0 = 'gf-s1d';
+    var cur0 = 'gf-s1d';
     function mx(k) { return Math.max(0, MAX[k] - 880); }
-    function thumb() { var k = cur0, m = mx(k), th = Math.max(110, 966 * 857 / (MAX[k] + 53)), t = m > 0 ? (966 - th) * Math.min(1, cy / m) : 0; sb.style.height = (th * u()).toFixed(1) + 'px'; sb.style.transform = 'translateY(' + (t * u()).toFixed(1) + 'px)'; }
+    function thumb() {}
     function u() { return f.clientWidth / 1512; }
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }

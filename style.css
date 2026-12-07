@@ -1526,7 +1526,6 @@ nav { z-index: 11; }
 .shot.gflow .gf-comp { position: absolute; left: calc(var(--u) * 303); top: calc(var(--u) * -72); width: calc(var(--u) * 616); will-change: transform; }
 .shot.gflow .gf-comp img.gf-l { position: absolute !important; inset: auto !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; object-fit: fill !important; background: transparent !important; opacity: 0; transition: opacity .5s ease !important; }
 .shot.gflow .gf-comp img.gf-l.on { opacity: 1; }
-.shot.gflow .gf-sb { position: absolute; right: calc(var(--u) * 5); top: calc(var(--u) * 8); width: calc(var(--u) * 6); height: calc(var(--u) * 200); border-radius: 99px; background: rgba(60, 54, 90, .22); z-index: 4; }
 .shot.gflow .gf-dim { position: absolute; inset: 0; background: rgba(17, 12, 24, .5); opacity: 0; z-index: 4; transition: opacity .4s ease; pointer-events: none; }
 .shot.gflow .gf-modal { position: absolute !important; inset: auto !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -47%); opacity: 0; z-index: 5; transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1) !important; border-radius: calc(var(--u) * 12); box-shadow: 0 20px 50px rgba(0,0,0,.28); background: #fff; height: auto !important; object-fit: fill !important; pointer-events: none; }
 .shot.gflow img.gf-m-up, .shot.gflow img.gf-m-crop, .shot.gflow img.gf-m-prev { width: calc(var(--u) * 546) !important; }
