@@ -1000,7 +1000,7 @@ function mkFill(host, F, later) {
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     window.addEventListener('resize', setU);
     var started = false;
-    function cb0(y) { show(top, y > 330 ? 1 : 0); show(trig, y > 706 ? 0 : 1); }
+    function cb0(y) { show(top, y > 330 ? 1 : 0); show(trig, 1); }
     function reset() { clear(); setU(); f.classList.remove('s2'); [p2, p4, p5, top].forEach(function (e) { show(e, 0); }); show(p1, 1); show(trig, 1); p1.style.transform = ''; p1._y = 0; p4.style.transform = ''; p4._y = 0; p5.classList.add('nt'); p5.classList.remove('tg', 'up'); slide(0); void p5.offsetWidth; p5.classList.remove('nt'); }
     function go(n, auto) {
       var loop = n === step && started; started = true;
@@ -1019,9 +1019,9 @@ function mkFill(host, F, later) {
       var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; go(m, true); }, ms + d); };
       if (n === 0) {
         if (RED) { next(0); return; }
-        later(function () { scroll(p1, 0, P1 - H, 3600, cb0); }, 700 + d);
-        later(function () { scroll(p1, P1 - H, 0, 650, cb0); }, 4600 + d);
-        next(5500);
+        later(function () { scroll(p1, 0, 1306, 4800, cb0); }, 700 + d);
+        later(function () { scroll(p1, 1306, 0, 750, cb0); }, 5900 + d);
+        next(6900);
       } else if (n === 1 || n === 2) {
         show(p1, 0); show(trig, 0); show(p2, 1); show(p4, 0); p4.style.transform = ''; p4._y = 0;
         if (n === 1) {
@@ -1071,7 +1071,7 @@ function mkFill(host, F, later) {
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     /* the left column sticks once it is fully visible, until the footer pushes it up */
     function stick(y, D) { return y <= 148 ? y : y <= 148 + D ? 148 : y - D; }
-    function setY(el, L, y, D) { el._y = y; el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = y > 650 ? 0 : 1; }
+    function setY(el, L, y, D) { el._y = y; el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = 1; }
     function scroll(el, L, D, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); setY(el, L, y, D); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
     var aL = f.querySelector('.df-al'), aR = f.querySelector('.df-ar');
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); aL.classList.toggle('on', i > 0); aR.classList.toggle('on', i < dots.length - 1); }
@@ -1084,7 +1084,7 @@ function mkFill(host, F, later) {
       { k: 'n', cls: 'sh', x: 72, y: 1453, w: 456, h: 56, tx: 81, ty: 1456, tw: 420, s: CF_NAME, xx: 505, xy: 1470 },
       { k: 'm', cls: 'sh', x: 616, y: 1453, w: 456, h: 56, tx: 625, ty: 1456, tw: 420, s: CF_MAIL, xx: 1049, xy: 1470 }
     ], later);
-    var started = false, MAX = 1779 - VH;
+    var started = false, MAX = 1420;
     function resetP4() { p4.classList.add('nt'); p4.classList.remove('tg', 'up'); setY(p4, L4, 0, 1380); slide(0); void p4.offsetWidth; p4.classList.remove('nt'); }
     function reset() { clear(); setU(); f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; setY(p1, L1, 0, 500); resetP4(); }
     function go(n, auto) {
@@ -1097,8 +1097,8 @@ function mkFill(host, F, later) {
       if (n === 0) {
         f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1) { d = 700; scroll(p1, L1, 500, p1._y, 0, 600); } else setY(p1, L1, 0, 500);
-        if (!RED) { later(function () { scroll(p1, L1, 500, 0, MAX, 3400); }, 700 + d); later(function () { scroll(p1, L1, 500, MAX, 0, 650); }, 4400 + d); }
-        next(RED ? 2600 : 5300);
+        if (!RED) { later(function () { scroll(p1, L1, 500, 0, MAX, 5000); }, 700 + d); later(function () { scroll(p1, L1, 500, MAX, 0, 750); }, 6100 + d); }
+        next(RED ? 2600 : 7100);
       } else if (n >= 1 && n <= 3) {
         p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1 && !RED) { d = 600; scroll(p1, L1, 500, p1._y, 0, 550); } else setY(p1, L1, 0, 500);
