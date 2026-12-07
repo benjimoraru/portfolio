@@ -1078,7 +1078,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.shot.gflow').forEach(function (f) {
     var comp = f.querySelector('.gf-comp'), L = {}, bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, hold = -1, started = false, cy = 0;
-    f.querySelectorAll('.gf-l').forEach(function (i) { L[i.src.split('/').pop().replace('.webp', '')] = i; });
+    f.querySelectorAll('.gf-l').forEach(function (i) { L[(i.className.match(/gf-s1d|gf-s1i|gf-s2t|gf-s2|gf-s3|gf-fin/) || [''])[0]] = i; });
     var MAX = { 'gf-s1d': 1785, 'gf-s1i': 1772, 'gf-s2': 1250, 'gf-s2t': 1572, 'gf-s3': 1070, 'gf-fin': 891 };
     var sb = f.querySelector('.gf-sb'), cur0 = 'gf-s1d';
     function mx(k) { return Math.max(0, MAX[k] - 880); }
