@@ -1076,6 +1076,9 @@ function mkFill(host, F, later) {
     var aL = f.querySelector('.df-al'), aR = f.querySelector('.df-ar');
     function slide(i) { strip.style.transform = 'translateX(' + (-25 * i) + '%)'; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); aL.classList.toggle('on', i > 0); aR.classList.toggle('on', i < dots.length - 1); }
     var MOD = q('.df-modal');
+    var FT = f.querySelectorAll('.fp-t'), FCNT = q('.fp-cnt'), FOPEN = q('.fp-open'), PICK = [1, 3, 4, 7];
+    function fpClear() { f.classList.remove('btn-on', 'fp-on'); FT.forEach(function (t) { t.classList.remove('sel'); }); FOPEN.classList.remove('press'); FCNT.textContent = '0 selected'; }
+    function fpPick(i, n) { FT[i].classList.add('sel'); FCNT.textContent = n + ' selected'; }
     var FX = mkFill(MOD, [
       { k: 'w', x: 60, y: 440, w: 984, h: 150, tx: 97, ty: 470, tw: 940, s: CF_WORDS },
       { k: 'n', cls: 'sh', x: 72, y: 1453, w: 456, h: 56, tx: 81, ty: 1456, tw: 420, s: CF_NAME, xx: 505, xy: 1470 },
@@ -1088,22 +1091,33 @@ function mkFill(host, F, later) {
       var loop = n === step && started, v1 = p1.style.opacity !== '0', v4 = p4.style.opacity === '1'; started = true;
       clear(); setU(); step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
       var d = 0;
+      fpClear();
       if (n !== 2 || !loop) FX.clear();
-      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 4; go(m, true); }, ms + d); };
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % 5; go(m, true); }, ms + d); };
       if (n === 0) {
         f.classList.remove('m-on', 'm-two'); p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1) { d = 700; scroll(p1, L1, 500, p1._y, 0, 600); } else setY(p1, L1, 0, 500);
         if (!RED) { later(function () { scroll(p1, L1, 500, 0, MAX, 3400); }, 700 + d); later(function () { scroll(p1, L1, 500, MAX, 0, 650); }, 4400 + d); }
         next(RED ? 2600 : 5300);
-      } else if (n === 1 || n === 2) {
+      } else if (n >= 1 && n <= 3) {
         p1.style.opacity = 1; p4.style.opacity = 0; later(resetP4, 500);
         if (v1 && p1._y > 1 && !RED) { d = 600; scroll(p1, L1, 500, p1._y, 0, 550); } else setY(p1, L1, 0, 500);
-        if (loop && n === 2) { f.classList.remove('m-two'); d = Math.max(d, 450); }
+        if (loop && n >= 2) { f.classList.remove('m-two'); d = Math.max(d, 450); }
         if (n === 1) f.classList.remove('m-two');
-        later(function () { f.classList.add('m-on'); if (n === 2) f.classList.add('m-two'); }, d);
-        if (n === 2 || RED) FX.all();
-        else { later(function () { FX.type('w', 26, 0); }, 900 + d); later(function () { f.classList.add('m-two'); }, 4300 + d); later(function () { FX.type('n', 70, 0); }, 5700 + d); later(function () { FX.type('m', 45, 0); }, 6800 + d); }
-        next(n === 1 ? 8800 : 3000);
+        later(function () { f.classList.add('m-on'); if (n === 3) f.classList.add('m-two'); }, d);
+        if (n === 3 || RED) { FX.all(); if (RED) f.classList.add('m-two'); }
+        else if (n === 1) { later(function () { FX.type('w', 26, 0); }, 900 + d); }
+        else {
+          FX.some(['w']);
+          later(function () { f.classList.add('btn-on'); }, 700 + d);
+          later(function () { f.classList.add('fp-on'); }, 1600 + d);
+          later(function () { f.classList.remove('btn-on'); }, 1900 + d);
+          PICK.forEach(function (t, i) { later(function () { fpPick(t, i + 1); }, 2500 + i * 450 + d); });
+          later(function () { FOPEN.classList.add('press'); }, 4500 + d);
+          later(function () { f.classList.remove('fp-on'); f.classList.add('m-two'); }, 4900 + d);
+          later(function () { FX.type('n', 70, 0); }, 5800 + d); later(function () { FX.type('m', 45, 0); }, 6900 + d);
+        }
+        next(n === 1 ? 4600 : n === 2 ? 8700 : 3000);
       } else {
         f.classList.remove('m-on', 'm-two'); p1.style.opacity = 0; p4.style.opacity = 1; trig.style.opacity = 1;
         later(function () { setY(p1, L1, 0, 500); trig.style.opacity = 1; }, 500);
@@ -1117,7 +1131,7 @@ function mkFill(host, F, later) {
     }
     window.addEventListener('resize', function () { setU(); });
     bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
-    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 4, true); });
+    f.addEventListener('click', function () { cycles = 0; go((step + 1) % 5, true); });
     new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) { cycles = 0; go(step, true); } else if (!vis) clear(); }, { threshold: .4 }).observe(f);
     new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
     reset();
