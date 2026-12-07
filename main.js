@@ -1104,13 +1104,13 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       if (n === 0) {
         start('gf-s1d', 0);
         if (RED) { show('gf-s1i'); setY(mx('gf-s1i')); return; }
-        later(function () { scroll(0, 488, 1100); }, 700 + d);
-        later(function () { modal('m-up'); }, 2100 + d);
-        later(function () { modal('m-crop'); }, 3500 + d);
-        later(function () { modal(''); }, 5000 + d);
-        later(function () { show('gf-s1i'); }, 5200 + d);
-        later(function () { scroll(488, mx('gf-s1i'), 2000); }, 6000 + d);
-        next(8500);
+        later(function () { scroll(0, 488, 2400); }, 1800 + d);
+        later(function () { modal('m-up'); }, 4600 + d);
+        later(function () { modal('m-crop'); }, 6000 + d);
+        later(function () { modal(''); }, 7700 + d);
+        later(function () { show('gf-s1i'); }, 7900 + d);
+        later(function () { scroll(488, mx('gf-s1i'), 2400); }, 8700 + d);
+        next(11600);
       } else if (n === 1) {
         start('gf-s2', 0);
         if (RED) { show('gf-s2t'); setY(mx('gf-s2t')); return; }
