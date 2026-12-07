@@ -1548,6 +1548,26 @@ nav { z-index: 11; }
 @keyframes gfblink { 50% { opacity: 0; } }
 .shot.gflow .gf-x { position: absolute; left: calc(var(--u) * 537); top: calc(var(--u) * 1544); font-size: calc(var(--u) * 11); font-weight: 400; color: #555; opacity: 0; transition: opacity .2s ease; }
 .shot.gflow.fl-n .gf-x { opacity: 1; }
+.shot.gflow .gf-f { position: absolute; display: flex; align-items: center; padding-left: calc(var(--u) * 13.500); background: #f9fbfc; border-radius: calc(var(--u) * 4); opacity: 0; transition: opacity .25s ease; pointer-events: none; font: 400 calc(var(--u) * 14.600) / calc(var(--u) * 18) 'GF Lato', Lato, system-ui, sans-serif; white-space: nowrap; box-sizing: border-box; }
+.shot.gflow .gf-f .ph { color: #6b7075; }
+.shot.gflow .gf-f .v { color: #1f2428; }
+.shot.gflow .gf-f.on .ph { display: none; }
+.shot.gflow .gf-f .x { position: absolute; right: calc(var(--u) * 13); font-size: calc(var(--u) * 11); font-weight: 400; color: #555; opacity: 0; transition: opacity .2s ease; }
+.shot.gflow .gf-f.hx.on .x { opacity: 1; }
+.shot.gflow.f2 .gf-f.top.pre, .shot.gflow.t2 .gf-f.tax.pre, .shot.gflow .gf-f.on { opacity: 1; }
+.shot.gflow .gf-f .v.typing::after { content: ""; display: inline-block; width: 1px; height: calc(var(--u) * 15); margin-left: 1px; background: #1f2428; vertical-align: -2px; animation: gfblink .8s steps(1) infinite; }
+/* condolence form fill overlays */
+.shot.dflow .cx-root { position: absolute; inset: 0; --k: calc(var(--u) * .46); pointer-events: none; }
+.shot.cflow .cx-root { position: absolute; left: 0; top: 0; width: 100%; height: 100%; --k: calc(var(--u) * .44617); pointer-events: none; }
+.shot .cx-f { position: absolute; background: #f7f6f2; opacity: 0; transition: opacity .15s ease, transform .45s ease; }
+.shot .cx-f.on { opacity: 1; }
+.shot .cx-t { position: absolute; font: 400 calc(var(--k) * 31.500) / calc(var(--k) * 50) 'GF Lato', Lato, system-ui, sans-serif; color: #151513; white-space: normal; transition: transform .45s ease; }
+.shot .cx-t.typing::after { content: ""; display: inline-block; width: calc(var(--k) * 2.500); height: calc(var(--k) * 32); margin-left: 1px; background: #151513; vertical-align: -.2em; animation: gfblink .8s steps(1) infinite; }
+.shot .cx-x { position: absolute; width: calc(var(--k) * 24); height: calc(var(--k) * 24); opacity: 0; transition: opacity .2s ease, transform .45s ease; }
+.shot .cx-x.on { opacity: 1; }
+.shot .cx-x::before, .shot .cx-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: calc(var(--k) * 4); margin-top: calc(var(--k) * -2); background: #002745; border-radius: 2px; transform: rotate(45deg); }
+.shot .cx-x::after { transform: rotate(-45deg); }
+.shot.dflow.m-two .cx-f.sh, .shot.dflow.m-two .cx-f.sh + .cx-t, .shot.dflow.m-two .cx-f.sh + .cx-t + .cx-x { transform: translateY(calc(var(--k) * 117)); }
 .shot.gflow .gf-dim { position: absolute; inset: 0; background: rgba(17, 12, 24, .5); opacity: 0; z-index: 4; transition: opacity .4s ease; pointer-events: none; }
 .shot.gflow .gf-modal { position: absolute !important; inset: auto !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -47%); opacity: 0; z-index: 5; transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1) !important; border-radius: calc(var(--u) * 12); box-shadow: 0 20px 50px rgba(0,0,0,.28); background: #fff; height: auto !important; object-fit: fill !important; pointer-events: none; }
 .shot.gflow img.gf-m-up, .shot.gflow img.gf-m-prev, .shot.gflow div.gf-m-crop { width: calc(var(--u) * 546) !important; }
