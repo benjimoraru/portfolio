@@ -1070,7 +1070,7 @@ function mkFill(host, F, later) {
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     /* the left column sticks once it is fully visible, until the footer pushes it up */
-    function stick(y, D) { return y <= 148 ? y : y <= 148 + D ? 148 : y - D; }
+    function stick(y, D) { return y <= 148 ? y : 148; }
     function setY(el, L, y, D) { el._y = y; el.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; if (L) L.style.transform = 'translateY(' + ((y - stick(y, D)) * u()).toFixed(1) + 'px)'; if (el === p1) trig.style.opacity = 1; }
     function scroll(el, L, D, from, to, ms) { var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms), y = from + (to - from) * ease(k); setY(el, L, y, D); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
     var aL = f.querySelector('.df-al'), aR = f.querySelector('.df-ar');
