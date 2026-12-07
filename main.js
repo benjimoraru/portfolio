@@ -1035,11 +1035,10 @@ function mkFill(host, F, later) {
           later(function () { f.classList.add('s2'); }, 950 + d);
           PS.forEach(function (s, i) { later(function () { s.classList.add('on'); PC.textContent = (i + 1) + ' of 4 selected'; }, 1900 + i * 520 + d); });
           later(function () { f.classList.add('psfin'); }, 3800 + d);
+          later(function () { p4.style.transition = 'none'; show(p4, 1); FB.blank(); scroll(p4, 0, P4 - H, 1); void p4.offsetWidth; p4.style.transition = ''; show(p2, 0); }, 4400 + d);
           later(function () { f.classList.remove('s2'); }, 4500 + d);
-          later(function () { show(p4, 1); FB.blank(); }, 4800 + d);
-          later(function () { show(p2, 0); scroll(p4, 0, P4 - H, 700); }, 5300 + d);
-          later(function () { FB.type('n', 70, 0); }, 6300 + d); later(function () { FB.type('m', 45, 0); }, 7400 + d);
-          next(9000);
+          later(function () { FB.type('n', 70, 0); }, 5600 + d); later(function () { FB.type('m', 45, 0); }, 6700 + d);
+          next(8400);
         }
       } else if (n === 3) {
         show(p1, 0); show(p2, 0); show(trig, 0); show(p4, 1);
