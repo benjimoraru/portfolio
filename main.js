@@ -1204,10 +1204,117 @@ function mkFill(host, F, later) {
         if (RED) { show('gf-fin'); setY(0); return; }
         later(function () { modal('m-pay'); }, 500 + d);
         later(function () { pay(true); }, 1100 + d);
-        later(function () { f.classList.add('p-ok'); }, 2500 + d);
         later(function () { modal(''); show('gf-fin'); scroll(cy, 0, 700); }, 3600 + d);
-        later(function () { f.classList.remove('p-go', 'p-ok'); }, 4300 + d);
+        later(function () { f.classList.remove('p-go'); }, 4300 + d);
         next(7200);
+      }
+    }
+    window.addEventListener('resize', function () { setU(); setY(cy); });
+    bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
+    f.addEventListener('click', function () { go((step + 1) % 4, true); });
+    new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (vis && !was) go(step, true); else if (!vis) clear(); }, { threshold: .4 }).observe(f);
+    new MutationObserver(function () { if (vis) go(step, true); }).observe(f.closest('.vpane') || f, { attributes: true, attributeFilter: ['hidden'] });
+    reset();
+  });
+})();
+
+/* Min Gåva mobile donation flow: same four steps as the desktop board, one phone screen that scrolls and fades */
+(function () {
+  var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
+  document.querySelectorAll('.shot.mflow').forEach(function (f) {
+    var comp = f.querySelector('.mf-comp'), L = {}, bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, raf = 0, hold = -1, started = false, cy = 0, H = 871;
+    f.querySelectorAll('.mf-l').forEach(function (i) { L[(i.className.match(/mf-s1|mf-s2t|mf-s2|mf-s3|mf-fin/) || [''])[0]] = i; });
+    var MAX = { 'mf-s1': 1904, 'mf-s2': 1388, 'mf-s2t': 1691, 'mf-s3': 1228, 'mf-fin': 1012 };
+    function mx(k) { return Math.max(0, MAX[k] - H); }
+    function u() { return f.clientWidth / 402; }
+    function setU() { f.style.setProperty('--u', u() + 'px'); }
+    function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function setY(y) { cy = y; comp.style.transform = 'translateY(' + (-y * u()).toFixed(1) + 'px)'; }
+    function scroll(from, to, ms) { cancelAnimationFrame(raf); var t0 = performance.now(); (function fr(now) { var k = Math.min(1, (now - t0) / ms); setY(from + (to - from) * ease(k)); if (k < 1) raf = requestAnimationFrame(fr); })(t0); }
+    function show(k) { Object.keys(L).forEach(function (n) { L[n].classList.toggle('on', n === k); }); ['mf-s1', 'mf-s2', 'mf-s2t', 'mf-s3', 'mf-fin'].forEach(function (n) { f.classList.toggle('lyr-' + n.slice(3), n === k); }); }
+    function modal(c) { f.classList.remove('m-act', 'm-crop', 'm-prev', 'm-pay'); if (c) f.classList.add(c); }
+    function typeIn(el, s, ms, lead) { el.textContent = ''; el.classList.add('typing'); for (var k = 1; k <= s.length; k++) (function (k) { later(function () { el.textContent = s.slice(0, k); if (k === s.length) later(function () { el.classList.remove('typing'); el.parentNode.classList.add('done'); }, 400); }, lead + k * ms); })(k); }
+    /* fields: key, group, prefilled in the design, x, y, w, h, placeholder, value, clear icon, padding-left, top-aligned offset */
+    var FD = [
+      ['greet', 'g1', 1, 34, 1286, 334, 50, 'Write some kind farewell words...', 'Your memory will always be a blessing.', 0, 14, 16],
+      ['sender', 'g1', 0, 34, 1589, 334, 32, 'Input name or multiple names', 'The Smiths', 1, 14, 0],
+      ['phone', 'g2', 0, 18, 708, 366, 34, 'Input phone number', '070 123 45 67', 0, 14, 0],
+      ['first', 'g2', 1, 18, 853, 169, 34, 'Input first name', 'Helena', 1, 14, 0],
+      ['last', 'g2', 1, 215, 853, 169, 34, 'Input last name', 'Fröberg', 1, 14, 0],
+      ['mail', 'g2', 1, 18, 939, 366, 34, 'Input e-mail address', 'h.fröberg@example.com', 1, 14, 0],
+      ['pin', 'g3', 0, 34, 1191, 334, 34, 'Input personal identification number', '19680412-1234', 0, 14, 0],
+      ['tfirst', 'g3', 1, 34, 1277, 157, 34, 'Input first name', 'Helena', 1, 14, 0],
+      ['tlast', 'g3', 1, 211, 1277, 157, 34, 'Input last name', 'Fröberg', 1, 14, 0],
+      ['addr', 'g3', 0, 34, 1363, 157, 34, 'Input address', 'Storgatan 12', 0, 14, 0],
+      ['zip', 'g3', 0, 211, 1363, 157, 34, 'Input postal code', '114 55', 0, 14, 0],
+      ['city', 'g3', 0, 34, 1449, 157, 34, 'Input city', 'Stockholm', 0, 14, 0],
+      ['ctry', 'g3', 0, 211, 1449, 157, 34, 'Input country', 'Sweden', 0, 14, 0]
+    ], FE = {};
+    FD.forEach(function (d) {
+      var e = document.createElement('div'); e.className = 'mf-f ' + d[1] + (d[2] ? ' pre' : '') + (d[9] ? ' hx' : '') + (d[11] ? ' top' : '');
+      e.style.cssText = 'left:calc(var(--u)*' + d[3] + ');top:calc(var(--u)*' + d[4] + ');width:calc(var(--u)*' + d[5] + ');height:calc(var(--u)*' + d[6] + ');padding-left:calc(var(--u)*' + d[10] + ');' + (d[11] ? 'padding-top:calc(var(--u)*' + d[11] + ')' : '');
+      e.innerHTML = '<span class="ph">' + d[7] + '</span><span class="v"></span><i class="x">✕</i>';
+      comp.appendChild(e); FE[d[0]] = { el: e, v: e.querySelector('.v'), s: d[8] };
+    });
+    function fillF(k, ms, lead) { var o = FE[k]; o.el.classList.add('on'); typeIn(o.v, o.s, ms, lead || 0); }
+    function allF(g) { Object.keys(FE).forEach(function (k) { if (!g || FE[k].el.classList.contains(g)) { FE[k].el.classList.add('on'); FE[k].v.textContent = FE[k].s; } }); }
+    function clearFill() { f.classList.remove('ph-on', 'sh-on'); Object.keys(FE).forEach(function (k) { FE[k].el.classList.remove('on', 'done'); FE[k].v.textContent = ''; FE[k].v.classList.remove('typing'); }); }
+    function pay(on) { f.classList.toggle('m-pay', !!on); }
+    function reset() { clear(); setU(); modal(''); clearFill(); show('mf-s1'); setY(0); }
+    function go(n, auto) {
+      clear(); setU(); started = true; step = n; modal(''); clearFill();
+      bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      var d = 0, y0 = cy;
+      var next = function (ms) { if (auto && !RED) later(function () { if (hold === n) { go(n, true); return; } go((n + 1) % 4, true); }, ms + d); };
+      var start = function (k, y) { show(k); if (y0 > 1 && !RED && y !== y0) { d = 600; scroll(y0, y, 550); } else setY(y); };
+      if (n === 0) {
+        start('mf-s1', 0);
+        if (RED) { f.classList.add('ph-on', 'sh-on'); allF('g1'); setY(mx('mf-s1')); return; }
+        var UP = 1067 - H / 2;
+        later(function () { scroll(0, UP, 2400); }, 1500 + d);
+        later(function () { modal('m-act'); }, 4500 + d);
+        later(function () { modal('m-crop'); }, 6100 + d);
+        later(function () { modal(''); }, 8700 + d);
+        later(function () { f.classList.add('ph-on'); }, 8900 + d);
+        later(function () { scroll(UP, mx('mf-s1'), 3600); }, 9700 + d);
+        later(function () { fillF('greet', 42, 100); }, 9900 + d);
+        later(function () { fillF('sender', 80, 100); }, 12000 + d);
+        later(function () { f.classList.add('sh-on'); }, 13100 + d);
+        next(15300);
+      } else if (n === 1) {
+        start('mf-s2', 0);
+        if (RED) { show('mf-s2t'); allF('g2'); allF('g3'); setY(mx('mf-s2t')); return; }
+        later(function () { scroll(0, mx('mf-s2'), 2800); }, 600 + d);
+        later(function () { fillF('phone', 70, 100); }, 900 + d);
+        later(function () { fillF('first', 90, 100); }, 2300 + d);
+        later(function () { fillF('last', 90, 100); }, 3100 + d);
+        later(function () { fillF('mail', 50, 100); }, 3900 + d);
+        later(function () { show('mf-s2t'); }, 5500 + d);
+        later(function () { scroll(mx('mf-s2'), mx('mf-s2t'), 2400); }, 6300 + d);
+        later(function () { fillF('pin', 60, 100); }, 6500 + d);
+        later(function () { fillF('tfirst', 90, 100); }, 7700 + d);
+        later(function () { fillF('tlast', 90, 100); }, 8400 + d);
+        later(function () { fillF('addr', 70, 100); }, 9100 + d);
+        later(function () { fillF('zip', 70, 100); }, 9900 + d);
+        later(function () { fillF('city', 70, 100); }, 10500 + d);
+        later(function () { fillF('ctry', 70, 100); }, 11200 + d);
+        next(13000);
+      } else if (n === 2) {
+        start('mf-s3', 0);
+        if (RED) { setY(mx('mf-s3')); return; }
+        later(function () { modal('m-prev'); }, 1000 + d);
+        later(function () { modal(''); }, 3200 + d);
+        later(function () { scroll(0, mx('mf-s3'), 900); }, 3900 + d);
+        next(5400);
+      } else {
+        start('mf-s3', mx('mf-s3'));
+        if (RED) { show('mf-fin'); setY(0); return; }
+        later(function () { pay(true); }, 500 + d);
+        later(function () { pay(false); show('mf-fin'); setY(0); }, 3600 + d);
+        later(function () { scroll(0, mx('mf-fin'), 1400); }, 4600 + d);
+        next(7600);
       }
     }
     window.addEventListener('resize', function () { setU(); setY(cy); });
