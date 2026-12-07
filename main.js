@@ -796,13 +796,22 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     var img = f.querySelector('img:not(.sticky-bar)'); if (!img) return;
     var t = null;
     var SPEED = 220; /* px per second, the same for every screenshot */
-    function start() {
-      if (f.classList.contains('play')) return; clearTimeout(t);
+    function dist() {
       var fw = f.clientWidth, fh = f.clientHeight, nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
-      var dist = Math.max(0, nh * Math.max(fw / nw, fh / nh) - fh);
-      img.style.transition = 'object-position ' + Math.max(0.6, dist / SPEED).toFixed(2) + 's ease-in-out';
-      f.classList.add('play');
+      return Math.max(0, nh * Math.max(fw / nw, fh / nh) - fh);
     }
+    f._dist = dist;
+    /* screenshots side by side start together and take the same time, so they stay in step */
+    function start(fromGroup) {
+      if (f.classList.contains('play')) return; clearTimeout(t);
+      var grp = f.closest('.shots');
+      var mates = grp ? [].slice.call(grp.querySelectorAll('.shot.scroll')) : [f];
+      var d = 0; mates.forEach(function (x) { d = Math.max(d, x._dist ? x._dist() : 0); });
+      img.style.transition = 'object-position ' + Math.max(0.6, d / SPEED).toFixed(2) + 's ease-in-out';
+      f.classList.add('play');
+      if (fromGroup !== true) mates.forEach(function (x) { if (x !== f && x._start) x._start(true); });
+    }
+    f._start = start;
     function stop() { clearTimeout(t); img.style.transition = 'object-position .6s cubic-bezier(.2,.8,.2,1)'; f.classList.remove('play'); }
     var TOUCH = !window.matchMedia('(hover: hover)').matches;
     var vis = false, auto = null, RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

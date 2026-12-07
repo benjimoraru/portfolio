@@ -1487,4 +1487,12 @@ nav { z-index: 11; }
 @keyframes fxfill { 0%, 60% { transform: scaleX(0); opacity: 0; } 61% { opacity: .38; } 92% { transform: scaleX(1); opacity: .38; } 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes fxflash { 0%, 60% { opacity: 0; } 64% { opacity: .5; } 90%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fx { display: none; } }
+.todos li { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease; }
+.todos li b { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+@media (hover: hover) {
+  .todos li:hover { transform: translateY(-3px); border-color: rgba(122,82,224,.45); box-shadow: 0 10px 24px rgba(122,82,224,.14); }
+  .todos li:hover b { transform: scale(1.12) rotate(-8deg); }
+}
+.todos li:active { transform: translateY(-1px) scale(.98); }
+@media (prefers-reduced-motion: reduce) { .todos li, .todos li b { transition: none; } .todos li:hover, .todos li:hover b { transform: none; } }
 html { visibility: visible !important; }
