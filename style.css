@@ -1714,4 +1714,22 @@ nav { z-index: 11; }
 .shot.cflow .fd-l { font-size: calc(var(--u) * 15); gap: calc(var(--u) * 5); }
 .shot.cflow .fd-l svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
 .shot.cflow .fd-dots i { width: calc(var(--u) * 3); height: calc(var(--u) * 3); }
+/* mobile photo sheet: photos get picked one by one, in the order they appear on the condolence */
+.shot.cflow .ps-cnt { position: absolute; left: 0; width: 100%; top: calc(var(--u) * 46); text-align: center; font-size: calc(var(--u) * 12.2); line-height: calc(var(--u) * 18); color: #6b6b6b; font-family: 'GF Lato', Lato, system-ui, sans-serif; }
+.shot.cflow .ps-s i.ps-r, .shot.cflow .ps-s b { position: absolute; opacity: 0; transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+.shot.cflow .ps-s i.ps-r { width: calc(var(--u) * 120.47); height: calc(var(--u) * 120.47); border-radius: calc(var(--u) * 10.5); border: calc(var(--u) * 3.4) solid #0a2c4f; box-sizing: border-box; transform: scale(1.04); }
+.shot.cflow .ps-s b { width: calc(var(--u) * 23.2); height: calc(var(--u) * 23.2); border-radius: 50%; background: #0a2c4f; color: #fff; border: calc(var(--u) * 1.8) solid #fff; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 12.5); font-weight: 700; font-family: 'GF Lato', Lato, system-ui, sans-serif; transform: scale(.5); }
+.shot.cflow .ps-s.on i.ps-r { opacity: 1; transform: scale(1); }
+.shot.cflow .ps-s.on b { opacity: 1; transform: scale(1); }
+.shot.cflow .ps-s1 i.ps-r { left: calc(var(--u) * 140.54); top: calc(var(--u) * 100.83); }
+.shot.cflow .ps-s1 b { left: calc(var(--u) * 231.12); top: calc(var(--u) * 107.53); }
+.shot.cflow .ps-s2 i.ps-r { left: calc(var(--u) * 16.06); top: calc(var(--u) * 225.76); }
+.shot.cflow .ps-s2 b { left: calc(var(--u) * 106.63); top: calc(var(--u) * 232.45); }
+.shot.cflow .ps-s3 i.ps-r { left: calc(var(--u) * 140.54); top: calc(var(--u) * 225.76); }
+.shot.cflow .ps-s3 b { left: calc(var(--u) * 231.12); top: calc(var(--u) * 232.45); }
+.shot.cflow .ps-s4 i.ps-r { left: calc(var(--u) * 140.54); top: calc(var(--u) * 350.69); }
+.shot.cflow .ps-s4 b { left: calc(var(--u) * 231.12); top: calc(var(--u) * 357.38); }
+.shot.cflow .cf-sheet > img.ps-fin { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; opacity: 0; transition: opacity .3s ease; }
+.shot.cflow.psfin .cf-sheet > img.ps-fin { opacity: 1; }
+.shot.cflow.psfin .ps-s i.ps-r, .shot.cflow.psfin .ps-s b, .shot.cflow.psfin .ps-cnt { opacity: 0 !important; }
 html { visibility: visible !important; }

@@ -983,6 +983,7 @@ function mkFill(host, F, later) {
     var q = function (c) { return f.querySelector(c); }, p1 = q('.cf-p1'), top = q('.cf-top'), p2 = q('.cf-p2'), p4 = q('.cf-p4'), p5 = q('.cf-p5'), trig = q('.cf-trig'), strip = q('.cf-strip'), dots = f.querySelectorAll('.cf-dots i');
     var bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timers = [], vis = false, cycles = 0, raf = 0, hold = -1;
     var H = 871, P1 = 1810, P4 = 1007;
+    var PS = f.querySelectorAll('.ps-s'), PC = q('.ps-cnt');
     var FX = mkFill(p2, [
       { k: 'w', x: 44, y: 438, w: 812, h: 160, tx: 72, ty: 466, tw: 758, s: CF_WORDS }
     ], later);
@@ -1006,7 +1007,7 @@ function mkFill(host, F, later) {
       var loop = n === step && started; started = true;
       step = n; bt.forEach(function (b, k) { b.classList.toggle('on', k === n); });
       var d = 0;
-      FX.clear(); FB.clear(); f.classList.remove('tapping');
+      FX.clear(); FB.clear(); f.classList.remove('tapping'); PS.forEach(function (s) { s.classList.remove('on'); }); f.classList.remove('psfin'); PC.textContent = '0 of 4 selected';
       if (!loop) reset();
       else {
         /* replaying the same step: rewind quickly instead of jumping back */
@@ -1032,11 +1033,13 @@ function mkFill(host, F, later) {
           if (RED) { f.classList.add('s2'); next(0); return; }
           later(function () { f.classList.add('tapping'); }, 450 + d); later(function () { f.classList.remove('tapping'); }, 1500 + d);
           later(function () { f.classList.add('s2'); }, 950 + d);
-          later(function () { f.classList.remove('s2'); }, 3300 + d);
-          later(function () { show(p4, 1); FB.blank(); }, 3600 + d);
-          later(function () { show(p2, 0); scroll(p4, 0, P4 - H, 700); }, 4100 + d);
-          later(function () { FB.type('n', 70, 0); }, 5100 + d); later(function () { FB.type('m', 45, 0); }, 6200 + d);
-          next(7800);
+          PS.forEach(function (s, i) { later(function () { s.classList.add('on'); PC.textContent = (i + 1) + ' of 4 selected'; }, 1900 + i * 520 + d); });
+          later(function () { f.classList.add('psfin'); }, 3800 + d);
+          later(function () { f.classList.remove('s2'); }, 4500 + d);
+          later(function () { show(p4, 1); FB.blank(); }, 4800 + d);
+          later(function () { show(p2, 0); scroll(p4, 0, P4 - H, 700); }, 5300 + d);
+          later(function () { FB.type('n', 70, 0); }, 6300 + d); later(function () { FB.type('m', 45, 0); }, 7400 + d);
+          next(9000);
         }
       } else if (n === 3) {
         show(p1, 0); show(p2, 0); show(trig, 0); show(p4, 1);
