@@ -1081,8 +1081,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     f.querySelectorAll('.gf-l').forEach(function (i) { L[(i.className.match(/gf-s1d|gf-s1i|gf-s2t|gf-s2|gf-s3|gf-fin/) || [''])[0]] = i; });
     var MAX = { 'gf-s1d': 1785, 'gf-s1i': 1772, 'gf-s2': 1250, 'gf-s2t': 1572, 'gf-s3': 1070, 'gf-fin': 891 };
     var cur0 = 'gf-s1d';
-    function mx(k) { return Math.max(0, MAX[k] - 880); }
-    function thumb() {}
+    function mx(k) { return Math.max(0, MAX[k] - 930); }
+    function thumb() { f.style.setProperty('--sf', Math.min(1, Math.max(0, cy / 50)).toFixed(2)); }
     function u() { return f.clientWidth / 1512; }
     function setU() { f.style.setProperty('--u', u() + 'px'); }
     function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); raf = 0; }
@@ -1104,12 +1104,12 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       if (n === 0) {
         start('gf-s1d', 0);
         if (RED) { show('gf-s1i'); setY(mx('gf-s1i')); return; }
-        later(function () { scroll(0, 517, 1100); }, 700 + d);
+        later(function () { scroll(0, 488, 1100); }, 700 + d);
         later(function () { modal('m-up'); }, 2100 + d);
         later(function () { modal('m-crop'); }, 3500 + d);
         later(function () { modal(''); }, 5000 + d);
         later(function () { show('gf-s1i'); }, 5200 + d);
-        later(function () { scroll(517, mx('gf-s1i'), 2000); }, 6000 + d);
+        later(function () { scroll(488, mx('gf-s1i'), 2000); }, 6000 + d);
         next(8500);
       } else if (n === 1) {
         start('gf-s2', 0);
