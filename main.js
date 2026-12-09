@@ -450,8 +450,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     vxRaf = 0;
     var r = host.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
     var top = r.top + window.scrollY, start = Math.max(0, Math.min(top - vh * 0.4, top - 60)), len = vh * 0.85;
-    /* phones: starts earlier (table about a third down the screen) and runs over a shorter scroll so it is clearly visible */
-    if (window.matchMedia('(pointer: coarse)').matches) { start = Math.max(0, top - vh * 0.35); len = vh * 0.7; }
+    /* phones: starts when the tap hint is at mid screen and runs over a shorter scroll so it is clearly visible */
+    if (window.matchMedia('(pointer: coarse)').matches) { var hb = hint ? hint.getBoundingClientRect().top + window.scrollY : top + r.height + 20; start = Math.max(0, hb - vh * 0.5); len = vh * 0.7; } /* vortex starts once the "Tap to sort" line reaches mid screen, so the pieces can be tapped before it */
     var p = Math.max(0, Math.min(1, (window.scrollY - start) / len));
     var s = scaleNow(), cx = CW / 2, cy = CH / 2, R = Math.max(vw, vh) * 0.85 / s;
     if (p <= 0) {
