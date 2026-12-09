@@ -1369,6 +1369,9 @@ function mkFill(host, F, later) {
   var RED = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TCH = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.shot.oflow').forEach(function (f) {
     var L = f.querySelectorAll('.of-l'), bt = f.parentNode.querySelectorAll('.flow-steps button'), step = 0, timer = 0, raf = 0, vis = false, cycles = 0, hold = -1;
+    /* Vigil: everything happens on one screen, so it runs about twice as fast */
+    var K = f.classList.contains('vg') ? .55 : 1;
+    if (K < 1) f.querySelectorAll('.fx > *').forEach(function (e) { var d = parseFloat(e.style.animationDelay) || 0; e.style.animationDelay = (d * K).toFixed(2) + 's'; });
     function clear() { clearTimeout(timer); cancelAnimationFrame(raf); }
     function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     function go(n, auto) {
@@ -1378,9 +1381,9 @@ function mkFill(host, F, later) {
       var fx = L[n].querySelector('.fx'); if (fx) { fx.classList.remove('run'); void fx.offsetWidth; fx.classList.add('run'); }
       var l = L[n], dy = Math.max(0, Math.min(l.offsetHeight - f.clientHeight, f.clientHeight * 1.4));
       if (RED) return;
-      var m0 = /translateY\((-?[\d.]+)px\)/.exec(l.style.transform), from = m0 ? -parseFloat(m0[1]) : 0, back = from > 1 ? 900 : 0, t0 = performance.now() + 700 + back, ms = 3200, tb = performance.now();
+      var m0 = /translateY\((-?[\d.]+)px\)/.exec(l.style.transform), from = m0 ? -parseFloat(m0[1]) : 0, back = (from > 1 ? 900 : 0) * K, t0 = performance.now() + 700 * K + back, ms = 3200 * K, tb = performance.now();
       (function fr(now) { var y; if (now < tb + back) { y = from * (1 - ease((now - tb) / back)); } else { y = dy * ease(Math.max(0, Math.min(1, (now - t0) / ms))); } l.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; if (now < t0 + ms) raf = requestAnimationFrame(fr); })(performance.now());
-      if (auto) timer = setTimeout(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % L.length; go(m, true); }, 5000 + back);
+      if (auto) timer = setTimeout(function () { if (hold === n) { go(n, true); return; } var m = (n + 1) % L.length; go(m, true); }, 5000 * K + back);
     }
     bt.forEach(function (b, k) { b.addEventListener('click', function (e) { e.stopPropagation(); go(k, true); }); b.addEventListener('mouseenter', function () { if (TCH) return; hold = k; if (k !== step) go(k, true); }); b.addEventListener('mouseleave', function () { hold = -1; }); });
     f.addEventListener('click', function () { cycles = 0; go((step + 1) % L.length, true); });
