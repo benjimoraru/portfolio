@@ -1756,9 +1756,6 @@ nav { z-index: 11; }
 .flow-steps button.on { border: 1px solid transparent; background: linear-gradient(var(--ink), var(--ink)) padding-box, var(--grad) border-box; color: var(--bg); box-shadow: 0 0 0 3px rgba(122, 82, 224, .2), 0 6px 14px rgba(23, 18, 29, .16); }
 html { visibility: visible !important; }
 
-.hero-grid .hero-text h1 { font-size: clamp(56px, 7.4vw, 104px); line-height: 1; letter-spacing: -.03em; margin-bottom: 26px; }
-.hero .hl { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.22; letter-spacing: -.015em; font-weight: 500; color: var(--ink); max-width: 640px; margin: 0 0 30px; }
-.hero .hl span { color: var(--muted); }
 .hero .now { font-size: 15px; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .hero .now b { color: var(--muted); font-weight: 400; }
 
@@ -1767,6 +1764,7 @@ html { visibility: visible !important; }
 .hero .now b::after { content: ':'; }
 .hero .now em { font-style: normal; color: var(--ink); border-bottom: 1px solid rgba(245,242,238,.35); padding-bottom: 1px; }
 .hero .now { gap: 6px; }
-.hero h1 em, .hero h1 em .w { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }
 
 .hero a.now { text-decoration: none; width: fit-content; }
+
+.hero a.now { margin-top: 6px; }
