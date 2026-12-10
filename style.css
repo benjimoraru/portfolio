@@ -1754,7 +1754,7 @@ nav { z-index: 11; }
 .shot.oflow.vg .fx.run .fx-p { animation-duration: 2.3s; }
 /* Step pills: the active one is a solid dark pill with a gradient ring, the others stay light */
 .flow-steps button { background: transparent; color: var(--muted); border-color: var(--line); }
-.flow-steps button.on { border: 1px solid transparent; background: linear-gradient(var(--ink), var(--ink)) padding-box, var(--grad) border-box; color: var(--bg); box-shadow: 0 0 0 3px rgba(122, 82, 224, .2), 0 6px 14px rgba(23, 18, 29, .16); }
+.flow-steps button.on { border: 1px solid var(--ink); background: var(--ink); color: var(--bg); box-shadow: 0 4px 10px rgba(23, 18, 29, .14); }
 html { visibility: visible !important; }
 
 .hero .now { font-size: 15px; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
