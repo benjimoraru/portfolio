@@ -274,7 +274,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var num = i === 0 ? '<text class="v" x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="' + D + '" font-family="sans-serif">3</text>' : '<text x="0" y="3.5" font-size="8" font-weight="700" text-anchor="middle" fill="#8f879c" font-family="sans-serif">' + [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 0, 2][i] + '</text>';
       s += '<div class="ht-f" style="width:' + (2 * rp).toFixed(1) + 'px;height:' + (2 * rp).toFixed(1) + 'px;left:' + (18 - rp).toFixed(1) + 'px;top:' + (18 - rp).toFixed(1) + 'px;transform:' + m + '"><svg width="' + (2 * rp).toFixed(1) + '" height="' + (2 * rp).toFixed(1) + '" viewBox="' + (-rp).toFixed(1) + ' ' + (-rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + '"><polygon points="' + poly + '" fill="#f4f1f7" stroke="#bfb7cc" stroke-width=".7" stroke-linejoin="round"/><polygon points="' + poly + '" fill="' + shade(+lit) + '"/>' + num + '</svg></div>';
     });
-    return '<div class="ht-solid" style="width:36px;height:36px;transform:rotateX(' + (-18 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + (14 + Math.random() * 16).toFixed(0) + 'deg)">' + s + '</div>';
+    var f0 = dodeca[0], FR = 'matrix3d(' + [f0.u[0], f0.w[0], f0.n[0], 0, f0.u[1], f0.w[1], f0.n[1], 0, f0.u[2], f0.w[2], f0.n[2], 0, 0, 0, 0, 1].map(function (x) { return +x.toFixed(4); }).join(',') + ')';
+    return '<div class="ht-solid" data-front="' + FR + '" style="width:36px;height:36px;transform:rotateX(' + (-18 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + (14 + Math.random() * 16).toFixed(0) + 'deg)">' + s + '</div>';
   }
   /* Safari on iPhone does not assemble the 12 faces correctly, so there the d12 keeps its flat drawing */
   var FLAT_D12 = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
@@ -302,7 +303,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     else if (it.k === 'wdie') { k = nc.wdie++; it.d = { x: cx + 6 + k * 38, y: 88, r: [-8, 4, 10][k] }; }
     else if (it.k === 'cube') { k = nc.cube++; it.d = { x: cx - 120 + k * 30, y: 158, r: 0 }; }
     else if (it.k === 'coin') { k = nc.coin++; it.d = { x: cx + [12, 44, 82][k], y: [158, 155, 152][k], r: 0 }; }
-    else if (it.k === 'd12') { it.d = { x: cx - 110, y: 205, r: 8 }; }
+    else if (it.k === 'd12') { it.d = { x: cx - 110, y: 205, r: 0 }; }
     else { it.d = { x: cx - 60, y: 203, r: 0 }; }
   });
   var kOrder = ['meeple', 'dino', 'loco', 'order', 'card', 'deck', 'wdie', 'cube', 'coin', 'd12', 'trophy'];
@@ -320,6 +321,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   fit(); window.addEventListener('resize', fit);
   items.forEach(function (it) { it.el.style.setProperty('--z', (0.6 + Math.random() * 0.9).toFixed(2)); });
   var d12el = (items.filter(function (it) { return it.k === 'd12'; })[0] || {}).el;
+  var d12sol = d12el ? d12el.querySelector('.ht-solid') : null;
   var mode = 'm';
   var touch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   var hint = document.createElement('p'); hint.className = 'ht-hint'; host.parentNode.insertBefore(hint, host.nextSibling);
@@ -328,6 +330,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     mode = m; host.classList.toggle('dealt', m === 'd'); host.classList.toggle('sorted', m === 's');
     if (m === 'm') { spill(); var ts = d12el ? d12el.querySelectorAll('text.v') : []; if (d12el && !ts.length) ts = d12el.querySelectorAll('text'); var t = ts[0]; if (t) { var nv; do { nv = Math.floor(Math.random() * 4); } while (String(nv) === t.textContent); for (var ti = 0; ti < ts.length; ti++) ts[ti].textContent = nv; } }
     set(function (it) { return m === 'd' ? it.d : m === 's' ? it.s : it.m; });
+    if (d12sol) { if (!d12sol._rest) d12sol._rest = d12sol.style.transform; d12sol.style.transform = m === 'm' ? d12sol._rest : d12sol.getAttribute('data-front'); }
     setHint();
   }
   function next() { hint.classList.add('used'); go(mode === 'd' ? 'm' : mode === 'm' ? 's' : 'd'); }
