@@ -694,7 +694,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
 /* Case studies open in a full screen sheet on the home page, close with X, Esc or Back */
 (function () {
   if (window.self !== window.top) return;
-  var links = document.querySelectorAll('#work a.card, #earlier a.card, .games a.more');
+  var links = document.querySelectorAll('#work a.card, #earlier a.card, .games a.more, .hero a.now');
   if (!links.length) return;
   var wrap = null, baseLen = 0;
   var SMALL = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
