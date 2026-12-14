@@ -1792,3 +1792,8 @@ html { visibility: visible !important; }
 .gtable .g-sub { position: absolute; left: 0; right: 0; top: 72px; margin: 0; padding: 0 32px; text-align: center; font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.3; color: #f4f1f7; text-wrap: balance; transition: filter .3s ease, opacity .3s ease; pointer-events: none; }
 .gtable:has(.gspot:hover) .g-sub, .gtable:has(.gpiece:focus-visible) .g-sub, .gtable:has(.gspot.open) .g-sub { filter: blur(6px); opacity: .45; }
 @media (max-width: 720px), (hover: none) { .gtable .g-sub { position: static; grid-column: 1 / -1; padding: 0 12px; font-size: 20px; } }
+/* Games subtitle: two lines, left-aligned to the table, larger */
+.gtable .g-sub { top: 52px; padding: 0 48px; text-align: left; font-size: 34px; line-height: 1.2; text-wrap: initial; }
+.gtable .g-sub span { display: block; }
+@media (max-width: 900px) { .gtable .g-sub { font-size: 28px; padding: 0 32px; top: 40px; } }
+@media (max-width: 720px), (hover: none) { .gtable .g-sub { position: static; padding: 0 14px; font-size: 22px; } }
