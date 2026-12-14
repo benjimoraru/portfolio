@@ -1797,3 +1797,6 @@ html { visibility: visible !important; }
 .gtable .g-sub span { display: block; }
 @media (max-width: 900px) { .gtable .g-sub { font-size: 28px; padding: 0 32px; top: 40px; } }
 @media (max-width: 720px), (hover: none) { .gtable .g-sub { position: static; padding: 0 14px; font-size: 22px; } }
+/* Subtitle blur: eases in gently, takes about 2s to come back into focus unless another piece is hovered */
+.gtable .g-sub { transition: filter 2s ease, opacity 2s ease; }
+.gtable:has(.gspot:hover) .g-sub, .gtable:has(.gpiece:focus-visible) .g-sub, .gtable:has(.gspot.open) .g-sub { transition: filter .7s ease, opacity .7s ease; }
