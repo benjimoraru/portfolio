@@ -866,9 +866,9 @@ html.in-modal .lightbox { backdrop-filter: none; -webkit-backdrop-filter: none; 
   .gtable { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 8px; padding: 28px 12px 44px; }
   .gspot { position: relative; left: auto !important; top: auto !important; transform: none; width: auto; }
   .gbubble { position: absolute; top: calc(100% + 12px); bottom: auto; left: 0 !important; right: auto !important; width: calc(200% + 8px); transform: translateY(-6px) scale(.97) !important; transform-origin: 25% 0; }
-  .gspot:nth-child(even) .gbubble { left: calc(-100% - 8px) !important; transform-origin: 75% 0; }
+  .gspot:nth-of-type(even) .gbubble { left: calc(-100% - 8px) !important; transform-origin: 75% 0; }
   .gbubble::after { top: auto; bottom: calc(100% - 1px); clip-path: polygon(50% 0, 100% 100%, 0 100%); left: 25%; }
-  .gspot:nth-child(even) .gbubble::after { left: 75%; }
+  .gspot:nth-of-type(even) .gbubble::after { left: 75%; }
   .gbubble::before { top: auto; bottom: 100%; }
   .gspot:hover .gbubble { opacity: 0; visibility: hidden; }
   .gspot.open .gbubble { opacity: 1; visibility: visible; transform: none !important; }
