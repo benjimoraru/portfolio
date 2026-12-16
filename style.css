@@ -1800,3 +1800,6 @@ html { visibility: visible !important; }
 /* Subtitle blur: eases in gently, takes about 2s to come back into focus unless another piece is hovered */
 .gtable .g-sub { transition: filter 2s ease, opacity 2s ease; }
 .gtable:has(.gspot:hover) .g-sub, .gtable:has(.gpiece:focus-visible) .g-sub, .gtable:has(.gspot.open) .g-sub { transition: filter .7s ease, opacity .7s ease; }
+/* Prendo card */
+.v-prendo { background: radial-gradient(90% 90% at 85% 15%, rgba(184,68,26,.55), transparent 60%), radial-gradient(90% 90% at 10% 100%, rgba(169,139,255,.5), transparent 60%), #241a2e; }
+.v-prendo .pr-btn { background: #b8441a; color: #fff; }
