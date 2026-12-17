@@ -271,16 +271,19 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
       var poly = f.pts.map(function (pt) { return (pt[0] * k).toFixed(2) + ',' + (pt[1] * k).toFixed(2); }).join(' ');
       var lit = (.62 + .45 * Math.max(0, f.n[0] * Lt[0] + f.n[1] * Lt[1] + f.n[2] * Lt[2])).toFixed(2);
       var m = 'matrix3d(' + [f.u[0], f.u[1], f.u[2], 0, f.w[0], f.w[1], f.w[2], 0, f.n[0], f.n[1], f.n[2], 0, f.c[0] * k, f.c[1] * k, f.c[2] * k, 1].map(function (x) { return +x.toFixed(4); }).join(',') + ')';
-      var num = i === 0 ? '<text class="v" x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="' + D + '" font-family="sans-serif">3</text>' : '<text x="0" y="3.5" font-size="8" font-weight="700" text-anchor="middle" fill="#8f879c" font-family="sans-serif">' + [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 0, 2][i] + '</text>';
+      var num = i === 0 ? '<text class="v" x="0" y="4" font-size="11" font-weight="700" text-anchor="middle" fill="' + D + '" font-family="sans-serif">3</text>' : (ONE_FACE ? '' : '<text x="0" y="3.5" font-size="8" font-weight="700" text-anchor="middle" fill="#8f879c" font-family="sans-serif">' + [1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 0, 2][i] + '</text>');
       s += '<div class="ht-f" style="width:' + (2 * rp).toFixed(1) + 'px;height:' + (2 * rp).toFixed(1) + 'px;left:' + (18 - rp).toFixed(1) + 'px;top:' + (18 - rp).toFixed(1) + 'px;transform:' + m + '"><svg width="' + (2 * rp).toFixed(1) + '" height="' + (2 * rp).toFixed(1) + '" viewBox="' + (-rp).toFixed(1) + ' ' + (-rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + ' ' + (2 * rp).toFixed(1) + '"><polygon points="' + poly + '" fill="#f4f1f7" stroke="#bfb7cc" stroke-width=".7" stroke-linejoin="round"/><polygon points="' + poly + '" fill="' + shade(+lit) + '"/>' + num + '</svg></div>';
     });
     var f0 = dodeca[0], FR = 'matrix3d(' + [f0.u[0], f0.w[0], f0.n[0], 0, f0.u[1], f0.w[1], f0.n[1], 0, f0.u[2], f0.w[2], f0.n[2], 0, 0, 0, 0, 1].map(function (x) { return +x.toFixed(4); }).join(',') + ')';
     return '<div class="ht-solid" data-front="' + FR + '" style="width:36px;height:36px;transform:rotateX(' + (-18 - Math.random() * 14).toFixed(0) + 'deg) rotateY(' + (14 + Math.random() * 16).toFixed(0) + 'deg)">' + s + '</div>';
   }
   /* Safari on iPhone does not assemble the 12 faces correctly, so there the d12 keeps its flat drawing */
+  /* On phones and tablets each die shows one face only, the others stay plain white */
+  var ONE_FACE = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
   var FLAT_D12 = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
   var SOLID = {
-    wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(o[Math.floor(Math.random() * 3)]), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
+    wdie: function (it) { var o = ['mega', 'hammer', 'pack'], i = o.indexOf(it.f); if (ONE_FACE) return cube(30, [dieFace(it.f), dieFace(), dieFace(), dieFace(), dieFace(), dieFace()]);
+      return cube(30, [dieFace(it.f), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3]), dieFace(o[Math.floor(Math.random() * 3)]), dieFace(o[(i + 1) % 3]), dieFace(o[(i + 2) % 3])]); },
     cube: function (it) { var f = sv(20, 20, '<rect x="0" y="0" width="20" height="20" fill="' + it.c + '"/><rect x="0" y="0" width="20" height="5" rx="2.5" fill="#fff" opacity=".18"/>'); return cube(20, [f, f, f, f, f, f]); },
     d12: function () { return d12solid(); }
   };
