@@ -1803,3 +1803,8 @@ html { visibility: visible !important; }
 /* Prendo card */
 .v-prendo { background: radial-gradient(90% 90% at 85% 15%, rgba(184,68,26,.55), transparent 60%), radial-gradient(90% 90% at 10% 100%, rgba(169,139,255,.5), transparent 60%), #241a2e; }
 .v-prendo .pr-btn { background: #b8441a; color: #fff; }
+
+/* Prendo flows: stacked frames inside one step (form being filled in) */
+.of-p.multi { display: grid; }
+.of-p .of-f { grid-area: 1 / 1; opacity: 0; transition: opacity .25s ease; }
+.of-p .of-f.on { opacity: 1; }
