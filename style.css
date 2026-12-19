@@ -1801,8 +1801,10 @@ html { visibility: visible !important; }
 .gtable .g-sub { transition: filter 2s ease, opacity 2s ease; }
 .gtable:has(.gspot:hover) .g-sub, .gtable:has(.gpiece:focus-visible) .g-sub, .gtable:has(.gspot.open) .g-sub { transition: filter .7s ease, opacity .7s ease; }
 /* Prendo card */
-.v-prendo { background: radial-gradient(90% 90% at 85% 15%, rgba(184,68,26,.55), transparent 60%), radial-gradient(90% 90% at 10% 100%, rgba(169,139,255,.5), transparent 60%), #241a2e; }
-.v-prendo .pr-btn { background: #b8441a; color: #fff; }
+.v-prendo { background: radial-gradient(90% 90% at 85% 15%, rgba(255,214,0,.5), transparent 60%), radial-gradient(90% 90% at 10% 100%, rgba(169,139,255,.5), transparent 60%), #241a2e; padding: 28px 36px; }
+.v-prendo .pr-btn { background: #ffd600; color: #1d1d1f; }
+.mock.pr-shot { max-width: 250px; padding: 0; overflow: hidden; line-height: 0; background: #fbfaf4; }
+.mock.pr-shot img { width: 100%; height: auto; display: block; }
 
 /* Prendo flows: stacked frames inside one step (form being filled in) */
 .of-p.multi { display: grid; }
